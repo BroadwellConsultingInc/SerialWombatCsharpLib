@@ -39,7 +39,12 @@ namespace SerialWombat
 
         public Int16 lastErrorCode = 0;
 
-
+        /// <summary>
+        /// Delegate type for Serial Wombat protocol error callbacks.
+        /// </summary>
+        /// <param name="errorNumber">The positive Serial Wombat error number.</param>
+        /// <param name="sw">The SerialWombatChip instance reporting the error.</param>
+        public delegate void SerialWombatErrorHandler(ushort errorNumber, SerialWombatChip sw);
 
         public SerialWombatChip()
         {
@@ -512,7 +517,7 @@ namespace SerialWombat
             {
                 return;
             }
-            _pullDown[pin] = openDrain;
+            _pullDown[pin] = pullDown;
             _openDrain[pin] = openDrain;
             _pinmode[pin] = mode;
             configureDigitalPin(pin, (byte)(_highLow[pin] ? 1 : 0));
@@ -1257,6 +1262,303 @@ namespace SerialWombat
                     return (AnalogPins);
             }
         }
+
+        /// <summary>
+        /// Latest firmware value expected by this version of the library for SW18AB devices.
+        /// </summary>
+        public const uint SW18AB_LATEST_FIRMWARE = 223;
+
+        /// <summary>
+        /// Latest firmware value expected by this version of the library for SW08B devices.
+        /// </summary>
+        public const uint SW08B_LATEST_FIRMWARE = 223;
+
+        /// <summary>
+        /// Latest firmware value expected by this version of the library for SW4B devices.
+        /// </summary>
+        public const uint SW4B_LATEST_FIRMWARE = 203;
+
+        /// <summary>
+        /// Optional callback invoked when a protocol error is reported by the Serial Wombat.
+        /// </summary>
+        private SerialWombatErrorHandler? _errorHandler = null;
+
+        /// <summary>
+        /// Registers an error handler that is called when a protocol error is returned by the Serial Wombat.
+        /// </summary>
+        /// <param name="handler">Callback to invoke when a protocol error occurs.</param>
+        public void RegisterErrorHandler(SerialWombatErrorHandler handler)
+        {
+            _errorHandler = handler;
+        }
+
+        /// <summary>
+        /// Returns true if the instance received a model number corresponding to the Serial Wombat 04 series.
+        /// </summary>
+        /// <returns>True for SW04 devices; otherwise false.</returns>
+        public bool IsSW04()
+        {
+            return model != null &&
+                   model.Length >= 3 &&
+                   model[1] == (byte)'0' &&
+                   model[2] == (byte)'4';
+        }
+
+        /// <summary>
+        /// Checks whether the firmware matches the version expected by this library.
+        /// </summary>
+        /// <returns>
+        /// True if the chip firmware matches the expected version for the detected model;
+        /// otherwise false.
+        /// </returns>
+        public bool IsLatestFirmware()
+        {
+            uint v = readVersion_uint32();
+
+            if (isSW18())
+            {
+                return v == SW18AB_LATEST_FIRMWARE;
+            }
+            else if (isSW08())
+            {
+                return v == SW08B_LATEST_FIRMWARE;
+            }
+            else
+            {
+                return v == SW4B_LATEST_FIRMWARE;
+            }
+        }
+
+        /// <summary>
+        /// Sends the pin threshold poll command and returns the 32-bit comparison bitmap.
+        /// </summary>
+        /// <param name="threshold">Threshold to compare against. Default is 0.</param>
+        /// <returns>A 32-bit comparison result returned by the Serial Wombat.</returns>
+        public uint ComparePublicDataToThreshold(ushort threshold = 0)
+        {
+            byte[] tx =
+            {
+                (byte)SerialWombatCommands.COMMAND_BINARY_PIN_POLL_THRESHOLD,
+                (byte)(threshold & 0xFF),
+                (byte)(threshold >> 8),
+                0x55,
+                0x55,
+                0x55,
+                0x55,
+                0x55
+            };
+
+            byte[] rx;
+            sendPacket(tx, out rx);
+
+            return (uint)(
+                rx[1] |
+                (rx[2] << 8) |
+                (rx[3] << 16) |
+                (rx[4] << 24));
+        }
+
+        /// <summary>
+        /// Returns the last Serial Wombat command that produced a protocol error.
+        /// </summary>
+        /// <param name="cmd">
+        /// Output buffer that receives the 8-byte command which caused the last protocol error.
+        /// </param>
+        /// <returns>
+        /// The last error code reported by the chip, or the negative sendPacket result if the read fails.
+        /// </returns>
+        public short ReadLastErrorCommand(byte[] cmd)
+        {
+            if (cmd == null)
+            {
+                throw new ArgumentNullException(nameof(cmd));
+            }
+
+            if (cmd.Length < 8)
+            {
+                throw new ArgumentException("cmd must be at least 8 bytes long.", nameof(cmd));
+            }
+
+            byte[] tx =
+            {
+                (byte)SerialWombatCommands.COMMAND_READ_LAST_ERROR_PACKET,
+                0,
+                0x55,
+                0x55,
+                0x55,
+                0x55,
+                0x55,
+                0x55
+            };
+
+            byte[] rx;
+            short result = sendPacket(tx, out rx);
+            if (result >= 0)
+            {
+                for (int i = 1; i < 8; ++i)
+                {
+                    cmd[i - 1] = rx[i];
+                }
+            }
+            else
+            {
+                return result;
+            }
+
+            tx[1] = 7;
+            result = sendPacket(tx, out rx);
+            if (result >= 0)
+            {
+                cmd[7] = rx[1];
+            }
+            else
+            {
+                return result;
+            }
+
+            return lastErrorCode;
+        }
+
+        /// <summary>
+        /// Shuts down a Serial Wombat 4B chip, reducing power consumption.
+        /// </summary>
+        /// <remarks>
+        /// This command does not run any shutdown routine. Outputs may retain their logic levels
+        /// while the device remains asleep.
+        /// </remarks>
+        public void Sleep4B()
+        {
+            byte[] tx =
+            {
+                (byte)'S',
+                (byte)'l',
+                (byte)'E',
+                (byte)'e',
+                (byte)'P',
+                (byte)'!',
+                (byte)'#',
+                (byte)'*'
+            };
+
+            sendPacket(tx);
+            _asleep = true;
+        }
+
+        /// <summary>
+        /// Shuts down a Serial Wombat 8B chip, reducing power consumption.
+        /// </summary>
+        /// <param name="delayMS">
+        /// Delay in milliseconds before sleep. This allows additional I2C traffic before the device actually sleeps.
+        /// </param>
+        /// <remarks>
+        /// The chip resets after waking up and must be reinitialized.
+        /// </remarks>
+        public void Sleep8B(ushort delayMS)
+        {
+            byte[] tx =
+            {
+                (byte)'S',
+                (byte)'l',
+                (byte)'E',
+                (byte)'e',
+                (byte)'P',
+                (byte)'!',
+                (byte)(delayMS & 0xFF),
+                (byte)(delayMS >> 8)
+            };
+
+            sendPacket(tx);
+            _asleep = true;
+        }
+
+        /// <summary>
+        /// Checks whether a specific pin mode is supported by the firmware in the Serial Wombat chip.
+        /// </summary>
+        /// <param name="pinMode">The pin mode to check.</param>
+        /// <returns>True if supported; otherwise false.</returns>
+        public bool IsPinModeSupported(int pinMode)
+        {
+            return IsPinModeSupported((SerialWombatPinModes)pinMode);
+        }
+
+        /// <summary>
+        /// Checks whether a specific pin mode is supported by the firmware in the Serial Wombat chip.
+        /// </summary>
+        /// <param name="pinMode">The pin mode to check.</param>
+        /// <returns>True if supported; otherwise false.</returns>
+        public bool IsPinModeSupported(SerialWombatPinModes pinMode)
+        {
+            if (IsSW04())
+            {
+                switch (pinMode)
+                {
+                    case SerialWombatPinModes.PIN_MODE_DIGITALIO:
+                    case SerialWombatPinModes.PIN_MODE_ANALOGINPUT:
+                    case SerialWombatPinModes.PIN_MODE_CONTROLLED:
+                    case SerialWombatPinModes.PIN_MODE_SERVO:
+                    case SerialWombatPinModes.PIN_MODE_PWM:
+                    case SerialWombatPinModes.PIN_MODE_DEBOUNCED_INPUT:
+                    case SerialWombatPinModes.PIN_MODE_QUADRATUREENCODER:
+                    case SerialWombatPinModes.PIN_MODE_WATCHDOG:
+                    case SerialWombatPinModes.PIN_MODE_PULSETIMER:
+                    case SerialWombatPinModes.PIN_MODE_PROTECTED_OUTPUT:
+                        return true;
+
+                    default:
+                        return false;
+                }
+            }
+
+            byte[] tx =
+            {
+                (byte)SerialWombatCommands.CONFIGURE_CHANNEL_MODE_CHECK_MODE_SUPPORTED,
+                1,
+                (byte)pinMode,
+                0x55,
+                0x55,
+                0x55,
+                0x55,
+                0x55
+            };
+
+            short returnVal = sendPacket(tx);
+            returnVal *= -1;
+
+            return returnVal != (short)SW_ERROR_t.SW_ERROR_UNKNOWN_PIN_MODE;
+        }
+
+        /// <summary>
+        /// Sends a small oscillator frequency adjustment command to the Serial Wombat.
+        /// </summary>
+        /// <param name="adjustment">
+        /// Signed adjustment value. Positive values speed up the oscillator; negative values slow it down.
+        /// </param>
+        /// <returns>Result from sendPacket.</returns>
+        public short AdjustFrequency(int adjustment)
+        {
+            byte[] tx =
+            {
+                (byte)SerialWombatCommands.COMMAND_ADJUST_FREQUENCY,
+                (byte)(adjustment & 0xFF),
+                (byte)((adjustment >> 8) & 0xFF),
+                (byte)((adjustment >> 16) & 0xFF),
+                (byte)((adjustment >> 24) & 0xFF),
+                0x55,
+                0x55,
+                0x55
+            };
+
+            return sendPacket(tx);
+        }
+
+        /// <summary>
+        /// Helper invoked internally when a protocol error is detected.
+        /// </summary>
+        /// <param name="positiveErrorCode">Positive Serial Wombat error code.</param>
+        private void InvokeErrorHandler(ushort positiveErrorCode)
+        {
+            _errorHandler?.Invoke(positiveErrorCode, this);
+        }
     }
 
     public enum SerialWombatPinType
@@ -1483,6 +1785,111 @@ namespace SerialWombat
         }
 
         
+    }
+
+    /// <summary>
+    /// Tunes the oscillator on a Serial Wombat 18AB chip.
+    /// </summary>
+    /// <remarks>
+    /// Call Update() periodically from the main loop. After at least 10 seconds have elapsed,
+    /// the class compares host milliseconds to the Serial Wombat frame counter and nudges
+    /// the oscillator slightly faster or slower.
+    /// </remarks>
+    public class SerialWombat18ABOscillatorTuner
+    {
+        private readonly SerialWombatChip _sw;
+        private uint _lastMillis = 0;
+        private uint _lastFrames = 0;
+
+        /// <summary>
+        /// Creates an oscillator tuner for the specified Serial Wombat chip.
+        /// </summary>
+        /// <param name="serialWombatChip">The Serial Wombat chip whose oscillator will be tuned.</param>
+        public SerialWombat18ABOscillatorTuner(SerialWombatChip serialWombatChip)
+        {
+            _sw = serialWombatChip ?? throw new ArgumentNullException(nameof(serialWombatChip));
+        }
+
+        /// <summary>
+        /// Call periodically to tune the SW18AB oscillator to the host-reported millisecond clock.
+        /// </summary>
+        public void update()
+        {
+            uint m = _sw.millis();
+
+            if (_lastMillis == 0)
+            {
+                _lastMillis = m;
+                _lastFrames = ReadStableFrameCount();
+                return;
+            }
+
+            if ((m - _lastMillis) < 10000)
+            {
+                // Do nothing until at least 10 seconds have elapsed.
+                return;
+            }
+
+            if (m < _lastMillis)
+            {
+                // Tick count wrapped.
+                _lastMillis = 0;
+                return;
+            }
+
+            uint diff = m - _lastMillis;
+            uint frames = ReadStableFrameCount();
+            uint framesDif = frames - _lastFrames;
+
+            if (diff > framesDif)
+            {
+                // Running slow: increment oscillator adjustment by 1
+                byte[] tx =
+                {
+                    (byte)SerialWombatCommands.COMMAND_ADJUST_FREQUENCY,
+                    1, 0,   // increment count, little endian
+                    0, 0,   // decrement count, little endian
+                    0x55, 0x55, 0x55
+                };
+                _sw.sendPacket(tx);
+            }
+            else if (diff < framesDif)
+            {
+                // Running fast: decrement oscillator adjustment by 1
+                byte[] tx =
+                {
+                    (byte)SerialWombatCommands.COMMAND_ADJUST_FREQUENCY,
+                    0, 0,   // increment count, little endian
+                    1, 0,   // decrement count, little endian
+                    0x55, 0x55, 0x55
+                };
+                _sw.sendPacket(tx);
+            }
+
+            _lastMillis = m;
+            _lastFrames = frames;
+        }
+
+        /// <summary>
+        /// Reads the 32-bit frame counter in a stable way, avoiding a rollover mismatch
+        /// between the MSW and LSW reads.
+        /// </summary>
+        /// <returns>The current 32-bit frame count.</returns>
+        private uint ReadStableFrameCount()
+        {
+            uint frames = _sw.readPublicData(SerialWombatDataSources.SW_DATA_SOURCE_FRAMES_RUN_MSW);
+            ushort framesLsb = _sw.readPublicData(SerialWombatDataSources.SW_DATA_SOURCE_FRAMES_RUN_LSW);
+
+            if (frames != _sw.readPublicData(SerialWombatDataSources.SW_DATA_SOURCE_FRAMES_RUN_MSW))
+            {
+                framesLsb = _sw.readPublicData(SerialWombatDataSources.SW_DATA_SOURCE_FRAMES_RUN_LSW);
+                frames = _sw.readPublicData(SerialWombatDataSources.SW_DATA_SOURCE_FRAMES_RUN_MSW);
+            }
+
+            frames <<= 16;
+            frames += framesLsb;
+            return frames;
+        }
     }
 }
 namespace SerialWombatClassLibrary

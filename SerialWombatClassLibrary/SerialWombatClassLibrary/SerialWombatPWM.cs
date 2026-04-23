@@ -14,21 +14,21 @@ namespace SerialWombat
 				_sw = serialWombatChip;
 }
 
-public 	void  begin(byte pin)
+public 	Int16  begin(byte pin)
 	{
-		begin(pin, 0, false);
+		return begin(pin, 0, false);
 	}
-public 	void  begin(byte pin, UInt16 dutyCycle)
+public 	Int16  begin(byte pin, UInt16 dutyCycle)
 	{
-		begin(pin, dutyCycle, false);
+		return begin(pin, dutyCycle, false);
 	}
 
 
-public 	void  begin(byte pin, UInt16 dutyCycle, bool invert)
+public 	Int16  begin(byte pin, UInt16 dutyCycle, bool invert)
 	{
 		_pin = pin;
 		byte[] tx = { (byte)SerialWombatCommands.CONFIGURE_PIN_MODE0, _pin, (byte)SerialWombatPinModes.PIN_MODE_PWM, _pin, (byte)(dutyCycle & 0xFF), (byte)(dutyCycle >> 8), invert?(byte)1:(byte)0, 0x55 };
-		_sw.sendPacket(tx);
+		return _sw.sendPacket(tx);
 	}
 public 	void   writeDutyCycle(UInt16 dutyCycle)
 	{

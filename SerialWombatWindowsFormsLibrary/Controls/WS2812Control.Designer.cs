@@ -112,7 +112,6 @@
             this.ckbReverseRG.TabIndex = 9;
             this.ckbReverseRG.Text = "Reverse Red and Green (WS2811)";
             this.ckbReverseRG.UseVisualStyleBackColor = true;
-            this.ckbReverseRG.CheckedChanged += new System.EventHandler(this.ckbReverseRG_CheckedChanged);
             // 
             // gbAnimation
             // 

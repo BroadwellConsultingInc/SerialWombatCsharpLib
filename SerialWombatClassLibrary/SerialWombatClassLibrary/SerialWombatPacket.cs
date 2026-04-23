@@ -43,10 +43,9 @@ namespace SerialWombat
             Error
         };
 
-        private bool ParseMsg(string s)
+        public static bool ParseStringToByteArray(string s, out byte[] data)
         {
-
-            
+            bool parseError = false;
             // Replace any strings
             Regex str = new Regex("(.*)\"([^'].*?)\"(.*)");
 
@@ -104,7 +103,7 @@ namespace SerialWombat
                 s = $"{pre} {mid} {post}";
                 m = rl.Match(s);
             }
-           
+
 
             Regex number = new Regex(@"(.*)\b(\d+)\b(.*)");
             m = number.Match(s);
@@ -142,20 +141,36 @@ namespace SerialWombat
 
             string[] hexbytes = s.Split(" ");
 
-
-            for (int i = 0; i < 8 && i < hexbytes.Count(); ++i)
+            List<byte> dataList = new List<byte>();
+            for (int i = 0; i < hexbytes.Count(); ++i)
             {
                 try
                 {
-                    _data[i] = Convert.ToByte(hexbytes[i], 16);
+                    dataList.Add(Convert.ToByte(hexbytes[i], 16));
                 }
                 catch
                 {
-                    _data[i] = 0x55;
                     parseError = true;
-                        }
+                }
             }
+
+                data = dataList.ToArray();
             return (parseError);
+        }
+        private bool ParseMsg(string s)
+        {
+            byte[] d;
+            if (!ParseStringToByteArray(s, out d))
+            {
+
+
+                for (int i = 0; i < 8 && i < d.Count(); ++i)
+                {                  
+                        _data[i] = d[i];
+                }
+                return false;
+            }
+            return true;
 
         }
 

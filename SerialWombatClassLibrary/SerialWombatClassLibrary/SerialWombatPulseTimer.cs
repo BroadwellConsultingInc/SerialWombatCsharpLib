@@ -50,16 +50,16 @@ public 		 SerialWombatPulseTimer(SerialWombatChip serialWombatChip,byte pin = 25
 
 		}
 
-public 		void  begin(byte pin)
+public 		Int16  begin(byte pin)
 		{
-			begin(pin, SerialWombatPulseTimerUnits.SW_PULSETIMER_uS, false);
+			return begin(pin, SerialWombatPulseTimerUnits.SW_PULSETIMER_uS, false);
 		}
 
-public 		void  begin(byte pin, SerialWombatPulseTimerUnits units, bool pullUpsEnabled)
+public 		Int16  begin(byte pin, SerialWombatPulseTimerUnits units, bool pullUpsEnabled)
 		{
 			_pin = pin;
 			byte[] tx = { 200, _pin, (byte)SerialWombatPinModes.PIN_MODE_PULSETIMER, pullUpsEnabled?(byte)1:(byte)0, (byte)units, 0x55, 0x55, 0x55 };
-			_sw.sendPacket(tx);
+			return _sw.sendPacket(tx);
 		}
 
 public 		void  refresh()

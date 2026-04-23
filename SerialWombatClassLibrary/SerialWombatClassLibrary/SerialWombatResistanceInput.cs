@@ -59,14 +59,18 @@ Declare and initialize a SerialWombatresistanceInput instance for each pin being
 		/// <summary> Initialize an resistance input on a given pin.</summary>
 		/// 
 		/// <param name="pin"> The Serial Wombat pin to set.  Must be an analog capable pin </param>
-		public void begin(byte pin)
+		public Int16 begin(byte pin)
 		{
 			_pin = pin;
 			byte[] tx = { 200, _pin, (byte)SerialWombatPinModes.PIN_MODE_RESISTANCEINPUT, 0, 0, 0, 0, 0 };
 			byte[] rx;
-			_sw.sendPacket(tx, out rx);
-			byte[] tx1 = { 201, _pin, (byte)SerialWombatPinModes.PIN_MODE_RESISTANCEINPUT, 64, 0, 0xFF, 0x80, 0 };
-			_sw.sendPacket(tx1, out rx);
+			Int16 result =  _sw.sendPacket(tx, out rx);
+			if (result < 0)
+			{
+				return result;
+            }
+            byte[] tx1 = { 201, _pin, (byte)SerialWombatPinModes.PIN_MODE_RESISTANCEINPUT, 64, 0, 0xFF, 0x80, 0 };
+			return _sw.sendPacket(tx1, out rx);
 		}
 
 		/// <summary> Initialize an resistance input on a given pin.</summary>
@@ -76,12 +80,16 @@ Declare and initialize a SerialWombatresistanceInput instance for each pin being
 		/// All non-zero values will be treated as 64 on these platforms.
 		/// <param name="filterConstant"> First Order IIR filter constant, expressed as 1/65536ths .</param>
 		/// Values closer to 65536 give heav
-		public void begin(byte pin, UInt16 averageSamples, UInt16 filterConstant, ResistanceInputPublicDataOutput output)
+		public Int16 begin(byte pin, UInt16 averageSamples, UInt16 filterConstant, ResistanceInputPublicDataOutput output)
 		{
-			begin(pin);
-			byte[] tx = { 201, _pin, (byte)SerialWombatPinModes.PIN_MODE_RESISTANCEINPUT, (byte)(averageSamples & 0xFF), (byte)((averageSamples >> 8) & 0xFF), (byte)(filterConstant & 0xFF), (byte)((filterConstant >> 8) & 0xFF), (byte)output };
+			Int16 result = begin(pin);
+			if (result < 0)
+			{
+				return result;
+            }
+            byte[] tx = { 201, _pin, (byte)SerialWombatPinModes.PIN_MODE_RESISTANCEINPUT, (byte)(averageSamples & 0xFF), (byte)((averageSamples >> 8) & 0xFF), (byte)(filterConstant & 0xFF), (byte)((filterConstant >> 8) & 0xFF), (byte)output };
 			byte[] rx;
-			_sw.sendPacket(tx, out rx);
+			return _sw.sendPacket(tx, out rx);
 		}
 
 		/// <summary> Initialize an resistance input on a given pin.</summary>
@@ -91,12 +99,16 @@ Declare and initialize a SerialWombatresistanceInput instance for each pin being
 		/// All non-zero values will be treated as 64 on these platforms.
 		/// <param name="filterConstant"> First Order IIR filter constant, expressed as 1/65536ths .</param>
 		/// Values closer to 65536 give heav
-		public void begin(byte pin, UInt16 averageSamples, UInt16 filterConstant)
+		public Int16 begin(byte pin, UInt16 averageSamples, UInt16 filterConstant)
 		{
-			begin(pin);
-			byte[] tx = { 201, _pin, (byte)SerialWombatPinModes.PIN_MODE_RESISTANCEINPUT, (byte)(averageSamples & 0xFF), (byte)((averageSamples >> 16) & 0xFF), (byte)(filterConstant & 0xFF), (byte)((filterConstant >> 16) & 0xFF), 0 };
+			Int16 result = begin(pin);
+			if (result < 0)
+			{
+				return result;
+            }
+            byte[] tx = { 201, _pin, (byte)SerialWombatPinModes.PIN_MODE_RESISTANCEINPUT, (byte)(averageSamples & 0xFF), (byte)((averageSamples >> 16) & 0xFF), (byte)(filterConstant & 0xFF), (byte)((filterConstant >> 16) & 0xFF), 0 };
 			byte[] rx;
-			_sw.sendPacket(tx, out rx);
+			return _sw.sendPacket(tx, out rx);
 		}
 
 

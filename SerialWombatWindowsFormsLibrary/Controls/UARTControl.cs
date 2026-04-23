@@ -132,17 +132,19 @@ namespace SerialWombatWindowsFormsLibrary
 
         private void bConfigure_Click(object sender, EventArgs e)
         {
+            int result = 0;
             switch (cbMode.SelectedIndex)
             {
                 case 0:
                 case 1:
                     {
                         SerialWombatUART = new SerialWombatUART(SerialWombatChip);
-                        SerialWombatUART.begin((uint)(int)cbBaudRate.SelectedItem,
+                        result = SerialWombatUART.begin((uint)(int)cbBaudRate.SelectedItem,
                             Pin,
                             pdRx.Pin,
                             pdTx.Pin,
                             (byte)(cbMode.SelectedIndex + 1));
+                     
                     }
                     break;
 
@@ -150,7 +152,7 @@ namespace SerialWombatWindowsFormsLibrary
                     {
                         SerialWombatSWUART sWUART = new SerialWombatSWUART(SerialWombatChip);
                         SerialWombatUART = sWUART;
-                        sWUART.begin((uint)(int)cbBaudRate.SelectedItem,
+                        result = sWUART.begin((uint)(int)cbBaudRate.SelectedItem,
                             Pin,
                             pdRx.Pin,
                             pdTx.Pin,
@@ -162,7 +164,11 @@ namespace SerialWombatWindowsFormsLibrary
                     }
                     break;
             }
-
+            if (result < 0)
+            {
+                MessageBox.Show($"Error configuring UART: {SerialWombatChip.getErrorString(result)}");
+                return;
+            }
             ckbAutosample.Enabled = (pdRx.Pin != 255);
             bTxFile.Enabled = (pdTx.Pin != 255);
         }
@@ -312,13 +318,20 @@ namespace SerialWombatWindowsFormsLibrary
         private void button1_Click(object sender, EventArgs e)
         {
             SerialWombatQueue q = new SerialWombatQueue(SerialWombatChip);
-            q.begin(sbacQueueIndex.Value, Convert.ToUInt16(tbRxSize.Text));
-            q.begin((UInt16)(sbacQueueIndex.Value + Convert.ToUInt16(tbRxSize.Text) + 8), Convert.ToUInt16(tbTxSize.Text));
+            int result = q.begin(sbacQueueIndex.Value, Convert.ToUInt16(tbRxSize.Text));
+            if (result < 0)
+            {
+                MessageBox.Show($"Error configuring queue: {SerialWombatChip.getErrorString(result)}");
+                return;
+            }
+
+            result = q.begin((UInt16)(sbacQueueIndex.Value + Convert.ToUInt16(tbRxSize.Text) + 8), Convert.ToUInt16(tbTxSize.Text));
+            if (result < 0)
+            {
+                MessageBox.Show($"Error configuring queue: {SerialWombatChip.getErrorString(result)}");
+                return;
+            }
         }
 
-        private void button2_Click(object sender, EventArgs e)
-        {
-
-        }
     }
 }

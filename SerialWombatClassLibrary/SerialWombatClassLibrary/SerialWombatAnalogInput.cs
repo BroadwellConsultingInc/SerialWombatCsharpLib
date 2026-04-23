@@ -93,16 +93,21 @@ https://youtu.be/_EKlrEVaEhg
 		/// All non-zero values will be treated as 64 on these platforms.
 		/// \param filterConstant First Order IIR filter constant, expressed as 1/65536ths .
 		/// Values closer to 65536 give heav
-		public void begin(byte pin, UInt16 averageSamples = 64, UInt16 filterConstant = 0xFF80, AnalogInputPublicDataOutput output = AnalogInputPublicDataOutput.Raw)
+		public Int16 begin(byte pin, UInt16 averageSamples = 64, UInt16 filterConstant = 0xFF80, AnalogInputPublicDataOutput output = AnalogInputPublicDataOutput.Raw)
 		{
 			_pin = pin;
 			_pinMode = (byte)SerialWombatPinModes.PIN_MODE_ANALOGINPUT;
 			byte[] tx = { 200, _pin, _pinMode, 0, 0, 0, 0, 0 };
 
-			_sw.sendPacket(tx);
-			byte[] tx1 = { 201, _pin, _pinMode, (byte)(averageSamples & 0xFF), (byte)((averageSamples >> 8) & 0xFF), (byte)(filterConstant & 0xFF), (byte)((filterConstant >> 8) & 0xFF), (byte)output };
-			_sw.sendPacket(tx1);
-		}
+			Int16 result = _sw.sendPacket(tx);
+			if (result < 0)
+			{
+				return result;
+            }
+            byte[] tx1 = { 201, _pin, _pinMode, (byte)(averageSamples & 0xFF), (byte)((averageSamples >> 8) & 0xFF), (byte)(filterConstant & 0xFF), (byte)((filterConstant >> 8) & 0xFF), (byte)output };
+			result = _sw.sendPacket(tx1);
+			return result;
+        }
 
 
 		/// \brief Retreive a raw A/D measurement and convert it to mV

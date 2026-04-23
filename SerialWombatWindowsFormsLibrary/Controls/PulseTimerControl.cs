@@ -159,7 +159,12 @@ namespace SerialWombatWindowsFormsLibrary.Controls
         {
             try
             {
-                PulseTimer.begin(PulseTimer.Pin, ckbUseMs.Checked? SerialWombatPulseTimerUnits.SW_PULSETIMER_mS: SerialWombatPulseTimerUnits.SW_PULSETIMER_uS, ckbPullUp.Checked);
+                int result= PulseTimer.begin(PulseTimer.Pin, ckbUseMs.Checked? SerialWombatPulseTimerUnits.SW_PULSETIMER_mS: SerialWombatPulseTimerUnits.SW_PULSETIMER_uS, ckbPullUp.Checked);
+                    if (result < 0)
+                    {
+                        MessageBox.Show($"Error configuring Pulse Timer: {SerialWombatChip.getErrorString(result)}");
+                        return;
+                }
                 if (SerialWombatChip.isSW18() || SerialWombatChip.isSW08())
                 {
                     ((SerialWombatPulseTimer_18AB)PulseTimer).configurePublicDataOutput((SerialWombatPulseTimerPublicData)enumDropdown1.selectedItem);

@@ -199,7 +199,7 @@ namespace WombatPanelWindowsForms
             {
                 GroupBox gb = (GroupBox)b.Parent;
                 ComboBox cbString = (ComboBox)gb.Controls[0];
-              
+
                 SerialWombatPacket wp = new SerialWombatPacket(cbString.Text);
                 wp = wp.TypedPacket();
                 if (!ManualEntryStrings.Contains(cbString.Text))
@@ -231,7 +231,7 @@ namespace WombatPanelWindowsForms
             if (tbLog.InvokeRequired)
             {
                 var d = new SafeCallDelegate(LogData);
-                tbLog.Invoke(d, new object[] { sent, received,i2CAddress });
+                tbLog.Invoke(d, new object[] { sent, received, i2CAddress });
             }
             else
             {
@@ -245,7 +245,7 @@ namespace WombatPanelWindowsForms
                     rd = "// " + SerialWombatPacketDecoder.decode(received.Data, true);
                 }
                 string address = "";
-                if ( i2CAddress != 0)
+                if (i2CAddress != 0)
                 {
                     address = $"0x{i2CAddress:X2}: ";
                 }
@@ -275,6 +275,8 @@ namespace WombatPanelWindowsForms
                         }
                         catch { }
                     }
+
+
                     try
                     {
                         sw.begin(sps.SelectedPort, tsmiResetSWCOnOpen.Checked, sps.SelectedPortType);
@@ -325,7 +327,37 @@ namespace WombatPanelWindowsForms
 
                             }
                             tbLog.AppendText(swdata);
-                            graphicPinSelectorControl1.Enabled = true;
+                            graphicPinSelectorControl1.Enabled = !sw.inBoot;
+                        }
+                        else if (sw.isSW08())
+                        {
+                            int ver = (b[4] - 0x30) * 100 + (b[5] - 0x30) * 10 + b[6] - 0x30;
+                            if (sw.inBoot)
+                            {
+                                MessageBox.Show($"This Serial Wombat chip is in bootloader mode.  Upload a hex file through the tools menu.  Most Wombat Panel operations will not work.");
+                            }
+                            int packetTime = communicationsTest(100);
+                            string swdata = "";
+                            swdata += ($"Serial Wombat SW08B on port {sps.SelectedPort} detected, firmware version {(char)b[4]}.{(char)b[5]}.{(char)b[6]} {Environment.NewLine}");
+                            /* TODO
+                             {
+                                 string s = "";
+                                 for (int i = 0; i < sw.uniqueIdentifierLength; ++i)
+                                 {
+                                     s += $"0x{sw.uniqueIdentifier[i]:X2} ";
+                                 }
+                                 swdata += ($"Unique Id: {s} {Environment.NewLine}");
+                             }
+                             swdata += ($"Device ID: {sw.deviceIdentifier}, Revision: {sw.deviceRevision} {Environment.NewLine}");
+                            */
+                            swdata += ($"Source Voltage: {sw._supplyVoltagemV / 1000.0}{Environment.NewLine}");
+                            swdata += $"Packet time: {packetTime}mS per packet{Environment.NewLine}";
+                            if (packetTime > 5)
+                            {
+                                swdata += ("mS per packet may be slow due to Serial Port Settings.  Consider seeing if latency settings can be improved in the Port's Windows Device manager Advanced Properties");
+                            }
+                            tbLog.AppendText(swdata);
+                            graphicPinSelectorControl1.Enabled = !sw.inBoot;
                         }
                     }
                     catch
@@ -545,7 +577,7 @@ namespace WombatPanelWindowsForms
             return msPerPacket;
         }
 
-       
+
 
         private void createSW08BCArrayFromHexToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -582,7 +614,7 @@ namespace WombatPanelWindowsForms
         {
             string[] l = tbLog.Lines;
             string output = "const uint8_t initializationArray[SW_INITCOUNT][8] = {" + Environment.NewLine;
-            Regex r = new Regex(@"^\s*Tx:\s+(\w\w)\s+(\w\w)\s+(\w\w)\s+(\w\w)\s+(\w\w)\s+(\w\w)\s+(\w\w)\s+(\w\w)");
+            Regex r = new Regex(@"^0x..:\s*Tx:\s+(\w\w)\s+(\w\w)\s+(\w\w)\s+(\w\w)\s+(\w\w)\s+(\w\w)\s+(\w\w)\s+(\w\w)");
             int initCount = 0;
             foreach (string s in l)
             {
@@ -728,12 +760,31 @@ namespace WombatPanelWindowsForms
                 ChipDictionary.Add(address, swc);
                 SerialWombatChip.SendDelegate LogDataDelegate = new SerialWombatChip.SendDelegate(LogData);
                 swc.SendDelegates.Add(LogDataDelegate);
-                swc.begin(CurrentSerialWombatChip.Serial,false);
+                swc.begin(CurrentSerialWombatChip.Serial, false);
                 CurrentSerialWombatChip = swc;
             }
             graphicPinSelectorControl1.SerialWombatChip = CurrentSerialWombatChip;
             graphicPinSelectorControl1.Model = CurrentSerialWombatChip.ModelEnum;
             Text = CurrentSerialWombatChip.description;
+        }
+
+        private void extractFlashToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            IntelHex.HexData memory = new IntelHex.HexData();
+            for (uint address = 0; address < 0x40000; address += 4)
+            {
+                memory.Fill32(address,address+4,                CurrentSerialWombatChip.readFlashAddress(address));
+            }
+
+            SaveFileDialog sfd = new SaveFileDialog();
+            sfd.DefaultExt = ".hex";
+            if (sfd.ShowDialog() == DialogResult.OK)
+            {
+                StreamWriter sw = new StreamWriter(sfd.FileName);
+                sw.Write(memory.toHexFileString(0,0x40000));
+                sw.Close();
+            }
+
         }
     }
 

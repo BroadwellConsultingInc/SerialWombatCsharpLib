@@ -95,8 +95,13 @@ namespace SerialWombatWindowsFormsLibrary.Controls
         private void bConfigure_Click(object sender, EventArgs e)
         {
             quadEnc = new SerialWombatQuadEnc_18AB(SerialWombatChip);
-            quadEnc.begin(Pin, swpdSecondPin.Pin, sbsiDebounce.value,
+            Int16 result =  quadEnc.begin(Pin, swpdSecondPin.Pin, sbsiDebounce.value,
                 ckbPullUps.Checked,(QuadEncReadModes) eddAction.selectedItem);
+                if (result < 0)
+            {
+                    MessageBox.Show($"Error configuring quad encoder: { SerialWombatChip.getErrorString(result)}");
+                    return;
+            }
 
             if (SerialWombatChip.isSW18()  || SerialWombatChip.isSW08())
             {

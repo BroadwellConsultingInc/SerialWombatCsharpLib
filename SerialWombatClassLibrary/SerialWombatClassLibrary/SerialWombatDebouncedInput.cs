@@ -56,16 +56,16 @@ namespace SerialWombat
 		{
 			_sw = serialWombatChip;
 		}
-public 		void  begin(byte pin)
+public Int16 begin(byte pin)
 		{
-			begin(pin, 30, true, true);
+			return begin(pin, 30, true, true);
 		}
 
-public 		void  begin(byte pin, UInt16 debounce_mS, bool invert, bool usePullUp)
+public 		Int16  begin(byte pin, UInt16 debounce_mS, bool invert, bool usePullUp)
 		{
 			_pin = pin;
 			byte[] tx = { 200, _pin, 10, (byte)(debounce_mS & 0xFF), (byte)((debounce_mS >> 8) & 0xFF), invert?(byte)1:(byte)0, 0, usePullUp ? (byte)1 : (byte)0 };
-			_sw.sendPacket(tx);
+			return _sw.sendPacket(tx);
 		}
 
 		public 	override	bool  digitalRead()

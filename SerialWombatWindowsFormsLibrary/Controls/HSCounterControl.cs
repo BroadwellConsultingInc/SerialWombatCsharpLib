@@ -112,8 +112,13 @@ namespace SerialWombatWindowsFormsLibrary.Controls
         {
             try
             {
-                hscounter.begin(Pin, (SerialWombatHSCounterPublicData)enumDropdown1.selectedItem, sbsiFramesBetweenUpdates.value, sbsiPublicDataDivisor.value);
-               
+                int result = hscounter.begin(Pin, (SerialWombatHSCounterPublicData)enumDropdown1.selectedItem, sbsiFramesBetweenUpdates.value, sbsiPublicDataDivisor.value);
+                if (result < 0)
+                {
+                    MessageBox.Show($"Error configuring HSCounter: {SerialWombatChip.getErrorString(result)}");
+                    return;
+                }
+
             }
             catch (Exception ex)
             {

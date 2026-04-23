@@ -35,7 +35,11 @@ namespace SerialWombatWindowsFormsLibrary.Controls
         }
         private void bConfig_Click(object sender, EventArgs e)
         {
-            vga.begin(Pin, sixteenBitAddressControl1.Value);
+            int result = vga.begin(Pin, sixteenBitAddressControl1.Value);
+            if (result < 0)
+            {
+                MessageBox.Show($"Error configuring VGA: {SerialWombatChip.getErrorString(result)}");
+            }
         }
 
         private void bLoad_Click(object sender, EventArgs e)

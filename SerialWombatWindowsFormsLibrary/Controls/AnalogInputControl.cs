@@ -155,7 +155,12 @@ namespace SerialWombatWindowsFormsLibrary
             {
                 // AnalogInput = new AnalogInput(Pin, SerialWombatChip,Pin, (AnalogInPublicDataSelection)comboBox1.SelectedIndex, Convert.ToUInt16(tbFilterConstant.Text), Convert.ToUInt16(tbAverage.Text)); 
                 
-                AnalogInput.begin(Pin, Convert.ToUInt16(tbAverage.Text), Convert.ToUInt16(tbFilterConstant.Text), (AnalogInputPublicDataOutput)comboBox1.SelectedIndex);
+                Int16 result = AnalogInput.begin(Pin, Convert.ToUInt16(tbAverage.Text), Convert.ToUInt16(tbFilterConstant.Text), (AnalogInputPublicDataOutput)comboBox1.SelectedIndex);
+                if (result < 0)
+                {
+                    MessageBox.Show($"Error configuring Analog Input: {SerialWombatChip.getErrorString(result)}");
+                    return;
+                }
                 bSample.Enabled = true;
                 ckbAutosample.Enabled = true;
                 bGenCode.Enabled = true;    

@@ -160,69 +160,72 @@ public enum SerialWombatDataSources
 
 
 
-public enum SerialWombatCommands
-{
-	CMD_ECHO = '!', ///< ('!')
-	CMD_READ_BUFFER_ASCII = 'G',///< ('G')
-	CMD_ASCII_SET_PIN = 'P', ///< ('P')
-	CMD_RESET = 'R', ///< ('R')
-	CMD_SET_BUFFER_ASCII = 'S',///< ('S')
-	CMD_RESYNC = 'U',///< ('U')
-	CMD_VERSION = 'V',///< ('V')
-	CMD_SUPPLYVOLTAGE = 'v',///< ('v')
-	COMMAND_BINARY_READ_PIN_BUFFFER = 0x81, ///< (0x81)
-	COMMAND_BINARY_SET_PIN_BUFFFER = 0x82, ///< (0x82)
-	COMMAND_BINARY_READ_USER_BUFFER = 0x83, ///< (0x83)
-	COMMAND_BINARY_WRITE_USER_BUFFER = 0x84, ///< (0x84)
-	COMMAND_BINARY_WRITE_USER_BUFFER_CONTINUE = 0x85, ///< (0x85)
-	COMMAND_BINARY_QUEUE_INITIALIZE = 0x90, ///< (0x90)
-	COMMAND_BINARY_QUEUE_ADD_BYTES = 0x91, ///< (0x91)
-	COMMAND_BINARY_QUEUE_ADD_7BYTES = 0x92, ///< (0x92)
-	COMMAND_BINARY_QUEUE_READ_BYTES = 0x93, ///< (0x93)
-	COMMAND_BINARY_QUEUE_INFORMATION = 0x94, ///< (0x94)
-	COMMAND_BINARY_QUEUE_CLONE = 0x95, ///< (0x95)
-	COMMAND_BINARY_CONFIG_DATALOGGER = 0x96, ///< (0x96)
-    COMMAND_BINARY_CONFIGURE = 0x9F, ///< (0x9F)
-	COMMAND_BINARY_READ_RAM = 0xA0, ///< (0xA0)
-	COMMAND_BINARY_READ_FLASH = 0xA1, ///< (0xA1)
-	COMMAND_BINARY_READ_EEPROM = 0xA2, ///< (0xA2)
-	COMMAND_BINARY_WRITE_RAM = 0xA3, ///< (0xA3)
-	COMMAND_BINARY_WRITE_FLASH = 0xA4, ///< (0xA4)
-	COMMAND_CALIBRATE_ANALOG = 0xA5, ///< (0xA5)
-	COMMAND_ENABLE_2ND_UART = 0xA6, ///< (0xA6)
-	COMMAND_READ_LAST_ERROR_PACKET = 0xA7, ///< (0xA7)
-	COMMAND_UART0_TX_7BYTES = 0xB0, ///< (0xB0)
-	COMMAND_UART0_RX_7BYTES = 0xB1, ///< (0xB1)
-	COMMAND_UART1_TX_7BYTES = 0xB2, ///< (0xB2)
-	COMMAND_UART1_RX_7BYTES = 0xB3, ///< (0xB3)
-	COMMAND_BINARY_TEST_SEQUENCE = 0xB4, ///< (0xB4)
-	COMMAND_BINARY_RW_PIN_MEMORY = 0xB5, ///< (0xB5)
-	COMMAND_CAPTURE_STARTUP_SEQUENCE = 0xB6, ///< (0xB6)
-	CONFIGURE_PIN_MODE0 = 200, ///< (200)
-	CONFIGURE_PIN_MODE1 = 201, ///< (201)
-	CONFIGURE_PIN_MODE2 = 202, ///< (202)
-	CONFIGURE_PIN_MODE3 = 203, ///< (203)
-	CONFIGURE_PIN_MODE4 = 204, ///< (204)
-	CONFIGURE_PIN_MODE5 = 205, ///< (205)
-	CONFIGURE_PIN_MODE6 = 206, ///< (206)
-	CONFIGURE_PIN_MODE7 = 207, ///< (207)
-	CONFIGURE_PIN_MODE8 = 208, ///< (208)
-	CONFIGURE_PIN_MODE9 = 209, ///< (209)
-	CONFIGURE_PIN_MODE10 = 210, ///< (210)
-	CONFIGURE_PIN_OUTPUTSCALE = 210, ///< (210)
-	CONFIGURE_PIN_INPUTPROCESS = 211, ///< (211)
-	CONFIGURE_PIN_SWI2C = 212, ///< (212)
-	CONFIGURE_PIN_MODE_DISABLE = 219, ///< (219)
-	CONFIGURE_PIN_MODE_HW_0 = 220, ///< (220)
-	CONFIGURE_CHANNEL_MODE_HW_1 = 221, ///< (221)
-	CONFIGURE_CHANNEL_MODE_HW_2 = 222, ///< (222)
-	CONFIGURE_CHANNEL_MODE_HW_3 = 223, ///< (223)
-	Unknown = 256, // Will cause exception if loaded into a byte
-}
+    public enum SerialWombatCommands
+    {
+        CMD_ECHO = '!',
+        CMD_READ_BUFFER_ASCII = 'G',
+        CMD_ASCII_SET_PIN = 'P',
+        CMD_RESET = 'R',
+        CMD_SET_BUFFER_ASCII = 'S',
+        CMD_RESYNC = 'U',
+        CMD_VERSION = 'V',
+        CMD_SUPPLYVOLTAGE = 'v',
+        COMMAND_BINARY_READ_PIN_BUFFFER = 0x81,
+        COMMAND_BINARY_SET_PIN_BUFFFER = 0x82,
+        COMMAND_BINARY_READ_USER_BUFFER = 0x83,
+        COMMAND_BINARY_WRITE_USER_BUFFER = 0x84,
+        COMMAND_BINARY_WRITE_USER_BUFFER_CONTINUE = 0x85,
+        COMMAND_BINARY_PIN_POLL_THRESHOLD = 0x8F,
+        COMMAND_BINARY_QUEUE_INITIALIZE = 0x90,
+        COMMAND_BINARY_QUEUE_ADD_BYTES = 0x91,
+        COMMAND_BINARY_QUEUE_ADD_7BYTES = 0x92,
+        COMMAND_BINARY_QUEUE_READ_BYTES = 0x93,
+        COMMAND_BINARY_QUEUE_INFORMATION = 0x94,
+        COMMAND_BINARY_QUEUE_CLONE = 0x95,
+        COMMAND_BINARY_CONFIG_DATALOGGER = 0x96,
+        COMMAND_BINARY_CONFIGURE = 0x9F,
+        COMMAND_BINARY_READ_RAM = 0xA0,
+        COMMAND_BINARY_READ_FLASH = 0xA1,
+        COMMAND_BINARY_READ_EEPROM = 0xA2,
+        COMMAND_BINARY_WRITE_RAM = 0xA3,
+        COMMAND_BINARY_WRITE_FLASH = 0xA4,
+        COMMAND_CALIBRATE_ANALOG = 0xA5,
+        COMMAND_ENABLE_2ND_UART = 0xA6,
+        COMMAND_READ_LAST_ERROR_PACKET = 0xA7,
+        COMMAND_UART0_TX_7BYTES = 0xB0,
+        COMMAND_UART0_RX_7BYTES = 0xB1,
+        COMMAND_UART1_TX_7BYTES = 0xB2,
+        COMMAND_UART1_RX_7BYTES = 0xB3,
+        COMMAND_BINARY_TEST_SEQUENCE = 0xB4,
+        COMMAND_BINARY_RW_PIN_MEMORY = 0xB5,
+        COMMAND_CAPTURE_STARTUP_SEQUENCE = 0xB6,
+        COMMAND_ADJUST_FREQUENCY = 0xB7,
+        CONFIGURE_PIN_MODE0 = 200,
+        CONFIGURE_PIN_MODE1 = 201,
+        CONFIGURE_PIN_MODE2 = 202,
+        CONFIGURE_PIN_MODE3 = 203,
+        CONFIGURE_PIN_MODE4 = 204,
+        CONFIGURE_PIN_MODE5 = 205,
+        CONFIGURE_PIN_MODE6 = 206,
+        CONFIGURE_PIN_MODE7 = 207,
+        CONFIGURE_PIN_MODE8 = 208,
+        CONFIGURE_PIN_MODE9 = 209,
+        CONFIGURE_PIN_MODE10 = 210,
+        CONFIGURE_PIN_OUTPUTSCALE = 210,
+        CONFIGURE_PIN_INPUTPROCESS = 211,
+		CONFIGURE_PIN_SWI2C = 212, ///< (212)
+        CONFIGURE_CHANNEL_MODE_CHECK_MODE_SUPPORTED = 218,
+        CONFIGURE_PIN_MODE_DISABLE = 219,
+        CONFIGURE_PIN_MODE_HW_0 = 220,
+        CONFIGURE_CHANNEL_MODE_HW_1 = 221,
+        CONFIGURE_CHANNEL_MODE_HW_2 = 222,
+        CONFIGURE_CHANNEL_MODE_HW_3 = 223,
+        Unknown = 256
+    }
 
 
 
-public enum SerialWombatPinModes
+    public enum SerialWombatPinModes
 {
 	PIN_MODE_DIGITALIO = 0,
 	PIN_MODE_CONTROLLED = 1,
@@ -233,7 +236,8 @@ public enum SerialWombatPinModes
 	PIN_MODE_HBRIDGE = 6,
 	PIN_MODE_WATCHDOG = 7,
 	PIN_MODE_PROTECTED_OUTPUT = 8,
-	PIN_MODE_TM1637 = 11,
+    PIN_MODE_DEBOUNCED_INPUT = 10, ///< (10)
+        PIN_MODE_TM1637 = 11,
 	PIN_MODE_WS2812 = 12, ///< (12)
 	PIN_MODE_SW_UART = 13, ///< (13)
 	PIN_MODE_INPUT_PROCESSOR = 14, ///< (14)
@@ -256,10 +260,167 @@ public enum SerialWombatPinModes
 	PIN_MODE_QUEUED_PULSE_OUTPUT = 34,
 	PIN_MODE_FREQUENCY_OUTPUT = 36,
 	PIN_MODE_IR_RX = 37,
+	PIN_MODE_IR_TX = 38,
+	PIN_MODE_BLINK = 40,
+     PIN_MODE_SPI = 41,
 	PIN_MODE_UNKNOWN = 255
 }
 
+    /// <summary>
+    /// Serial Wombat error codes.
+    /// </summary>
+    public enum SW_ERROR_t
+    {
+        /// <summary>(#32767)</summary>
+        SW_ERROR_UNNUMBERED_ERROR = 32767,
 
+        /// <summary>(#1) Pins must be on the same microcontroller part (e.g. PORTA, PORTB, etc.). See datasheet of micro for port assignments.</summary>
+        SW_ERROR_PINS_MUST_BE_ON_SAME_PORT = 1,
+
+        /// <summary>(#2) A number bigger than 65535 was provided to convert to a 16 bit value</summary>
+        SW_ERROR_ASCII_NUMBER_TOO_BIG_16 = 2,
+
+        /// <summary>(#3) A Pin mode was indicated that is not available on this model or version of Serial Wombat chip</summary>
+        SW_ERROR_UNKNOWN_PIN_MODE = 3,
+
+        /// <summary>(#4) A Packet starting with 'R' was received but didn't have the correct following bytes to cause a reset</summary>
+        SW_ERROR_RESET_STRING_INCORRECT = 4,
+
+        /// <summary>(#5) The first byte of a received packet does not correspond with a command supported by this model of Serial Wombat chip</summary>
+        SW_ERROR_INVALID_COMMAND = 5,
+
+        /// <summary>(#6) There was not sufficient space in the queue or user area to complete the command.</summary>
+        SW_ERROR_INSUFFICIENT_SPACE = 6,
+
+        /// <summary>(#7) A count greater than 4 was provided as a number of bytes to write to count user buffer</summary>
+        SW_ERROR_WUB_COUNT_GT_4 = 7,
+
+        /// <summary>(#8) An attempt to write to a user buffer address outside the user buffer was attempted.</summary>
+        SW_ERROR_WUB_INVALID_ADDRESS = 8,
+
+        /// <summary>(#9) A call to Write User Buffer Continue would have written out of bounds.</summary>
+        SW_ERROR_WUB_CONTINUE_OUTOFBOUNDS = 9,
+
+        /// <summary>(#10) Addresses Read From Flash must be even.</summary>
+        SW_ERROR_RF_ODD_ADDRESS = 10,
+
+        /// <summary>(#11) An attempt to write or erase flash was made to a protected or non-existent area</summary>
+        SW_ERROR_FLASH_WRITE_INVALID_ADDRESS = 11,
+
+        /// <summary>(#12) The pin command 0xC1, 0xC2, etc is not supported by this pin mode (May vary by model)</summary>
+        SW_ERROR_INVALID_PIN_COMMAND = 12,
+
+        /// <summary>(#13) The called pin command 0xC1, 0xC2 was called before other required prior commands (e.g. 0xC0)</summary>
+        SW_ERROR_PIN_CONFIG_WRONG_ORDER = 13,
+
+        /// <summary>(#14) The command references an index that is greater or equal to the number of leds</summary>
+        SW_ERROR_WS2812_INDEX_GT_LEDS = 14,
+
+        /// <summary>(#15) The commanded pin does not have the hardware support to perform the commanded pin mode</summary>
+        SW_ERROR_PIN_NOT_CAPABLE = 15,
+
+        /// <summary>(#16) The requested hardware or software resource in use has already been exclusively claimed by another pin</summary>
+        SW_ERROR_HW_RESOURCE_IN_USE = 16,
+
+        /// <summary>(#17) The pin configuration parameter in Byte 3 was invalid</summary>
+        SW_ERROR_INVALID_PARAMETER_3 = 17,
+
+        /// <summary>(#18) The pin configuration parameter in Byte 4 was invalid</summary>
+        SW_ERROR_INVALID_PARAMETER_4 = 18,
+
+        /// <summary>(#19) The pin configuration parameter in Byte 5 was invalid</summary>
+        SW_ERROR_INVALID_PARAMETER_5 = 19,
+
+        /// <summary>(#20) The pin configuration parameter in Byte 6 was invalid</summary>
+        SW_ERROR_INVALID_PARAMETER_6 = 20,
+
+        /// <summary>(#21) The pin configuration parameter in Byte 7 was invalid</summary>
+        SW_ERROR_INVALID_PARAMETER_7 = 21,
+
+        /// <summary>(#22) The pin number indicated was greater than the greatest available pin</summary>
+        SW_ERROR_PIN_NUMBER_TOO_HIGH = 22,
+
+        /// <summary>(#23) The pin number indicated is currently being used for Serial Wombat protocol communications</summary>
+        SW_ERROR_PIN_IS_COMM_INTERFACE = 23,
+
+        /// <summary>(#24) The unlock value provided to write analog calibration was incorrect.</summary>
+        SW_ERROR_ANALOG_CAL_WRONG_UNLOCK = 24,
+
+        /// <summary>(#25) The unlock value provided to enable the 2nd interface was incorrect.</summary>
+        SW_ERROR_2ND_INF_WRONG_UNLOCK = 25,
+
+        /// <summary>(#26) The 2nd interface hardware was not available to claim</summary>
+        SW_ERROR_2ND_INF_UNAVAILABLE = 26,
+
+        /// <summary>(#27) A UART operation was requested but the UART was not initialized</summary>
+        SW_ERROR_UART_NOT_INITIALIZED = 27,
+
+        /// <summary>(#28) Byte 1 of the command was invalid</summary>
+        SW_ERROR_CMD_BYTE_1 = 28,
+
+        /// <summary>(#29) Byte 2 of the command was invalid</summary>
+        SW_ERROR_CMD_BYTE_2 = 29,
+
+        /// <summary>(#30) Byte 3 of the command was invalid</summary>
+        SW_ERROR_CMD_BYTE_3 = 30,
+
+        /// <summary>(#31) Byte 4 of the command was invalid</summary>
+        SW_ERROR_CMD_BYTE_4 = 31,
+
+        /// <summary>(#32) Byte 5 of the command was invalid</summary>
+        SW_ERROR_CMD_BYTE_5 = 32,
+
+        /// <summary>(#33) Byte 6 of the command was invalid</summary>
+        SW_ERROR_CMD_BYTE_6 = 33,
+
+        /// <summary>(#34) Byte 7 of the command was invalid</summary>
+        SW_ERROR_CMD_BYTE_7 = 34,
+
+        /// <summary>(#35) Invalid baud rate enumeration</summary>
+        SW_ERROR_CMD_UNSUPPORTED_BAUD_RATE = 35,
+
+        /// <summary>(#36)</summary>
+        SW_ERROR_QUEUE_RESULT_INSUFFICIENT_USER_SPACE = 36,
+
+        /// <summary>(#37)</summary>
+        SW_ERROR_QUEUE_RESULT_UNALIGNED_ADDRESS = 37,
+
+        /// <summary>(#38)</summary>
+        SW_ERROR_QUEUE_RESULT_INVALID_QUEUE = 38,
+
+        /// <summary>(#39)</summary>
+        SW_ERROR_QUEUE_RESULT_FULL = 39,
+
+        /// <summary>(#40)</summary>
+        SW_ERROR_QUEUE_RESULT_EMPTY = 40,
+
+        /// <summary>(#41)</summary>
+        SW_ERROR_DATA_NOT_AVAILABLE = 41,
+
+        /// <summary>(#42) The TM1637 pin is configured for the wrong TM1637 mode to process the command</summary>
+        SW_ERROR_TM1637_WRONG_MODE = 42,
+
+        /// <summary>(#43) An attempt to read user buffer address outside the user buffer was attempted.</summary>
+        SW_ERROR_RUB_INVALID_ADDRESS = 43,
+
+        /// <summary>(#44) The command index for an output scaling command is not supported on this firmware</summary>
+        SW_ERROR_UNKNOWN_OUTPUTSCALE_COMMAND = 44,
+
+        /// <summary>(#45) The command index for an inputProcess command is not supported on this firmware</summary>
+        SW_ERROR_UNKNOWN_INPUT_PROCESS_COMMAND = 45,
+
+        /// <summary>(#46) The pulse on change entry number exceeded the number of entries</summary>
+        SW_ERROR_PULSE_ON_CHANGE_ENTRY_OUT_OF_RANGE = 46,
+
+        /// <summary>(#47) The pulse on change Mode requested is unknown</summary>
+        SW_ERROR_PULSE_ON_CHANGE_UNKNOWN_MODE = 47,
+
+        /// <summary>(#48) The Serial Wombat Chip returned less than 8 bytes (Used at host level, not firmware)</summary>
+        SW_ERROR_LESS_THAN_8_BYTES_RETURNED = 48,
+
+        /// <summary>(#49) The library was used in an unsupported manner, such as calling a communication command from an interrupt when communication was in progress</summary>
+        SW_ERROR_REENTRANCY_NOT_SUPPORTED = 49
+    }
 
     public partial class SerialWombatChip
     {
@@ -312,6 +473,52 @@ public enum SerialWombatPinModes
 		public bool IsSerial = false;
 		public bool IsTCP = false;
         NetworkStream networkStream = null;
+
+
+        /// <summary>
+        /// Returns a human readable string for a Serial Wombat error.
+        /// This version auto-generates text from the enum name.
+        /// </summary>
+        /// <param name="error">The error value.</param>
+        /// <returns>Description of the error.</returns>
+        public static string getErrorString(int error)
+		{
+			if (Enum.IsDefined(typeof(SW_ERROR_t), error))
+			{
+				return getErrorString((SW_ERROR_t)error);
+			}
+			else
+			{
+				return $"Unknown error #{error}";
+			}
+        }
+
+        /// <summary>
+        /// Returns a human readable string for a Serial Wombat error.
+        /// This version auto-generates text from the enum name.
+        /// </summary>
+        /// <param name="error">The error value.</param>
+        /// <returns>Description of the error.</returns>
+        public static string getErrorString(SW_ERROR_t error)
+        {
+            string name = error.ToString();
+
+            const string prefix = "SW_ERROR_";
+            if (name.StartsWith(prefix))
+            {
+                name = name.Substring(prefix.Length);
+            }
+
+            name = name.Replace('_', ' ').ToLowerInvariant();
+
+            // Capitalize first letter
+            if (name.Length > 0)
+            {
+                name = char.ToUpperInvariant(name[0]) + name.Substring(1);
+            }
+
+            return $"{name} (#{(int)error})";
+        }
 
     }
 }

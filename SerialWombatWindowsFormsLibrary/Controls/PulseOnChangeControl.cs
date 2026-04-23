@@ -159,8 +159,12 @@ namespace SerialWombatWindowsFormsLibrary
 
         private void bConfigure_Click(object sender, EventArgs e)
         {
-            PulseOnChange.begin(Pin, (SerialWombatPinStates)edActive.selectedItem, (SerialWombatPinStates)edInactive.selectedItem,
+            int result = PulseOnChange.begin(Pin, (SerialWombatPinStates)edActive.selectedItem, (SerialWombatPinStates)edInactive.selectedItem,
                 sbsiActiveTime.value, sbsiInactiveTime.value, rbLogicalOr.Checked, sbsiPWMPeriod.value, sbsiDutyCycle.value);
+            if (result < 0)
+            {
+                MessageBox.Show($"Error configuring Pulse on Change: {SerialWombatChip.getErrorString(result)}");
+            }
 
         }
 

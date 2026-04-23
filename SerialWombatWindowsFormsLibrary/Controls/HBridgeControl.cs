@@ -84,7 +84,12 @@ namespace SerialWombatWindowsFormsLibrary.Controls
         {
             hBridge = new SerialWombatHBridge_18AB(SerialWombatChip);
 
-            hBridge.begin(Pin, pddSecondPin.Pin,(SerialWombatHBridgeDriverMode)edDriver.selectedItem);
+            int result = hBridge.begin(Pin, pddSecondPin.Pin,(SerialWombatHBridgeDriverMode)edDriver.selectedItem);
+            if (result < 0)
+            {
+                MessageBox.Show($"Error configuring HBridge: {SerialWombatChip.getErrorString(result)}");
+                return;
+            }
             hBridge.setPeriod_SW18AB_uS(Convert.ToUInt32(textBox1.Text));
             sbsiPower.Enabled= true;
             bOff.Enabled= true;

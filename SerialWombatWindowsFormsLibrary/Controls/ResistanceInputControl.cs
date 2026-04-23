@@ -135,7 +135,12 @@ namespace SerialWombatWindowsFormsLibrary.Controls
             try
             {
                 ResistanceInput = new SerialWombatResistanceInput(SerialWombatChip);
-                ResistanceInput.begin(Pin, Convert.ToUInt16(tbAverage.Text), Convert.ToUInt16(tbFilterConstant.Text), (ResistanceInputPublicDataOutput)comboBox1.SelectedIndex);
+                int result = ResistanceInput.begin(Pin, Convert.ToUInt16(tbAverage.Text), Convert.ToUInt16(tbFilterConstant.Text), (ResistanceInputPublicDataOutput)comboBox1.SelectedIndex);
+                if (result < 0)
+                {
+                    MessageBox.Show($"Error configuring Resistance Input: {SerialWombatChip.getErrorString(result)}");
+                    return;
+                }
                 ckbAutosample.Enabled = true;
                 bGenCode.Enabled = true;
             }

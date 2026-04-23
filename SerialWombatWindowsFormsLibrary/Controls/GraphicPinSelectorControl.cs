@@ -295,7 +295,7 @@ namespace SerialWombatWindowsFormsLibrary
             clearLastClick();
             if (x <= (pictureBox1.Width / 3.0) / pictureBox1.Width)
             {
-                if (y  >= 17.0 / 324 && y <= 32.0 / 324)
+                if (y >= 17.0 / 324 && y <= 32.0 / 324)
                 {
                     _lastClickReset = true;
                 }
@@ -405,7 +405,7 @@ namespace SerialWombatWindowsFormsLibrary
                 {
                     return (13);
                 }
-                if (y >= 254.0/324 && y <= 269.0 / 324)
+                if (y >= 254.0 / 324 && y <= 269.0 / 324)
                 {
                     return (12);
                 }
@@ -1092,6 +1092,22 @@ namespace SerialWombatWindowsFormsLibrary
         private void iRRxToolStripMenuItem_Click(object sender, EventArgs e)
         {
             IRRxForm irrxf = new IRRxForm(SerialWombatChip, _lastClickWombatPin);
+            irrxf.Show();
+            irrxf.Top = FindForm().Top + 50;
+            irrxf.Left = FindForm().Left + 50;
+        }
+
+        private void tsmiSPI_Click(object sender, EventArgs e)
+        {
+            SPIForm spi = new SPIForm(SerialWombatChip, _lastClickWombatPin);
+            spi.Show();
+            spi.Top = FindForm().Top + 50;
+            spi.Left = FindForm().Left + 50;
+        }
+
+        private void tsmiIRTx_Click(object sender, EventArgs e)
+        {
+            IRTxForm irrxf = new IRTxForm(SerialWombatChip, _lastClickWombatPin);
             irrxf.Show();
             irrxf.Top = FindForm().Top + 50;
             irrxf.Left = FindForm().Left + 50;

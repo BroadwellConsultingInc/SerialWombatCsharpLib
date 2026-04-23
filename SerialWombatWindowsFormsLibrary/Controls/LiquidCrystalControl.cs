@@ -64,25 +64,15 @@ namespace SerialWombatWindowsFormsLibrary
         private void bConfig_Click(object sender, EventArgs e)
         {
             lcd = new SerialWombatLiquidCrystal(SerialWombatChip, swpdRS.Pin, Pin, swpdD4.Pin, swpdD5.Pin, swpdD6.Pin, swpdD7.Pin);
-            lcd.begin((byte)nudColumns.Value, (byte)nudRows.Value);
+            int result = lcd.begin((byte)nudColumns.Value, (byte)nudRows.Value);
+            if (result < 0)
+            {
+                MessageBox.Show($"Error configuring LCD: {SerialWombatChip.getErrorString(result)}");
+                return;
+            }
             gbControls.Enabled = true;
 
-            CodeGenerated(CodeGenerationPlatform.CSharp,
-                $@"
-                // Configure Liquid Crystal on pin {Pin}
-                SerialWombatLiquidCrystal lcd = 
-                new SerialWombatLiquidCrystal(SerialWombatChip, 
-                {swpdRS.Pin}, // RS Pin
-                {Pin},  // E Pin
-                {swpdD4.Pin},  // D4 Pin
-                {swpdD5.Pin},  // D5 Pin
-                {swpdD6.Pin},  // D6 Pin
-                {swpdD7.Pin}); // D7 Pin
-            lcd.begin(
-                {(byte)nudColumns.Value},  // Columns
-             {(byte)nudRows.Value}); //Rows
-             "); 
-                
+           
         }
 
         private void bSetRowOffsets_Click(object sender, EventArgs e)

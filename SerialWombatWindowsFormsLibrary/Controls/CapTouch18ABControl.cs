@@ -36,8 +36,12 @@ namespace SerialWombatWindowsFormsLibrary.Controls
 
         private void bConfigure_Click_1(object sender, EventArgs e)
         {
-            ct.begin(Pin, sbsiChargeTime.value, sbsiDelay.value);
-
+            int result = ct.begin(Pin, sbsiChargeTime.value, sbsiDelay.value);
+            if (result < 0)
+            {
+                MessageBox.Show($"Error configuring Cap Touch: {SerialWombatChip.getErrorString(result)}");
+                return;
+            }
             publicDataMonitorControl1.begin(SerialWombatChip, Pin);
         }
 

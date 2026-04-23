@@ -33,8 +33,12 @@ namespace SerialWombatWindowsFormsLibrary.Controls
         private void bConfigure_Click(object sender, EventArgs e)
         {
             irrx = new SerialWombatIRRx(SerialWombatChip);
-            irrx.begin(Pin, 0, ckbUseRepeat.Checked, ckbActiveHigh.Checked ? SerialWombatPinStates.SW_HIGH : SerialWombatPinStates.SW_LOW,
+            int result = irrx.begin(Pin, 0, ckbUseRepeat.Checked, ckbActiveHigh.Checked ? SerialWombatPinStates.SW_HIGH : SerialWombatPinStates.SW_LOW,
                 sbsiTimeout.value, sbsiTimeoutValue.value, ckbUseAddress.Checked, sbacAddress.Value,(SerialWombatIRRxPublicDataOutput) enumDropdown1.selectedItem);
+            if (result < 0)
+            {
+                MessageBox.Show($"Error configuring IRRx: {result}");
+            }
         }
 
         int lineNumber = 0;

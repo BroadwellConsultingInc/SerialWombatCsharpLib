@@ -60,6 +60,7 @@
         void threadfunc()
         {
             Bootloading = true;
+            SerialWombatChip.readVersion();
             if (!SerialWombatChip.inBoot && reset)
             {
                 status = "Setting Jump to Boot";

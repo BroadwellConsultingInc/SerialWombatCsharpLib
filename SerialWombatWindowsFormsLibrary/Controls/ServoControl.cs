@@ -47,7 +47,7 @@ namespace SerialWombatWindowsFormsLibrary
         {
             try
             {
-                Servo.attach(Pin, Convert.ToUInt16(tbFixedTime.Text),
+                Int16 result = Servo.attach(Pin, Convert.ToUInt16(tbFixedTime.Text),
                     (UInt16)(Convert.ToUInt16(tbVariableTime.Text) + Convert.ToUInt16(tbFixedTime.Text)), ckbReverse.Checked);
 
 

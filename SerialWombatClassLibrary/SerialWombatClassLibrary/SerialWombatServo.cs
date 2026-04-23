@@ -18,45 +18,49 @@ namespace SerialWombat
 			_pinMode = (byte)SerialWombatPinModes.PIN_MODE_SERVO;
 		}
 
-		public void attach(byte pin)
+		public Int16 attach(byte pin)
 		{
 			_pin = pin;
-			initializeServo();
+			return initializeServo();
 
 
 		}
 
-		public void attach(byte pin, bool reverse)
+		public Int16 attach(byte pin, bool reverse)
 		{
 			_pin = pin;
 			_reverse = reverse;
-			initializeServo();
+			return initializeServo();
 		}
 
-		public void initializeServo()
+		public Int16 initializeServo()
 		{
 			byte[] tx = { 200, _pin, (byte)SerialWombatPinModes.PIN_MODE_SERVO, _pin, (byte)(_position & 0xFF), (byte)((_position >> 8) & 0xFF), _reverse ? (byte)1 : (byte)0, 0x55 };
 			byte[] rx;
-			_sw.sendPacket(tx, out rx);
-			byte[] tx2 = { 201, _pin, (byte)SerialWombatPinModes.PIN_MODE_SERVO, (byte)(_min & 0xFF), (byte)((_min >> 8) & 0xFF), (byte)((_max - _min) & 0xFF), (byte)(((_max - _min) >> 8) & 0xFF), 0x55 };
-			_sw.sendPacket(tx2, out rx);
+			Int16 result = _sw.sendPacket(tx, out rx);
+			if (result < 0)
+				{
+				return result;
+            }
+            byte[] tx2 = { 201, _pin, (byte)SerialWombatPinModes.PIN_MODE_SERVO, (byte)(_min & 0xFF), (byte)((_min >> 8) & 0xFF), (byte)((_max - _min) & 0xFF), (byte)(((_max - _min) >> 8) & 0xFF), 0x55 };
+			return _sw.sendPacket(tx2, out rx);
 
 		}
-		public void attach(byte pin, UInt16 min, UInt16 max)
+		public Int16 attach(byte pin, UInt16 min, UInt16 max)
 		{
 			_pin = pin;
 			_min = min;
 			_max = max;
-			initializeServo();
+			return initializeServo();
 		}
 
-		public void attach(byte pin, UInt16 min, UInt16 max, bool reverse)
+		public Int16 attach(byte pin, UInt16 min, UInt16 max, bool reverse)
 		{
 			_pin = pin;
 			_min = min;
 			_max = max;
 			_reverse = reverse;
-			initializeServo();
+			return initializeServo();
 		}
 		public void write(byte angle)
 		{
@@ -95,11 +99,16 @@ namespace SerialWombat
 			scaledOutput = new SerialWombatAbstractScaledOutput(serialWombatChip);
 		}
 
-		public new void attach(byte pin, UInt16 min, UInt16 max, bool reverse)
+		public new Int16 attach(byte pin, UInt16 min, UInt16 max, bool reverse)
         {
 			_pin = pin;
-			base.attach(_pin, min, max, reverse);
-			scaledOutput.begin(_pin, _pinMode);
+			Int16 result = base.attach(_pin, min, max, reverse);
+			if (result < 0)
+				{
+				return result;
+            }
+            scaledOutput.begin(_pin, _pinMode);
+			return result;
         }
 
 	}

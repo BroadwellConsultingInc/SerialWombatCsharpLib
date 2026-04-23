@@ -115,13 +115,18 @@ public 		void  write(UInt16 value)
         public SerialWombatQuadEnc_18AB(SerialWombatChip serialWombatChip) : base(serialWombatChip)
         { }
 
-        new public void begin(byte pin, byte secondPin, UInt16 debounce_mS = 10, bool pullUpsEnabled = true, QuadEncReadModes readState = QuadEncReadModes.QE_ONBOTH_POLL)
+        new public Int16 begin(byte pin, byte secondPin, UInt16 debounce_mS = 10, bool pullUpsEnabled = true, QuadEncReadModes readState = QuadEncReadModes.QE_ONBOTH_POLL)
         {
 			_pin = pin;
             _pinMode = (byte)SerialWombatPinModes.PIN_MODE_QUADRATUREENCODER;
-            base.begin(pin,secondPin,debounce_mS,pullUpsEnabled,readState);
+            Int16 result = base.begin(pin,secondPin,debounce_mS,pullUpsEnabled,readState);
+            if (result < 0)
+            {
+                return result;
+            }
             processedInput = new SerialWombatAbstractProcessedInput(_sw);
             processedInput.begin(_pin, _pinMode);
+            return result;
         }
         public Int16 writeMinMaxIncrementTargetPin(UInt16 min = 65535, UInt16 max = 0, UInt16 increment = 1, byte targetPin = 255)
         {

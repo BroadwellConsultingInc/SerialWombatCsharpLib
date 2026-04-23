@@ -69,8 +69,13 @@ namespace SerialWombatWindowsFormsLibrary.Controls
             try
             {
                 
-                Pwm.begin(Pin, sbsiDutyCycle.value, ckbInvertSignal.Checked ); 
-       
+                int result = Pwm.begin(Pin, sbsiDutyCycle.value, ckbInvertSignal.Checked ); 
+                if (result < 0)
+                {
+                    MessageBox.Show($"Error configuring PWM: {SerialWombatChip.getErrorString(result)}");
+                    return;
+                }
+
                 if (SerialWombatChip.isSW18() || SerialWombatChip.isSW08())
                 {
                     Pwm.setPeriod_SW18AB_uS(Convert.ToUInt32(tbSW18ABPeriod.Text));

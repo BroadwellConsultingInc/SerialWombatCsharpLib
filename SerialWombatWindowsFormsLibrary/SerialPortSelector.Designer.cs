@@ -39,6 +39,7 @@
             cbI2CAddress = new System.Windows.Forms.ComboBox();
             ckbNoAddressing = new System.Windows.Forms.CheckBox();
             toolTip1 = new System.Windows.Forms.ToolTip(components);
+            ckbStayInBoot = new System.Windows.Forms.CheckBox();
             SuspendLayout();
             // 
             // button1
@@ -54,7 +55,7 @@
             // 
             // bCancel
             // 
-            bCancel.Location = new System.Drawing.Point(147, 213);
+            bCancel.Location = new System.Drawing.Point(147, 193);
             bCancel.Name = "bCancel";
             bCancel.Size = new System.Drawing.Size(75, 23);
             bCancel.TabIndex = 0;
@@ -124,7 +125,7 @@
             // ckbNoAddressing
             // 
             ckbNoAddressing.AutoSize = true;
-            ckbNoAddressing.Location = new System.Drawing.Point(132, 253);
+            ckbNoAddressing.Location = new System.Drawing.Point(134, 226);
             ckbNoAddressing.Name = "ckbNoAddressing";
             ckbNoAddressing.Size = new System.Drawing.Size(104, 19);
             ckbNoAddressing.TabIndex = 13;
@@ -133,11 +134,23 @@
             ckbNoAddressing.UseVisualStyleBackColor = true;
             ckbNoAddressing.CheckedChanged += ckbNoAddressing_CheckedChanged;
             // 
+            // ckbStayInBoot
+            // 
+            ckbStayInBoot.AutoSize = true;
+            ckbStayInBoot.Location = new System.Drawing.Point(134, 251);
+            ckbStayInBoot.Name = "ckbStayInBoot";
+            ckbStayInBoot.Size = new System.Drawing.Size(89, 19);
+            ckbStayInBoot.TabIndex = 13;
+            ckbStayInBoot.Text = "Stay In Boot";
+            ckbStayInBoot.UseVisualStyleBackColor = true;
+            ckbStayInBoot.CheckedChanged += ckbNoAddressing_CheckedChanged;
+            // 
             // SerialPortSelector
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             ClientSize = new System.Drawing.Size(250, 312);
+            Controls.Add(ckbStayInBoot);
             Controls.Add(ckbNoAddressing);
             Controls.Add(label2);
             Controls.Add(cbI2CAddress);
@@ -166,5 +179,6 @@
         private System.Windows.Forms.ComboBox cbI2CAddress;
         private System.Windows.Forms.CheckBox ckbNoAddressing;
         private System.Windows.Forms.ToolTip toolTip1;
+        private System.Windows.Forms.CheckBox ckbStayInBoot;
     }
 }

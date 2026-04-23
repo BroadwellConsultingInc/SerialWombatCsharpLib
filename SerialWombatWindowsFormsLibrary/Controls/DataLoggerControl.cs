@@ -39,7 +39,12 @@ namespace SerialWombatWindowsFormsLibrary.Controls
         {
             dataToLog = new List<Type>();
             if (ckbQueueFrameNumber.Checked) { dataToLog.Add(typeof(UInt16)); bytesPerLogEntry += sizeof(UInt16); }
-            logger.begin(sbacAddress.Value, sbacLen.Value, ckbQueueFrameNumber.Checked, ckbQueueOnChange.Checked, (DataLoggerPeriod)edQueueingPeriod.selectedItem);
+            int result = logger.begin(sbacAddress.Value, sbacLen.Value, ckbQueueFrameNumber.Checked, ckbQueueOnChange.Checked, (DataLoggerPeriod)edQueueingPeriod.selectedItem);
+            if (result < 0)
+            {
+                MessageBox.Show($"Error configuring Data Logger: {SerialWombatChip.getErrorString(result)}");
+                return;
+            }
             bAddPin.Enabled = true;
         }
 

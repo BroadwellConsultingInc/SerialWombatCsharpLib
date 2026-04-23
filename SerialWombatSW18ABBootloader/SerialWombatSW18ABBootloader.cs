@@ -68,7 +68,33 @@
                 Thread.Sleep(50);
                 status = "EnteringBootMode";
                 //SerialWombatChip.sendPacketNoResponse("ReSeT!#*");
-                byte[] res = Encoding.ASCII.GetBytes("UUUUUUUUReSeT!#*UUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUUBoOtLoAdUUUUUUUU");
+                List<Byte> bootString = new List<Byte>();
+                if (SerialWombatChip.i2cAddress != 0xFF)
+                {
+                    bootString.Add(SerialWombatChip.i2cAddress);
+                }
+                bootString.AddRange(Encoding.ASCII.GetBytes("UUUUUUUU"));
+                if (SerialWombatChip.i2cAddress != 0xFF)
+                {
+                    bootString.Add(SerialWombatChip.i2cAddress);
+                }
+                bootString.AddRange(Encoding.ASCII.GetBytes("ReSeT!#*"));
+                for (int i = 0; i < 30; ++i)
+                {
+                    if (SerialWombatChip.i2cAddress != 0xFF)
+                    {
+                        bootString.Add(SerialWombatChip.i2cAddress);
+                    }
+                    bootString.AddRange(Encoding.ASCII.GetBytes("UUUUUUUU"));
+                    if (SerialWombatChip.i2cAddress != 0xFF)
+                    {
+                        bootString.Add(SerialWombatChip.i2cAddress);
+                    }
+                    bootString.AddRange(Encoding.ASCII.GetBytes("BoOtLoAd"));
+                }
+                
+
+                byte[] res = bootString.ToArray();
                 SerialWombatChip.Serial.write(res, res.Length);
                 Thread.Sleep(500);
             }

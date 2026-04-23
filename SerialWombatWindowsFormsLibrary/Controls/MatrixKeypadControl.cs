@@ -69,7 +69,7 @@ namespace SerialWombatWindowsFormsLibrary
             {
                 QueueMode = 1;
             }
-            keypad.begin(Pin, Convert.ToByte(tbRow0.Text),
+            int result =  keypad.begin(Pin, Convert.ToByte(tbRow0.Text),
                 Convert.ToByte(tbRow1.Text),
                 Convert.ToByte(tbRow2.Text),
                 Convert.ToByte(tbRow3.Text),
@@ -79,6 +79,13 @@ namespace SerialWombatWindowsFormsLibrary
                     Convert.ToByte(tbCol3.Text),
                     PublicDataMode,
                     QueueMode,(byte)nudKeyDelay.Value);
+
+            if (result < 0)
+            {
+                MessageBox.Show($"Error configuring Keypad: {SerialWombatChip.getErrorString(result)}");
+                return;
+            }
+
             byte[] asciiText = Encoding.ASCII.GetBytes(tbAscii.Text);
             for (byte i = 0; i < 16 && i < asciiText.Length; ++i)
             {

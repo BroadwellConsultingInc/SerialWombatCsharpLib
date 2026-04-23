@@ -46,7 +46,12 @@ namespace SerialWombatWindowsFormsLibrary.Controls
             try
             {
                 fo = new SerialWombatFrequencyOutput(SerialWombatChip);
-                fo.begin(Pin, sbsiMaxFrequency.value, ckbLowFrequency.Checked, sbsiDutyCycle.value);
+                int result = fo.begin(Pin, sbsiMaxFrequency.value, ckbLowFrequency.Checked, sbsiDutyCycle.value);
+                if (result < 0)
+                {
+                    MessageBox.Show($"Error configuring Frequency Output: {SerialWombatChip.getErrorString(result)}");
+                    return;
+                }
 
                 fo.writePublicData(sbsiFrequency.value);
                 sbsiFrequency.Enabled = true;

@@ -58,6 +58,7 @@
             createSW08BCArrayFromHexToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             sendStayInBootToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             communicationsTestToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            extractFlashToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             portStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             portOpenSerialMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             portOpenTCPMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -244,7 +245,7 @@
             // 
             // toolsToolStripMenuItem
             // 
-            toolsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { tsmiDownloadNewHexFile, tsmiReadRam, tsmiCArray, createSW08BCArrayFromHexToolStripMenuItem, sendStayInBootToolStripMenuItem, communicationsTestToolStripMenuItem });
+            toolsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { tsmiDownloadNewHexFile, tsmiReadRam, tsmiCArray, createSW08BCArrayFromHexToolStripMenuItem, sendStayInBootToolStripMenuItem, communicationsTestToolStripMenuItem, extractFlashToolStripMenuItem });
             toolsToolStripMenuItem.Name = "toolsToolStripMenuItem";
             toolsToolStripMenuItem.Size = new System.Drawing.Size(47, 20);
             toolsToolStripMenuItem.Text = "&Tools";
@@ -290,6 +291,13 @@
             communicationsTestToolStripMenuItem.Size = new System.Drawing.Size(249, 22);
             communicationsTestToolStripMenuItem.Text = "Communications Test";
             communicationsTestToolStripMenuItem.Click += communicationsTestToolStripMenuItem_Click;
+            // 
+            // extractFlashToolStripMenuItem
+            // 
+            extractFlashToolStripMenuItem.Name = "extractFlashToolStripMenuItem";
+            extractFlashToolStripMenuItem.Size = new System.Drawing.Size(249, 22);
+            extractFlashToolStripMenuItem.Text = "ExtractFlash";
+            extractFlashToolStripMenuItem.Click += extractFlashToolStripMenuItem_Click;
             // 
             // portStripMenuItem
             // 
@@ -539,7 +547,7 @@
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Name = "Form1";
-            Text = "Wombat Panel V2.2.20 20251220";
+            Text = "Wombat Panel V2.2.30  20260423";
             Load += Form1_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
@@ -609,6 +617,7 @@
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.ComboBox cbI2CAddress;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.ToolStripMenuItem extractFlashToolStripMenuItem;
     }
 }
 

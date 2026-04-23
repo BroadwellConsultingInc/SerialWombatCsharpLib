@@ -115,8 +115,13 @@ namespace SerialWombatWindowsFormsLibrary
             {
                 labelArray[i].Visible = i < nudNumberOfLEDs.Value;
             }
-            Ws2812.begin(Pin, (byte)nudNumberOfLEDs.Value, sbacUserBufferAddress.Value);
-            
+            int result = Ws2812.begin(Pin, (byte)nudNumberOfLEDs.Value, sbacUserBufferAddress.Value);
+            if (result < 0)
+            {
+                MessageBox.Show($"Error configuring WS2812: {SerialWombatChip.getErrorString(result)}");
+                return;
+            }
+
             CodeGenerated(CodeGenerationPlatform.CSharp,
                $@"  // Initialize WS2812
             SerialWombatWS2812 Ws2812 = new SerialWombatWS2812(serialWombatChip);
@@ -136,7 +141,12 @@ namespace SerialWombatWindowsFormsLibrary
                 MessageBox.Show("Set the first and second boxes in the Write LED area to different colors.");
                 return;
             }
-            Ws2812.barGraph(serialWombatPublicDataControl1.DataSourceValue, labelArray[0].BackColor, labelArray[1].BackColor, sbsiMin.value, sbsiMax.value);
+            int result = Ws2812.barGraph(serialWombatPublicDataControl1.DataSourceValue, labelArray[0].BackColor, labelArray[1].BackColor, sbsiMin.value, sbsiMax.value);
+            if (result < 0)
+            {
+                MessageBox.Show($"Error configuring WS2812 BarGraph: {SerialWombatChip.getErrorString(result)}");
+                return;
+            }
 
             CodeGenerated(CodeGenerationPlatform.CSharp,
               $@"  // Configure WS2812 BarGraph
@@ -152,7 +162,12 @@ namespace SerialWombatWindowsFormsLibrary
 
         private void bConfigAnimation_Click(object sender, EventArgs e)
         {
-            Ws2812.writeAnimationUserBufferIndex(sbacAnimationIndex.Value, (byte)nudTotalFrames.Value);
+            int result = Ws2812.writeAnimationUserBufferIndex(sbacAnimationIndex.Value, (byte)nudTotalFrames.Value);
+            if (result < 0)
+            {
+                MessageBox.Show($"Error configuring WS2812 Animation: {SerialWombatChip.getErrorString(result)}");
+                return;
+            }
             CodeGenerated(CodeGenerationPlatform.CSharp,
                 $@"  // Configure WS2812 Animation Index and # of frames
 
@@ -193,7 +208,12 @@ namespace SerialWombatWindowsFormsLibrary
             }
             Codegen += "};" + Environment.NewLine;
 
-            Ws2812.writeAnimationFrame((byte)nudFrameToWrite.Value, colors);
+            int result = Ws2812.writeAnimationFrame((byte)nudFrameToWrite.Value, colors);
+            if (result < 0)
+            {
+                MessageBox.Show($"Error writing WS2812 Animation Frame: {SerialWombatChip.getErrorString(result)}");
+                return;
+            }
 
             Codegen += @$"
                 Ws2812.writeAnimationFrame({(byte)nudFrameToWrite.Value}, colors); 
@@ -211,7 +231,12 @@ namespace SerialWombatWindowsFormsLibrary
 
         private void bAnimationStart_Click(object sender, EventArgs e)
         {
-            Ws2812.writeMode(SWWS2812Mode.ws2812ModeAnimation);
+            int result = Ws2812.writeMode(SWWS2812Mode.ws2812ModeAnimation);
+            if (result < 0)
+            {
+                MessageBox.Show($"Error starting WS2812 Animation: {SerialWombatChip.getErrorString(result)}");
+                return;
+            }
 
             CodeGenerated(CodeGenerationPlatform.CSharp,
                 @" // Start Animation
@@ -221,8 +246,18 @@ Ws2812.writeMode(SWWS2812Mode.ws2812ModeAnimation);
 
         private void bTestSequence_Click(object sender, EventArgs e)
         {
-            Ws2812.begin(Pin, (byte)nudNumberOfLEDs.Value, sbacUserBufferAddress.Value);
-            Ws2812.writeMode(SWWS2812Mode.ws2812ModeChase);
+            int result = Ws2812.begin(Pin, (byte)nudNumberOfLEDs.Value, sbacUserBufferAddress.Value);
+            if (result < 0)
+            {
+                MessageBox.Show($"Error configuring WS2812: {SerialWombatChip.getErrorString(result)}");
+                return;
+            }
+            result = Ws2812.writeMode(SWWS2812Mode.ws2812ModeChase);
+            if (result < 0)
+            {
+                MessageBox.Show($"Error starting WS2812 Test Sequence: {SerialWombatChip.getErrorString(result)}");
+                return;
+            }
             CodeGenerated(CodeGenerationPlatform.CSharp,
               $@"  // Initialize WS2812 to Test Sequence
             SerialWombatWS2812 Ws2812 = new SerialWombatWS2812(serialWombatChip);
@@ -248,9 +283,6 @@ Ws2812.writeMode(SWWS2812Mode.ws2812ModeAnimation);
             }
         }
 
-        private void ckbReverseRG_CheckedChanged(object sender, EventArgs e)
-        {
-
-        }
+       
     }
 }

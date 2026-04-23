@@ -41,7 +41,12 @@ namespace SerialWombatWindowsFormsLibrary.Controls
             {
                 addr = sbacIndex.Value;
             }
-            qpo.begin(Pin, phliInit.Value == 1, phliIdle.Value == 1, rbms.Checked, addr);
+            int result = qpo.begin(Pin, phliInit.Value == 1, phliIdle.Value == 1, rbms.Checked, addr);
+            if (result < 0)
+            {
+                MessageBox.Show($"Error configuring Queued Pulse Output: {SerialWombatChip.getErrorString(result)}");
+                return;
+            }
             gbQueue.Text = $"Queued Pulse Output pin {Pin}";
             groupBox5.Enabled = true;
         }

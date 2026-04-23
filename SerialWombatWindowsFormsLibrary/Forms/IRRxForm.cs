@@ -36,7 +36,7 @@ namespace SerialWombatWindowsFormsLibrary.Forms
             sltef.ShowDialog();
             if (sltef.Success)
             {
-                this.Text = $"{sltef.outputString} High Speed Counter on pin {irRxControl1.Pin}";
+                this.Text = $"{sltef.outputString} IR Rx on pin {irRxControl1.Pin}";
                 irRxControl1.Name = sltef.outputString;
                 
             }

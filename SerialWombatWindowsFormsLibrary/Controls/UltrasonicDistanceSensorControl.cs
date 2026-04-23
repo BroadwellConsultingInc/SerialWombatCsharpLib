@@ -131,8 +131,12 @@ namespace SerialWombatWindowsFormsLibrary.Controls
 
         private void bConfigure_Click(object sender, EventArgs e)
         {
-            sensor.begin(Pin, UltrasonicDriver.HC_SR04, Convert.ToByte(tbTriggerPin.Text));
-           
+            int result = sensor.begin(Pin, UltrasonicDriver.HC_SR04, Convert.ToByte(tbTriggerPin.Text));
+            if (result < 0)
+            {
+                MessageBox.Show($"Error configuring sensor: {SerialWombatChip.getErrorString(result)}");
+            }
+
 
         }
 

@@ -70,7 +70,12 @@ namespace SerialWombatWindowsFormsLibrary.Controls
 
 
             _queue = new SerialWombatQueue(SerialWombatChip);
-            _queue.begin(_address, _length, SerialWombatQueueType.QUEUE_TYPE_RAM_BYTE);
+            Int16 result = _queue.begin(_address, _length, SerialWombatQueueType.QUEUE_TYPE_RAM_BYTE);
+            if (result < 0)
+            {
+                MessageBox.Show($"Error configuring Queue: {SerialWombatChip.getErrorString(result)}");
+                return;
+            }
 
             groupBox1.Text = $"Queue at 0x{_address:X4}, Length ${_length}";
         }

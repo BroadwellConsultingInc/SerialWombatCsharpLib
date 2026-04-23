@@ -125,7 +125,12 @@ namespace SerialWombatWindowsFormsLibrary.Controls
 
         private void bConfigure_Click(object sender, EventArgs e)
         {
-            debouncedInput.begin(Pin, sbsiDebouncePeriod.value, ckbInvert.Checked, ckbPullUp.Checked);
+            int result = debouncedInput.begin(Pin, sbsiDebouncePeriod.value, ckbInvert.Checked, ckbPullUp.Checked);
+            if (result < 0)
+            {
+                MessageBox.Show($"Error configuring Debounced Input: {SerialWombatChip.getErrorString(result)}");
+                return;
+            }
         }
 
         private void bSample_Click(object sender, EventArgs e)
