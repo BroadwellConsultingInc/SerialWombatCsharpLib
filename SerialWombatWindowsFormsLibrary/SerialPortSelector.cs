@@ -26,8 +26,7 @@ namespace SerialWombatWindowsFormsLibrary
         private void SerialPortSelector_Load(object sender, EventArgs e)
         {
             listBox1.Items.AddRange(SerialPort.GetPortNames());
-            MessageBox.Show("Starting with this version, a new bridge application with addressing is required.  It is available in Arduino Examples.  For multichip setups, select the address in the box at the bottom.");
-        }
+         }
 
         private void button1_Click(object sender, EventArgs e)
         {

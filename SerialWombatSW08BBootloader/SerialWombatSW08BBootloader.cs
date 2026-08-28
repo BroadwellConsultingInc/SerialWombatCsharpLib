@@ -100,6 +100,15 @@
                 return;
             }
             status = "In Boot Mode";
+
+            if (SerialWombatChip.verifySW08ConfigurationBits() == false)
+            {
+                Bootloading = false;
+                result = "Failed to verify SW08 configuration bits.  Check WCH programming check boxes and try again.";
+                Thread.Sleep(1000);
+                return;
+            }
+
             status = "Erasing";
 
             SerialWombatChip.eraseFlashPage(0);

@@ -1266,12 +1266,12 @@ namespace SerialWombat
         /// <summary>
         /// Latest firmware value expected by this version of the library for SW18AB devices.
         /// </summary>
-        public const uint SW18AB_LATEST_FIRMWARE = 223;
+        public const uint SW18AB_LATEST_FIRMWARE = 224;
 
         /// <summary>
         /// Latest firmware value expected by this version of the library for SW08B devices.
         /// </summary>
-        public const uint SW08B_LATEST_FIRMWARE = 223;
+        public const uint SW08B_LATEST_FIRMWARE = 224;
 
         /// <summary>
         /// Latest firmware value expected by this version of the library for SW4B devices.
@@ -1327,6 +1327,21 @@ namespace SerialWombat
             {
                 return v == SW4B_LATEST_FIRMWARE;
             }
+        }
+
+
+
+        public bool verifySW08ConfigurationBits()
+        {
+            if (isSW08())
+            {
+                UInt32 configBits = readFlashAddress(0x1FFFF800);
+                return ((configBits & 0x00FF0000) == 0xFF0000);
+                
+            }
+           
+
+            return true;
         }
 
         /// <summary>

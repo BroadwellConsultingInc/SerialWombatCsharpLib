@@ -1,22 +1,23 @@
-﻿using System;
+﻿using IntelHex;
+using SerialWombat;
+using SerialWombatFirmwareUtility;
+using SerialWombatSW08BBootloader;
+using SerialWombatSW18ABBootloader;
+using SerialWombatWindowsFormsLibrary;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Net.Sockets;
+using System.Reflection;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows.Forms;
-using SerialWombat;
-using SerialWombatWindowsFormsLibrary;
-using SerialWombatSW18ABBootloader;
-using SerialWombatSW08BBootloader;
-using IntelHex;
-using System.Diagnostics;
-using System.Reflection;
-using System.Text.RegularExpressions;
-using System.Net.Sockets;
 
 namespace WombatPanelWindowsForms
 {
@@ -29,9 +30,6 @@ namespace WombatPanelWindowsForms
             //Add menu item onClick.  These don't seem to be supported by the designer at this point.
             portOpenTCPMenuItem.Click += PortOpenTCPMenuItem_Click;
             portOpenI2CBridgeMenuItem.Click += PortOpenI2CBridgeMenuItem_Click;
-            portCloseMenuItem.Click += PortCloseMenuItem_Click;
-            tsmiDownloadNewHexFile.Click += tsmiDownloadNewHexFile_Click_1;
-            tsmiReadRam.Click += TsmiReadRam_Click;
 
             int gbHeight = 0;
             for (int i = 0; i < 5; ++i)
@@ -82,24 +80,9 @@ namespace WombatPanelWindowsForms
             }
         }
 
-        private void PortCloseMenuItem_Click(object sender, EventArgs e)
-        {
-            if (CurrentSerialWombatChip != null)
-            {
 
-                CurrentSerialWombatChip.Serial.Port.Close();
 
-            }
-        }
 
-        private void TsmiReadRam_Click(object sender, EventArgs e)
-        {
-            /*TODO
-            Ram r = new Ram();
-            r.ReadAll(WombatList.Last());
-            tbLog.AppendText(r.ToString());
-            */
-        }
 
         private void TsmiDownloadNewHexFile_Click(object sender, EventArgs e)
         {
@@ -175,7 +158,8 @@ namespace WombatPanelWindowsForms
 
         private List<GroupBox> ManualEntryBoxes = new List<GroupBox>();
         private List<string> ManualEntryStrings = new List<string>();
-
+        private Queue<SerialWombatPacket> PacketLogQueue = new Queue<SerialWombatPacket>();
+        private bool LoggingPackets = false;
 
         private GroupBox createManualEntryBox(int x, int y)
         {
@@ -250,6 +234,15 @@ namespace WombatPanelWindowsForms
                     address = $"0x{i2CAddress:X2}: ";
                 }
                 tbLog.AppendText($"{address}Tx: {sent.RawString}  {sd} {Environment.NewLine}{address}Rx: {received.RawString} {rd}{Environment.NewLine}{Environment.NewLine}");
+            }
+
+            if (LoggingPackets)
+            {
+                PacketLogQueue.Enqueue(sent);
+                while (PacketLogQueue.Count > 24)
+                {
+                    PacketLogQueue.Dequeue();
+                }
             }
 
 
@@ -465,7 +458,15 @@ namespace WombatPanelWindowsForms
 
         private void startToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            CurrentSerialWombatChip.StartCommandCapture();
+            if (CurrentSerialWombatChip.isSW18())
+            {
+                CurrentSerialWombatChip.StartCommandCapture();
+            }
+            else if (CurrentSerialWombatChip.isSW08())
+            {
+                LoggingPackets = true;
+                PacketLogQueue.Clear();
+            }
         }
 
         private void cancelToolStripMenuItem_Click(object sender, EventArgs e)
@@ -476,8 +477,38 @@ namespace WombatPanelWindowsForms
 
         private void stopAndStoreToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            CurrentSerialWombatChip.StopCommandCapture();
-            CurrentSerialWombatChip.StoreCommandCapture();
+            if (CurrentSerialWombatChip.isSW08())
+            {
+                //TODO check if commands area is erased.  If not, throw message.
+                LoggingPackets = false;
+                CurrentSerialWombatChip.eraseFlashPage(0); // Just enables writes for App mode.
+                UInt32 address = 0x08003F00;
+                List<byte> bytesToWrite = new List<byte>();
+                while (PacketLogQueue.Count > 0)
+                {
+                    SerialWombatPacket p = PacketLogQueue.Dequeue();
+                    bytesToWrite.AddRange(p.Data);
+                    if (bytesToWrite.Count >= 64)
+                    {
+                        CurrentSerialWombatChip.writeUserBuffer(0, bytesToWrite.ToArray(), 64);
+                        CurrentSerialWombatChip.writeFlashRow(address);
+                        address += 64;
+                        bytesToWrite.Clear();
+                    }
+                }
+                if (bytesToWrite.Count > 0)
+                {
+                    CurrentSerialWombatChip.writeUserBuffer(0, bytesToWrite.ToArray(), (UInt16)bytesToWrite.Count);
+                    CurrentSerialWombatChip.writeFlashRow(address);
+                }
+
+            }
+            else if (CurrentSerialWombatChip.isSW18())
+            {
+                CurrentSerialWombatChip.StopCommandCapture();
+                CurrentSerialWombatChip.StoreCommandCapture();
+            }
+
         }
 
         private void readToolStripMenuItem_Click(object sender, EventArgs e)
@@ -773,7 +804,7 @@ namespace WombatPanelWindowsForms
             IntelHex.HexData memory = new IntelHex.HexData();
             for (uint address = 0; address < 0x40000; address += 4)
             {
-                memory.Fill32(address,address+4,                CurrentSerialWombatChip.readFlashAddress(address));
+                memory.Fill32(address, address + 4, CurrentSerialWombatChip.readFlashAddress(address));
             }
 
             SaveFileDialog sfd = new SaveFileDialog();
@@ -781,10 +812,80 @@ namespace WombatPanelWindowsForms
             if (sfd.ShowDialog() == DialogResult.OK)
             {
                 StreamWriter sw = new StreamWriter(sfd.FileName);
-                sw.Write(memory.toHexFileString(0,0x40000));
+                sw.Write(memory.toHexFileString(0, 0x40000));
                 sw.Close();
             }
 
+        }
+
+        private void portCloseMenuItem_Click_1(object sender, EventArgs e)
+        {
+            if (CurrentSerialWombatChip != null)
+            {
+
+                CurrentSerialWombatChip.Serial.Port.Close();
+                reopenSerialToolStripMenuItem.Enabled = true;
+
+            }
+        }
+
+        private void reopenSerialToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (CurrentSerialWombatChip != null)
+            {
+
+                CurrentSerialWombatChip.Serial.Port.Open();
+                reopenSerialToolStripMenuItem.Enabled = false;
+
+            }
+        }
+
+        private void formatArduinoFirmwareCArraysToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                OpenFileDialog ofd = new OpenFileDialog();
+                ofd.Title = "Select Input Directory";
+                if (ofd.ShowDialog() != DialogResult.OK)
+                {
+                    return;
+                }
+                string inputDirectory = Path.GetDirectoryName(ofd.FileName);
+
+                if (inputDirectory == null)
+                    {
+                    MessageBox.Show("Invalid input directory.");
+                    return;
+                }
+                ofd.Title = "Select Output Directory";
+                if (ofd.ShowDialog() != DialogResult.OK)
+                {
+                    return;
+                }   
+                string outputDirectory = Path.GetDirectoryName(ofd.FileName);
+                if (outputDirectory == null)
+                {
+                    MessageBox.Show("Invalid output directory.");
+                    return;
+                }
+                int count = FirmwareFileFormatter.ProcessDirectory(
+                    inputDirectory,
+                    outputDirectory);
+
+                MessageBox.Show(
+                    $"{count} firmware files processed successfully.",
+                    "Firmware Conversion",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    ex.Message,
+                    "Firmware Conversion Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
     }
 

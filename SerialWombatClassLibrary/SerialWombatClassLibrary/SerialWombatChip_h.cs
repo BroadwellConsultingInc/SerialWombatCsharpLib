@@ -263,6 +263,7 @@ public enum SerialWombatDataSources
 	PIN_MODE_IR_TX = 38,
 	PIN_MODE_BLINK = 40,
      PIN_MODE_SPI = 41,
+     PIN_MODE_RANDOM_BLINK = 42,
 	PIN_MODE_UNKNOWN = 255
 }
 

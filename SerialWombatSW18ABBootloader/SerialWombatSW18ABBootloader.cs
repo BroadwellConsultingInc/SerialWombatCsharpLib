@@ -102,6 +102,14 @@
             {
                 status = "Skipping reset...";
             }
+
+            if (SerialWombatChip.verifySW08ConfigurationBits() == false)
+            {
+                Bootloading = false;
+                result = "Failed to verify SW08 configuration bits.  Check WCH programming check boxes and try again.";
+                Thread.Sleep(1000);
+                return;
+            }
             DateTime dateTime = DateTime.Now;
                       Thread.Sleep(100);
             while (SerialWombatChip.Serial.read() >= 0) ;

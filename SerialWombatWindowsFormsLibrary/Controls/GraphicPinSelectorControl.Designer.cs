@@ -48,6 +48,8 @@
             communicationModesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             tsmiSPI = new System.Windows.Forms.ToolStripMenuItem();
             tsmiUART = new System.Windows.Forms.ToolStripMenuItem();
+            tsmiIRRx = new System.Windows.Forms.ToolStripMenuItem();
+            tsmiIRTx = new System.Windows.Forms.ToolStripMenuItem();
             toolStripMenuItem4 = new System.Windows.Forms.ToolStripMenuItem();
             tsmiDebounce = new System.Windows.Forms.ToolStripMenuItem();
             highSpeedCounterToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
@@ -71,8 +73,7 @@
             toolStripMenuItem2 = new System.Windows.Forms.ToolStripMenuItem();
             tsmiWS2812 = new System.Windows.Forms.ToolStripMenuItem();
             label1 = new System.Windows.Forms.Label();
-            tsmiIRRx = new System.Windows.Forms.ToolStripMenuItem();
-            tsmiIRTx = new System.Windows.Forms.ToolStripMenuItem();
+            toolStripMenuItem8 = new System.Windows.Forms.ToolStripMenuItem();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             contextMenuStrip1.SuspendLayout();
@@ -116,7 +117,7 @@
             // 
             contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { tsmiInput, tsmiHigh, tsmiLow, toolStripMenuItem7, tsmiAnalogInput, sW18ABCapTouchToolStripMenuItem, tsmiResistanceInput, tsmiThroughputConsumer, tsmiPinStateViewer, queueToolStripMenuItem, monitorPublicDataToolStripMenuItem, dataLoggerToolStripMenuItem, communicationModesToolStripMenuItem, toolStripMenuItem4, toolStripMenuItem5, toolStripMenuItem6 });
             contextMenuStrip1.Name = "contextMenuStrip1";
-            contextMenuStrip1.Size = new System.Drawing.Size(201, 356);
+            contextMenuStrip1.Size = new System.Drawing.Size(201, 378);
             contextMenuStrip1.Opening += contextMenuStrip1_Opening;
             // 
             // tsmiInput
@@ -209,15 +210,29 @@
             // tsmiSPI
             // 
             tsmiSPI.Name = "tsmiSPI";
-            tsmiSPI.Size = new System.Drawing.Size(180, 22);
+            tsmiSPI.Size = new System.Drawing.Size(103, 22);
             tsmiSPI.Text = "SPI";
             tsmiSPI.Click += tsmiSPI_Click;
             // 
             // tsmiUART
             // 
             tsmiUART.Name = "tsmiUART";
-            tsmiUART.Size = new System.Drawing.Size(180, 22);
+            tsmiUART.Size = new System.Drawing.Size(103, 22);
             tsmiUART.Text = "UART";
+            // 
+            // tsmiIRRx
+            // 
+            tsmiIRRx.Name = "tsmiIRRx";
+            tsmiIRRx.Size = new System.Drawing.Size(103, 22);
+            tsmiIRRx.Text = "IR Rx";
+            tsmiIRRx.Click += iRRxToolStripMenuItem_Click;
+            // 
+            // tsmiIRTx
+            // 
+            tsmiIRTx.Name = "tsmiIRTx";
+            tsmiIRTx.Size = new System.Drawing.Size(103, 22);
+            tsmiIRTx.Text = "IR Tx";
+            tsmiIRTx.Click += tsmiIRTx_Click;
             // 
             // toolStripMenuItem4
             // 
@@ -272,7 +287,7 @@
             // 
             // toolStripMenuItem5
             // 
-            toolStripMenuItem5.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { toolStripMenuItem3, tsmiHBridge, highSpeedClockToolStripMenuItem, tsmiPWM, tsmiPulseOnChange, toolStripMenuItem1, tsmiServo, tsmiWatchdog });
+            toolStripMenuItem5.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { toolStripMenuItem3, tsmiHBridge, highSpeedClockToolStripMenuItem, tsmiPWM, tsmiPulseOnChange, toolStripMenuItem8, toolStripMenuItem1, tsmiServo, tsmiWatchdog });
             toolStripMenuItem5.Name = "toolStripMenuItem5";
             toolStripMenuItem5.Size = new System.Drawing.Size(200, 22);
             toolStripMenuItem5.Text = "Digital Output Modes";
@@ -336,25 +351,25 @@
             // tsmiLiquidCrystal
             // 
             tsmiLiquidCrystal.Name = "tsmiLiquidCrystal";
-            tsmiLiquidCrystal.Size = new System.Drawing.Size(180, 22);
+            tsmiLiquidCrystal.Size = new System.Drawing.Size(143, 22);
             tsmiLiquidCrystal.Text = "LiquidCrystal";
             // 
             // tmsiTM1637
             // 
             tmsiTM1637.Name = "tmsiTM1637";
-            tmsiTM1637.Size = new System.Drawing.Size(180, 22);
+            tmsiTM1637.Size = new System.Drawing.Size(143, 22);
             tmsiTM1637.Text = "TM1637";
             // 
             // toolStripMenuItem2
             // 
             toolStripMenuItem2.Name = "toolStripMenuItem2";
-            toolStripMenuItem2.Size = new System.Drawing.Size(180, 22);
+            toolStripMenuItem2.Size = new System.Drawing.Size(143, 22);
             toolStripMenuItem2.Text = "SW18ABVGA";
             // 
             // tsmiWS2812
             // 
             tsmiWS2812.Name = "tsmiWS2812";
-            tsmiWS2812.Size = new System.Drawing.Size(180, 22);
+            tsmiWS2812.Size = new System.Drawing.Size(143, 22);
             tsmiWS2812.Text = "WS2812";
             // 
             // label1
@@ -366,19 +381,12 @@
             label1.TabIndex = 1;
             label1.Text = "-";
             // 
-            // tsmiIRRx
+            // toolStripMenuItem8
             // 
-            tsmiIRRx.Name = "tsmiIRRx";
-            tsmiIRRx.Size = new System.Drawing.Size(180, 22);
-            tsmiIRRx.Text = "IR Rx";
-            tsmiIRRx.Click += iRRxToolStripMenuItem_Click;
-            // 
-            // tsmiIRTx
-            // 
-            tsmiIRTx.Name = "tsmiIRTx";
-            tsmiIRTx.Size = new System.Drawing.Size(180, 22);
-            tsmiIRTx.Text = "IR Tx";
-            tsmiIRTx.Click += tsmiIRTx_Click;
+            toolStripMenuItem8.Name = "toolStripMenuItem8";
+            toolStripMenuItem8.Size = new System.Drawing.Size(182, 22);
+            toolStripMenuItem8.Text = "Random Blink";
+            toolStripMenuItem8.Click += toolStripMenuItem8_Click;
             // 
             // GraphicPinSelectorControl
             // 
@@ -442,5 +450,6 @@
         private System.Windows.Forms.ToolStripMenuItem tsmiUART;
         private System.Windows.Forms.ToolStripMenuItem tsmiIRRx;
         private System.Windows.Forms.ToolStripMenuItem tsmiIRTx;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem8;
     }
 }

@@ -59,12 +59,14 @@
             sendStayInBootToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             communicationsTestToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             extractFlashToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            formatArduinoFirmwareCArraysToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             portStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             portOpenSerialMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             portOpenTCPMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             portOpenI2CBridgeMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             portCloseMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             tsmiResetSWCOnOpen = new System.Windows.Forms.ToolStripMenuItem();
+            reopenSerialToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             commandCaptureToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             startToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             cancelToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -245,7 +247,7 @@
             // 
             // toolsToolStripMenuItem
             // 
-            toolsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { tsmiDownloadNewHexFile, tsmiReadRam, tsmiCArray, createSW08BCArrayFromHexToolStripMenuItem, sendStayInBootToolStripMenuItem, communicationsTestToolStripMenuItem, extractFlashToolStripMenuItem });
+            toolsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { tsmiDownloadNewHexFile, tsmiReadRam, tsmiCArray, createSW08BCArrayFromHexToolStripMenuItem, sendStayInBootToolStripMenuItem, communicationsTestToolStripMenuItem, extractFlashToolStripMenuItem, formatArduinoFirmwareCArraysToolStripMenuItem });
             toolsToolStripMenuItem.Name = "toolsToolStripMenuItem";
             toolsToolStripMenuItem.Size = new System.Drawing.Size(47, 20);
             toolsToolStripMenuItem.Text = "&Tools";
@@ -255,7 +257,7 @@
             tsmiDownloadNewHexFile.Name = "tsmiDownloadNewHexFile";
             tsmiDownloadNewHexFile.Size = new System.Drawing.Size(249, 22);
             tsmiDownloadNewHexFile.Text = "Download New Firmware";
-            tsmiDownloadNewHexFile.Click += TsmiDownloadNewHexFile_Click;
+            tsmiDownloadNewHexFile.Click += tsmiDownloadNewHexFile_Click_1;
             // 
             // tsmiReadRam
             // 
@@ -299,9 +301,16 @@
             extractFlashToolStripMenuItem.Text = "ExtractFlash";
             extractFlashToolStripMenuItem.Click += extractFlashToolStripMenuItem_Click;
             // 
+            // formatArduinoFirmwareCArraysToolStripMenuItem
+            // 
+            formatArduinoFirmwareCArraysToolStripMenuItem.Name = "formatArduinoFirmwareCArraysToolStripMenuItem";
+            formatArduinoFirmwareCArraysToolStripMenuItem.Size = new System.Drawing.Size(249, 22);
+            formatArduinoFirmwareCArraysToolStripMenuItem.Text = "FormatArduinoFirmwareCArrays";
+            formatArduinoFirmwareCArraysToolStripMenuItem.Click += formatArduinoFirmwareCArraysToolStripMenuItem_Click;
+            // 
             // portStripMenuItem
             // 
-            portStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { portOpenSerialMenuItem, portOpenTCPMenuItem, portOpenI2CBridgeMenuItem, portCloseMenuItem, tsmiResetSWCOnOpen });
+            portStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { portOpenSerialMenuItem, portOpenTCPMenuItem, portOpenI2CBridgeMenuItem, portCloseMenuItem, tsmiResetSWCOnOpen, reopenSerialToolStripMenuItem });
             portStripMenuItem.Name = "portStripMenuItem";
             portStripMenuItem.Size = new System.Drawing.Size(41, 20);
             portStripMenuItem.Text = "&Port";
@@ -309,14 +318,14 @@
             // portOpenSerialMenuItem
             // 
             portOpenSerialMenuItem.Name = "portOpenSerialMenuItem";
-            portOpenSerialMenuItem.Size = new System.Drawing.Size(179, 22);
+            portOpenSerialMenuItem.Size = new System.Drawing.Size(180, 22);
             portOpenSerialMenuItem.Text = "Open&Serial";
             portOpenSerialMenuItem.Click += PortOpenSerialMenuItem_Click;
             // 
             // portOpenTCPMenuItem
             // 
             portOpenTCPMenuItem.Name = "portOpenTCPMenuItem";
-            portOpenTCPMenuItem.Size = new System.Drawing.Size(179, 22);
+            portOpenTCPMenuItem.Size = new System.Drawing.Size(180, 22);
             portOpenTCPMenuItem.Text = "Open &TCP";
             portOpenTCPMenuItem.Click += portOpenTCPMenuItem_Click_1;
             // 
@@ -324,21 +333,30 @@
             // 
             portOpenI2CBridgeMenuItem.Enabled = false;
             portOpenI2CBridgeMenuItem.Name = "portOpenI2CBridgeMenuItem";
-            portOpenI2CBridgeMenuItem.Size = new System.Drawing.Size(179, 22);
+            portOpenI2CBridgeMenuItem.Size = new System.Drawing.Size(180, 22);
             portOpenI2CBridgeMenuItem.Text = "Open I2C Bridge";
             // 
             // portCloseMenuItem
             // 
             portCloseMenuItem.Name = "portCloseMenuItem";
-            portCloseMenuItem.Size = new System.Drawing.Size(179, 22);
+            portCloseMenuItem.Size = new System.Drawing.Size(180, 22);
             portCloseMenuItem.Text = "&Close";
+            portCloseMenuItem.Click += portCloseMenuItem_Click_1;
             // 
             // tsmiResetSWCOnOpen
             // 
             tsmiResetSWCOnOpen.Name = "tsmiResetSWCOnOpen";
-            tsmiResetSWCOnOpen.Size = new System.Drawing.Size(179, 22);
+            tsmiResetSWCOnOpen.Size = new System.Drawing.Size(180, 22);
             tsmiResetSWCOnOpen.Text = "Reset SWC on Open";
             tsmiResetSWCOnOpen.Click += tsmiResetSWCOnOpen_Click;
+            // 
+            // reopenSerialToolStripMenuItem
+            // 
+            reopenSerialToolStripMenuItem.Enabled = false;
+            reopenSerialToolStripMenuItem.Name = "reopenSerialToolStripMenuItem";
+            reopenSerialToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            reopenSerialToolStripMenuItem.Text = "Reopen Serial";
+            reopenSerialToolStripMenuItem.Click += reopenSerialToolStripMenuItem_Click;
             // 
             // commandCaptureToolStripMenuItem
             // 
@@ -547,7 +565,7 @@
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Name = "Form1";
-            Text = "Wombat Panel V2.2.30  20260423";
+            Text = "Wombat Panel V2.2.50  20260825";
             Load += Form1_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
@@ -618,6 +636,8 @@
         private System.Windows.Forms.ComboBox cbI2CAddress;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.ToolStripMenuItem extractFlashToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem reopenSerialToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem formatArduinoFirmwareCArraysToolStripMenuItem;
     }
 }
 

@@ -1112,5 +1112,13 @@ namespace SerialWombatWindowsFormsLibrary
             irrxf.Top = FindForm().Top + 50;
             irrxf.Left = FindForm().Left + 50;
         }
+
+        private void toolStripMenuItem8_Click(object sender, EventArgs e)
+        {
+            RandomBlinkForm blink = new RandomBlinkForm(SerialWombatChip, _lastClickWombatPin);
+            blink.Show();
+            blink.Top = FindForm().Top + 50;
+            blink.Left = FindForm().Left + 50;
+        }
     }
 }
