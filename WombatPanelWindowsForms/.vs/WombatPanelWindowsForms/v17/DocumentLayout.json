@@ -3,34 +3,8 @@
   "WorkspaceRootPath": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\WombatPanelWindowsForms\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E39122E9-965E-42FA-8A34-23897D43A8FB}|..\\SerialWombatWindowsFormsLibrary\\SerialWombatWindowsFormsLibrary.csproj|f:\\keep\\github\\broadwellconsultinginc\\serialwombatcsharplib\\serialwombatwindowsformslibrary\\serialportselector.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{AEFEAA2B-78BF-40A6-8F55-BC8FBBBB1548}|WombatPanelWindowsForms.csproj|f:\\keep\\github\\broadwellconsultinginc\\serialwombatcsharplib\\wombatpanelwindowsforms\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{AEFEAA2B-78BF-40A6-8F55-BC8FBBBB1548}|WombatPanelWindowsForms.csproj|solutionrelative:form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{AEFEAA2B-78BF-40A6-8F55-BC8FBBBB1548}|WombatPanelWindowsForms.csproj|f:\\keep\\github\\broadwellconsultinginc\\serialwombatcsharplib\\wombatpanelwindowsforms\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{AEFEAA2B-78BF-40A6-8F55-BC8FBBBB1548}|WombatPanelWindowsForms.csproj|solutionrelative:form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{AEFEAA2B-78BF-40A6-8F55-BC8FBBBB1548}|WombatPanelWindowsForms.csproj|f:\\keep\\github\\broadwellconsultinginc\\serialwombatcsharplib\\wombatpanelwindowsforms\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{AEFEAA2B-78BF-40A6-8F55-BC8FBBBB1548}|WombatPanelWindowsForms.csproj|solutionrelative:form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{971C0F4A-0FBD-4935-B615-FF698FD02292}|..\\SerialWombatClassLibrary\\SerialWombatClassLibrary\\SerialWombatClassLibrary.csproj|f:\\keep\\github\\broadwellconsultinginc\\serialwombatcsharplib\\serialwombatclasslibrary\\serialwombatclasslibrary\\serialwombatrandomblink.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E39122E9-965E-42FA-8A34-23897D43A8FB}|..\\SerialWombatWindowsFormsLibrary\\SerialWombatWindowsFormsLibrary.csproj|f:\\keep\\github\\broadwellconsultinginc\\serialwombatcsharplib\\serialwombatwindowsformslibrary\\controls\\randomblinkcontrol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E39122E9-965E-42FA-8A34-23897D43A8FB}|..\\SerialWombatWindowsFormsLibrary\\SerialWombatWindowsFormsLibrary.csproj|f:\\keep\\github\\broadwellconsultinginc\\serialwombatcsharplib\\serialwombatwindowsformslibrary\\controls\\frequencyoutputcontrol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E39122E9-965E-42FA-8A34-23897D43A8FB}|..\\SerialWombatWindowsFormsLibrary\\SerialWombatWindowsFormsLibrary.csproj|f:\\keep\\github\\broadwellconsultinginc\\serialwombatcsharplib\\serialwombatwindowsformslibrary\\forms\\randomblinkform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E39122E9-965E-42FA-8A34-23897D43A8FB}|..\\SerialWombatWindowsFormsLibrary\\SerialWombatWindowsFormsLibrary.csproj|f:\\keep\\github\\broadwellconsultinginc\\serialwombatcsharplib\\serialwombatwindowsformslibrary\\forms\\randomblinkform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     }
   ],
   "DocumentGroupContainers": [
@@ -57,115 +31,14 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "SerialPortSelector.cs",
-              "DocumentMoniker": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatWindowsFormsLibrary\\SerialPortSelector.cs",
-              "RelativeDocumentMoniker": "..\\SerialWombatWindowsFormsLibrary\\SerialPortSelector.cs",
-              "ToolTip": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatWindowsFormsLibrary\\SerialPortSelector.cs",
-              "RelativeToolTip": "..\\SerialWombatWindowsFormsLibrary\\SerialPortSelector.cs",
-              "ViewState": "AgIAAA0AAAAAAAAAAAAtwBwAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-26T00:34:11.817Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "SerialWombatRandomBlink.cs",
-              "DocumentMoniker": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatClassLibrary\\SerialWombatClassLibrary\\SerialWombatRandomBlink.cs",
-              "RelativeDocumentMoniker": "..\\SerialWombatClassLibrary\\SerialWombatClassLibrary\\SerialWombatRandomBlink.cs",
-              "ToolTip": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatClassLibrary\\SerialWombatClassLibrary\\SerialWombatRandomBlink.cs",
-              "RelativeToolTip": "..\\SerialWombatClassLibrary\\SerialWombatClassLibrary\\SerialWombatRandomBlink.cs",
-              "ViewState": "AgIAAF8AAAAAAAAAAAAuwGYAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-23T18:04:41.762Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Form1.Designer.cs",
-              "DocumentMoniker": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\WombatPanelWindowsForms\\Form1.Designer.cs",
-              "RelativeDocumentMoniker": "Form1.Designer.cs",
-              "ToolTip": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\WombatPanelWindowsForms\\Form1.Designer.cs",
-              "RelativeToolTip": "Form1.Designer.cs",
-              "ViewState": "AgIAAAQBAAAAAAAAAAAYwAUBAAAPAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-21T19:05:30.732Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
               "Title": "Form1.cs",
               "DocumentMoniker": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\WombatPanelWindowsForms\\Form1.cs",
               "RelativeDocumentMoniker": "Form1.cs",
               "ToolTip": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\WombatPanelWindowsForms\\Form1.cs",
               "RelativeToolTip": "Form1.cs",
-              "ViewState": "AgIAAPkAAAAAAAAAAAAlwPwAAAAWAAAAAAAAAA==",
+              "ViewState": "AgIAAN4AAAAAAAAAAAAMwPQAAACIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-21T19:02:54.957Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Form1.cs [Design]",
-              "DocumentMoniker": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\WombatPanelWindowsForms\\Form1.cs",
-              "RelativeDocumentMoniker": "Form1.cs",
-              "ToolTip": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\WombatPanelWindowsForms\\Form1.cs [Design]",
-              "RelativeToolTip": "Form1.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-21T19:02:40.84Z",
-              "EditorCaption": " [Design]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "FrequencyOutputControl.cs",
-              "DocumentMoniker": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatWindowsFormsLibrary\\Controls\\FrequencyOutputControl.cs",
-              "RelativeDocumentMoniker": "..\\SerialWombatWindowsFormsLibrary\\Controls\\FrequencyOutputControl.cs",
-              "ToolTip": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatWindowsFormsLibrary\\Controls\\FrequencyOutputControl.cs",
-              "RelativeToolTip": "..\\SerialWombatWindowsFormsLibrary\\Controls\\FrequencyOutputControl.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-04T13:55:55.177Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "RandomBlinkControl.cs",
-              "DocumentMoniker": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatWindowsFormsLibrary\\Controls\\RandomBlinkControl.cs",
-              "RelativeDocumentMoniker": "..\\SerialWombatWindowsFormsLibrary\\Controls\\RandomBlinkControl.cs",
-              "ToolTip": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatWindowsFormsLibrary\\Controls\\RandomBlinkControl.cs",
-              "RelativeToolTip": "..\\SerialWombatWindowsFormsLibrary\\Controls\\RandomBlinkControl.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAAQwCsAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-04T13:54:50.065Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "RandomBlinkForm.cs [Design]",
-              "DocumentMoniker": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatWindowsFormsLibrary\\Forms\\RandomBlinkForm.cs",
-              "RelativeDocumentMoniker": "..\\SerialWombatWindowsFormsLibrary\\Forms\\RandomBlinkForm.cs",
-              "ToolTip": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatWindowsFormsLibrary\\Forms\\RandomBlinkForm.cs [Design]",
-              "RelativeToolTip": "..\\SerialWombatWindowsFormsLibrary\\Forms\\RandomBlinkForm.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-04T13:53:33.726Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "RandomBlinkForm.cs",
-              "DocumentMoniker": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatWindowsFormsLibrary\\Forms\\RandomBlinkForm.cs",
-              "RelativeDocumentMoniker": "..\\SerialWombatWindowsFormsLibrary\\Forms\\RandomBlinkForm.cs",
-              "ToolTip": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatWindowsFormsLibrary\\Forms\\RandomBlinkForm.cs",
-              "RelativeToolTip": "..\\SerialWombatWindowsFormsLibrary\\Forms\\RandomBlinkForm.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAADgvyQAAABNAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-04T13:53:28.686Z",
+              "WhenOpened": "2026-08-29T01:06:27.802Z",
               "EditorCaption": ""
             }
           ]

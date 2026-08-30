@@ -118,6 +118,13 @@ namespace SerialWombatWindowsFormsLibrary
            
             try
             {
+               if (Convert.ToByte(tbOrder0.Text) !=0  || Convert.ToByte(tbOrder1.Text) !=1 || Convert.ToByte(tbOrder2.Text) != 2 
+                    || Convert.ToByte(tbOrder3.Text) !=3 ||
+                    Convert.ToByte(tbOrder4.Text) !=4 || Convert.ToByte(tbOrder5.Text) != 5)
+                {
+                    MessageBox.Show("Digit order values must be between 0 and 5");
+                    return;
+                }
                 tM1637.writeDigitOrder(Convert.ToByte(tbOrder0.Text),
                Convert.ToByte(tbOrder1.Text),
                Convert.ToByte(tbOrder2.Text),
@@ -132,7 +139,14 @@ namespace SerialWombatWindowsFormsLibrary
             {
 
             }
-            tM1637.suppressLeadingZeros(ckbSurpressZeros.Checked);
+            if (ckbSurpressZeros.Checked)
+            {
+                tM1637.suppressLeadingZeros(true);
+            }
+            else
+            {
+              //  tM1637.suppressLeadingZeros(false); // Set by Begin.  Skip.
+            }
         
         }
 

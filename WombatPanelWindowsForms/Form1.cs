@@ -242,7 +242,9 @@ namespace WombatPanelWindowsForms
                 while (PacketLogQueue.Count > 24)
                 {
                     PacketLogQueue.Dequeue();
+                    tbLog.AppendText($"Warning:  Packet Log Queue exceeded 24 packets.  Oldest packet discarded.{Environment.NewLine}");
                 }
+                tbLog.AppendText($"Packet Log Queue: {PacketLogQueue.Count} packets of 24{Environment.NewLine}");
             }
 
 
