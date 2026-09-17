@@ -40,8 +40,8 @@ namespace SerialWombatWindowsFormsLibrary.Controls
             SerialWombatChip = serialWombatChip;
             Pin = pin;
             groupBox1.Text = $"Pulse Timer Input on pin {pin}";
-            enumDropdown1.Enabled = serialWombatChip.isSW18() || serialWombatChip.isSW08();
-            if (serialWombatChip.isSW18() || serialWombatChip.isSW08())
+            enumDropdown1.Enabled = serialWombatChip.isSW18() || serialWombatChip.isSW08B();
+            if (serialWombatChip.isSW18() || serialWombatChip.isSW08B())
             {
                 PulseTimer = new SerialWombatPulseTimer_18AB(SerialWombatChip,pin);
             }
@@ -165,7 +165,7 @@ namespace SerialWombatWindowsFormsLibrary.Controls
                         MessageBox.Show($"Error configuring Pulse Timer: {SerialWombatChip.getErrorString(result)}");
                         return;
                 }
-                if (SerialWombatChip.isSW18() || SerialWombatChip.isSW08())
+                if (SerialWombatChip.isSW18() || SerialWombatChip.isSW08B())
                 {
                     ((SerialWombatPulseTimer_18AB)PulseTimer).configurePublicDataOutput((SerialWombatPulseTimerPublicData)enumDropdown1.selectedItem);
                 }
@@ -184,7 +184,7 @@ namespace SerialWombatWindowsFormsLibrary.Controls
         private void bGenCode_Click(object sender, EventArgs e)
         {
             string pt = "SerialWombatPulseTimer";
-            if (SerialWombatChip.isSW18() || SerialWombatChip.isSW08())
+            if (SerialWombatChip.isSW18() || SerialWombatChip.isSW08B())
             {
 
                 pt = "SerialWombatPulseTimer_18AB";
@@ -197,7 +197,7 @@ namespace SerialWombatWindowsFormsLibrary.Controls
                             SW_PULSETIMER_uS, //Units
                             {ckbPullUp.Checked}); // Pull Up enabled
 ";
-                if (SerialWombatChip.isSW18() || SerialWombatChip.isSW08()  )
+                if (SerialWombatChip.isSW18() || SerialWombatChip.isSW08B()  )
                 {
                 s += @$"{Name}.configurePublicDataOutput(SerialWombatPulseTimer_18AB::publicDataOutput::{(SerialWombatPulseTimerPublicData)enumDropdown1.selectedItem});
 ";

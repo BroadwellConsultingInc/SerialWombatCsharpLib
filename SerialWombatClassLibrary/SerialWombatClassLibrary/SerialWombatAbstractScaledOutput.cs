@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Text;
@@ -42,6 +42,76 @@ namespace SerialWombat
 
 			return (result);
 
+		}
+
+		/// <summary>
+		/// Configures up to two endstop inputs which can override the Scaled Output value.
+		/// </summary>
+		/// <remarks>
+		/// Each endstop monitors the public data value of another Serial Wombat pin or public data source.
+		/// An endstop can activate when the monitored value is less than or equal to its trigger value,
+		/// or when it is greater than or equal to its trigger value.  Pin 0xFF disables an endstop.
+		/// The firmware checks endstops after the communications timeout stage and before output filtering.
+		/// If both endstops are active, endstop 0 has priority.
+		/// </remarks>
+		/// <param name="endstop0Pin">Pin or public data source monitored by endstop 0. 0xFF disables endstop 0.</param>
+		/// <param name="endstop0TriggerValue">Public data value used as the comparison threshold for endstop 0.</param>
+		/// <param name="endstop0OutputValue">16-bit Scaled Output value substituted when endstop 0 is active.</param>
+		/// <param name="endstop0GreaterThanOrEqual">False activates when public data is less than or equal to the trigger; true activates when it is greater than or equal to the trigger.</param>
+		/// <param name="endstop1Pin">Pin or public data source monitored by endstop 1. 0xFF disables endstop 1.</param>
+		/// <param name="endstop1TriggerValue">Public data value used as the comparison threshold for endstop 1.</param>
+		/// <param name="endstop1OutputValue">16-bit Scaled Output value substituted when endstop 1 is active.</param>
+		/// <param name="endstop1GreaterThanOrEqual">False activates when public data is less than or equal to the trigger; true activates when it is greater than or equal to the trigger.</param>
+		/// <returns>0 or greater on success, or a negative error code.</returns>
+		public Int16 writeEndstops(
+			byte endstop0Pin = 0xFF,
+			UInt16 endstop0TriggerValue = 0x0000,
+			UInt16 endstop0OutputValue = 0x0000,
+			bool endstop0GreaterThanOrEqual = false,
+			byte endstop1Pin = 0xFF,
+			UInt16 endstop1TriggerValue = 0x0000,
+			UInt16 endstop1OutputValue = 0x0000,
+			bool endstop1GreaterThanOrEqual = false)
+		{
+			byte[] tx = { (byte)SerialWombatCommands.CONFIGURE_PIN_OUTPUTSCALE,
+				_pin,
+				_pinMode,
+				0x0B, // Set endstop pins and comparison modes
+				endstop0Pin,
+				(byte)(endstop0GreaterThanOrEqual ? 1 : 0),
+				endstop1Pin,
+				(byte)(endstop1GreaterThanOrEqual ? 1 : 0)
+			};
+
+			Int16 result = _sw.sendPacket(tx);
+			if (result < 0)
+			{
+				return result;
+			}
+
+			byte[] tx2 = { (byte)SerialWombatCommands.CONFIGURE_PIN_OUTPUTSCALE,
+				_pin,
+				_pinMode,
+				0x0C, // Set endstop 0 trigger and output values
+				(byte)(endstop0TriggerValue & 0xFF), (byte)(endstop0TriggerValue >> 8),
+				(byte)(endstop0OutputValue & 0xFF), (byte)(endstop0OutputValue >> 8)
+			};
+
+			result = _sw.sendPacket(tx2);
+			if (result < 0)
+			{
+				return result;
+			}
+
+			byte[] tx3 = { (byte)SerialWombatCommands.CONFIGURE_PIN_OUTPUTSCALE,
+				_pin,
+				_pinMode,
+				0x0D, // Set endstop 1 trigger and output values
+				(byte)(endstop1TriggerValue & 0xFF), (byte)(endstop1TriggerValue >> 8),
+				(byte)(endstop1OutputValue & 0xFF), (byte)(endstop1OutputValue >> 8)
+			};
+
+			return _sw.sendPacket(tx3);
 		}
 
 		public byte ScalingSourcePin = 255;

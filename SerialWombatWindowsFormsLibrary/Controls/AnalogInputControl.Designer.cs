@@ -29,12 +29,10 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            label6 = new System.Windows.Forms.Label();
             groupBox1 = new System.Windows.Forms.GroupBox();
             linkLabel2 = new System.Windows.Forms.LinkLabel();
             linkLabel1 = new System.Windows.Forms.LinkLabel();
             bGenCode = new System.Windows.Forms.Button();
-            realTimeScottPlot1 = new SerialWombatWindowsFormsLibrary.Controls.RealTimeScottPlot();
             ckbVolts = new System.Windows.Forms.CheckBox();
             ckbAllValues = new System.Windows.Forms.CheckBox();
             comboBox1 = new System.Windows.Forms.ComboBox();
@@ -56,24 +54,16 @@
             bSample = new System.Windows.Forms.Button();
             bConfigure = new System.Windows.Forms.Button();
             toolTip1 = new System.Windows.Forms.ToolTip(components);
+            bOpenPublicDataViewer = new System.Windows.Forms.Button();
             groupBox1.SuspendLayout();
             SuspendLayout();
             // 
-            // label6
-            // 
-            label6.Location = new System.Drawing.Point(7, 479);
-            label6.Name = "label6";
-            label6.Size = new System.Drawing.Size(494, 34);
-            label6.TabIndex = 3;
-            label6.Text = "Real time chart created with Scott Hardin's excellent  ScottPlot Library (https://swharden.com/scottplot/)";
-            label6.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(bOpenPublicDataViewer);
             groupBox1.Controls.Add(linkLabel2);
             groupBox1.Controls.Add(linkLabel1);
             groupBox1.Controls.Add(bGenCode);
-            groupBox1.Controls.Add(realTimeScottPlot1);
             groupBox1.Controls.Add(ckbVolts);
             groupBox1.Controls.Add(ckbAllValues);
             groupBox1.Controls.Add(comboBox1);
@@ -96,7 +86,7 @@
             groupBox1.Controls.Add(bConfigure);
             groupBox1.Location = new System.Drawing.Point(0, 3);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new System.Drawing.Size(530, 473);
+            groupBox1.Size = new System.Drawing.Size(530, 281);
             groupBox1.TabIndex = 2;
             groupBox1.TabStop = false;
             groupBox1.Text = "groupBox1";
@@ -136,17 +126,10 @@
             bGenCode.UseVisualStyleBackColor = false;
             bGenCode.Click += button4_Click;
             // 
-            // realTimeScottPlot1
-            // 
-            realTimeScottPlot1.Location = new System.Drawing.Point(29, 116);
-            realTimeScottPlot1.Name = "realTimeScottPlot1";
-            realTimeScottPlot1.Size = new System.Drawing.Size(429, 256);
-            realTimeScottPlot1.TabIndex = 5;
-            // 
             // ckbVolts
             // 
             ckbVolts.AutoSize = true;
-            ckbVolts.Location = new System.Drawing.Point(216, 454);
+            ckbVolts.Location = new System.Drawing.Point(217, 186);
             ckbVolts.Name = "ckbVolts";
             ckbVolts.Size = new System.Drawing.Size(51, 19);
             ckbVolts.TabIndex = 8;
@@ -159,7 +142,7 @@
             ckbAllValues.AutoSize = true;
             ckbAllValues.Checked = true;
             ckbAllValues.CheckState = System.Windows.Forms.CheckState.Checked;
-            ckbAllValues.Location = new System.Drawing.Point(216, 433);
+            ckbAllValues.Location = new System.Drawing.Point(217, 165);
             ckbAllValues.Name = "ckbAllValues";
             ckbAllValues.Size = new System.Drawing.Size(69, 19);
             ckbAllValues.TabIndex = 7;
@@ -186,7 +169,7 @@
             // 
             // tbMax
             // 
-            tbMax.Location = new System.Drawing.Point(403, 434);
+            tbMax.Location = new System.Drawing.Point(404, 166);
             tbMax.Name = "tbMax";
             tbMax.Size = new System.Drawing.Size(100, 23);
             tbMax.TabIndex = 5;
@@ -195,7 +178,7 @@
             // 
             // tbAveraged
             // 
-            tbAveraged.Location = new System.Drawing.Point(69, 434);
+            tbAveraged.Location = new System.Drawing.Point(70, 166);
             tbAveraged.Name = "tbAveraged";
             tbAveraged.Size = new System.Drawing.Size(100, 23);
             tbAveraged.TabIndex = 5;
@@ -204,7 +187,7 @@
             // 
             // tbMin
             // 
-            tbMin.Location = new System.Drawing.Point(401, 399);
+            tbMin.Location = new System.Drawing.Point(402, 131);
             tbMin.Name = "tbMin";
             tbMin.Size = new System.Drawing.Size(100, 23);
             tbMin.TabIndex = 5;
@@ -213,7 +196,7 @@
             // 
             // tbFiltered
             // 
-            tbFiltered.Location = new System.Drawing.Point(258, 399);
+            tbFiltered.Location = new System.Drawing.Point(259, 131);
             tbFiltered.Name = "tbFiltered";
             tbFiltered.Size = new System.Drawing.Size(100, 23);
             tbFiltered.TabIndex = 5;
@@ -222,7 +205,7 @@
             // 
             // tbRaw
             // 
-            tbRaw.Location = new System.Drawing.Point(69, 399);
+            tbRaw.Location = new System.Drawing.Point(70, 131);
             tbRaw.Name = "tbRaw";
             tbRaw.Size = new System.Drawing.Size(100, 23);
             tbRaw.TabIndex = 5;
@@ -232,7 +215,7 @@
             // label8
             // 
             label8.AutoSize = true;
-            label8.Location = new System.Drawing.Point(364, 437);
+            label8.Location = new System.Drawing.Point(365, 169);
             label8.Name = "label8";
             label8.Size = new System.Drawing.Size(32, 15);
             label8.TabIndex = 4;
@@ -241,7 +224,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new System.Drawing.Point(0, 437);
+            label4.Location = new System.Drawing.Point(1, 169);
             label4.Name = "label4";
             label4.Size = new System.Drawing.Size(53, 15);
             label4.TabIndex = 4;
@@ -250,7 +233,7 @@
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new System.Drawing.Point(364, 402);
+            label7.Location = new System.Drawing.Point(365, 134);
             label7.Name = "label7";
             label7.Size = new System.Drawing.Size(31, 15);
             label7.TabIndex = 4;
@@ -267,7 +250,7 @@
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new System.Drawing.Point(189, 402);
+            label5.Location = new System.Drawing.Point(190, 134);
             label5.Name = "label5";
             label5.Size = new System.Drawing.Size(49, 15);
             label5.TabIndex = 4;
@@ -276,7 +259,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new System.Drawing.Point(0, 402);
+            label3.Location = new System.Drawing.Point(1, 134);
             label3.Name = "label3";
             label3.Size = new System.Drawing.Size(32, 15);
             label3.TabIndex = 4;
@@ -336,24 +319,31 @@
             bConfigure.UseVisualStyleBackColor = true;
             bConfigure.Click += bConfigure_Click;
             // 
+            // bOpenPublicDataViewer
+            // 
+            bOpenPublicDataViewer.Location = new System.Drawing.Point(33, 232);
+            bOpenPublicDataViewer.Name = "bOpenPublicDataViewer";
+            bOpenPublicDataViewer.Size = new System.Drawing.Size(197, 23);
+            bOpenPublicDataViewer.TabIndex = 40;
+            bOpenPublicDataViewer.Text = "Open Public Data Viewer";
+            bOpenPublicDataViewer.UseVisualStyleBackColor = true;
+            bOpenPublicDataViewer.Click += bOpenPublicDataViewer_Click;
+            // 
             // AnalogInputControl
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             AutoSize = true;
             AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            Controls.Add(label6);
             Controls.Add(groupBox1);
             Name = "AnalogInputControl";
-            Size = new System.Drawing.Size(533, 513);
+            Size = new System.Drawing.Size(533, 287);
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ResumeLayout(false);
         }
 
         #endregion
-
-        private System.Windows.Forms.Label label6;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.CheckBox ckbVolts;
         private System.Windows.Forms.CheckBox ckbAllValues;
@@ -375,10 +365,10 @@
         private System.Windows.Forms.CheckBox ckbAutosample;
         private System.Windows.Forms.Button bSample;
         private System.Windows.Forms.Button bConfigure;
-        private Controls.RealTimeScottPlot realTimeScottPlot1;
         private System.Windows.Forms.Button bGenCode;
         private System.Windows.Forms.LinkLabel linkLabel1;
         private System.Windows.Forms.LinkLabel linkLabel2;
         private System.Windows.Forms.ToolTip toolTip1;
+        private System.Windows.Forms.Button bOpenPublicDataViewer;
     }
 }

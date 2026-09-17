@@ -103,7 +103,7 @@ namespace SerialWombatWindowsFormsLibrary.Controls
                     return;
             }
 
-            if (SerialWombatChip.isSW18()  || SerialWombatChip.isSW08())
+            if (SerialWombatChip.isSW18()  || SerialWombatChip.isSW08B())
             {
                 quadEnc.writeMinMaxIncrementTargetPin(sbsiLowLimit.value,
                     sbsiHighLimit.value, sbsiIncrement.value, swpdTargetPin.Pin);
@@ -169,7 +169,7 @@ namespace SerialWombatWindowsFormsLibrary.Controls
         private void bGenCode_Click(object sender, EventArgs e)
         {
             string type = "SerialWombatQuadEnc";
-            if (quadEnc._sw.isSW18() || quadEnc._sw.isSW08())
+            if (quadEnc._sw.isSW18() || quadEnc._sw.isSW08B())
             {
                 type = "SerialWombatQuadEnc_18AB";
             }

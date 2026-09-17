@@ -87,40 +87,19 @@ namespace SerialWombatWindowsFormsLibrary
         {
             tM1637.begin(Pin, Convert.ToByte(tbDioPin.Text), Convert.ToByte(tbDigits.Text), SerialWombatTM1637.SWTM1637Mode.tm1637Hex16,
                 serialWombatPublicDataControl1.DataSourceValue, (byte)trackBar1.Value);
-
-            
-            try
-            {
-                tM1637.writeDigitOrder(Convert.ToByte(tbOrder0.Text),
-               Convert.ToByte(tbOrder1.Text),
-               Convert.ToByte(tbOrder2.Text),
-               Convert.ToByte(tbOrder3.Text),
-               Convert.ToByte(tbOrder4.Text),
-               Convert.ToByte(tbOrder5.Text)
-               );
-
-               
-            }
-            catch
-            {
-
-            }
+            writeDigitOrder();
             tM1637.suppressLeadingZeros(ckbSurpressZeros.Checked);
-           
+
 
         }
 
-        private void bPinDataDecimal_Click(object sender, EventArgs e)
+        void writeDigitOrder()
         {
-            tM1637.begin(Pin, Convert.ToByte(tbDioPin.Text), Convert.ToByte(tbDigits.Text), SerialWombatTM1637.SWTM1637Mode.tm1637Decimal16,
-                serialWombatPublicDataControl1.DataSourceValue, (byte)trackBar1.Value);
-
-           
             try
             {
-               if (Convert.ToByte(tbOrder0.Text) !=0  || Convert.ToByte(tbOrder1.Text) !=1 || Convert.ToByte(tbOrder2.Text) != 2 
-                    || Convert.ToByte(tbOrder3.Text) !=3 ||
-                    Convert.ToByte(tbOrder4.Text) !=4 || Convert.ToByte(tbOrder5.Text) != 5)
+                if (Convert.ToByte(tbOrder0.Text) > 5 || Convert.ToByte(tbOrder1.Text) > 5 || Convert.ToByte(tbOrder2.Text) > 5
+                            || Convert.ToByte(tbOrder3.Text) > 5 ||
+                            Convert.ToByte(tbOrder4.Text) > 5 || Convert.ToByte(tbOrder5.Text) > 5)
                 {
                     MessageBox.Show("Digit order values must be between 0 and 5");
                     return;
@@ -132,13 +111,20 @@ namespace SerialWombatWindowsFormsLibrary
                Convert.ToByte(tbOrder4.Text),
                Convert.ToByte(tbOrder5.Text)
                );
-
-               
             }
-            catch
+            catch (Exception x)
             {
-
+                MessageBox.Show(x.ToString());
             }
+        }
+        private void bPinDataDecimal_Click(object sender, EventArgs e)
+        {
+            tM1637.begin(Pin, Convert.ToByte(tbDioPin.Text), Convert.ToByte(tbDigits.Text), SerialWombatTM1637.SWTM1637Mode.tm1637Decimal16,
+                serialWombatPublicDataControl1.DataSourceValue, (byte)trackBar1.Value);
+            writeDigitOrder();
+
+
+
             if (ckbSurpressZeros.Checked)
             {
                 tM1637.suppressLeadingZeros(true);
@@ -193,23 +179,8 @@ namespace SerialWombatWindowsFormsLibrary
             tM1637.begin(Pin, Convert.ToByte(tbDioPin.Text), Convert.ToByte(tbDigits.Text), SerialWombatTM1637.SWTM1637Mode.tm1637RawArray,
                serialWombatPublicDataControl1.DataSourceValue, (byte)trackBar1.Value);
 
-           
-            try
-            {
-                tM1637.writeDigitOrder(Convert.ToByte(tbOrder0.Text),
-               Convert.ToByte(tbOrder1.Text),
-               Convert.ToByte(tbOrder2.Text),
-               Convert.ToByte(tbOrder3.Text),
-               Convert.ToByte(tbOrder4.Text),
-               Convert.ToByte(tbOrder5.Text)
-               );
 
-               
-            }
-            catch
-            {
-
-            }
+            writeDigitOrder();
             tM1637.writeArray(new byte[] {
                 sevenSegmentControl1.value,
                 sevenSegmentControl2.value,

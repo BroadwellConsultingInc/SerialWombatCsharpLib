@@ -1,0 +1,5 @@
+F:\keep\GitHub\broadwellconsultinginc\SerialWombatCsharpLib\SerialWombatSW08CBootloader\obj\Debug\net8.0\SerialWombatSW08CBootloader.GeneratedMSBuildEditorConfig.editorconfig
+F:\keep\GitHub\broadwellconsultinginc\SerialWombatCsharpLib\SerialWombatSW08CBootloader\obj\Debug\net8.0\SerialWombatSW08CBootloader.AssemblyInfoInputs.cache
+F:\keep\GitHub\broadwellconsultinginc\SerialWombatCsharpLib\SerialWombatSW08CBootloader\obj\Debug\net8.0\SerialWombatSW08CBootloader.AssemblyInfo.cs
+F:\keep\GitHub\broadwellconsultinginc\SerialWombatCsharpLib\SerialWombatSW08CBootloader\obj\Debug\net8.0\SerialWombatSW08CBootloader.csproj.CoreCompileInputs.cache
+F:\keep\GitHub\broadwellconsultinginc\SerialWombatCsharpLib\SerialWombatSW08CBootloader\obj\Debug\net8.0\SerialWombatSW08CBootloader.sourcelink.json

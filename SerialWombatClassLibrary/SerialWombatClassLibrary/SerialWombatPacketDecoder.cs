@@ -110,105 +110,122 @@ namespace SerialWombat
             }
         }
 
-
         static public string generateString()
         {
-            string outstr = "";
-
-            if (isResponse)
-                outstr = "RESP: ";
-            else
-                outstr = "CMD: ";
-
+            string outstr = isResponse ? "RESP: " : "CMD: ";
 
             if (dataList[0] == 0x21)
-                outstr = outstr + echo();
-            else if (dataList[0] == 0x40)  // @ symbol
-                outstr = outstr + testResult();
+                outstr += echo();
+            else if (dataList[0] == 0x40)
+                outstr += testResult();
             else if (dataList[0] == 0x42)
-                outstr = outstr + bootload();
+                outstr += bootload();
             else if (dataList[0] == 0x45)
-                outstr = outstr + error();
+                outstr += error();
             else if (dataList[0] == 0x52)
-                outstr = outstr + reset();
+                outstr += reset();
             else if (dataList[0] == 0x53)
-                outstr = outstr + sleep();
+                outstr += sleep();
+            else if (dataList[0] == 0x55)
+                outstr += resync();
             else if (dataList[0] == 0x56)
-                outstr = outstr + version();
+                outstr += version();
             else if (dataList[0] == 0x5E)
-                outstr = outstr + lineBreak();
+                outstr += lineBreak();
+            else if (dataList[0] == 0x76)
+                outstr += supplyVoltage();
             else if (dataList[0] == 0x64)
-                outstr = outstr + asciiSetData();
-            else if (dataList[0] == 0x67)
-                outstr = outstr + asciiGetData();
-            else if (dataList[0] == 0x70)
-                outstr = outstr + asciiSetPin();
+                outstr += asciiSetData();
+            else if (dataList[0] == 0x47 || dataList[0] == 0x67)
+                outstr += asciiGetData();
+            else if (dataList[0] == 0x50 || dataList[0] == 0x70)
+                outstr += asciiSetPin();
             else if (dataList[0] == 0x81)
-                outstr = outstr + readPin();
+                outstr += readPin();
             else if (dataList[0] == 0x82)
-                outstr = outstr + writePin();
+                outstr += writePin();
             else if (dataList[0] == 0x83)
-                outstr = outstr + readUserBuffer();
+                outstr += readUserBuffer();
             else if (dataList[0] == 0x84)
-                outstr = outstr + writeUserBuffer();
+                outstr += writeUserBuffer();
             else if (dataList[0] == 0x85)
-                outstr = outstr + writeUserBufferContinue();
+                outstr += writeUserBufferContinue();
+            else if (dataList[0] == 0x8F)
+                outstr += pinPollThreshold();
             else if (dataList[0] == 0x90)
-                outstr = outstr + queueInit();
+                outstr += queueInit();
             else if (dataList[0] == 0x91)
-                outstr = outstr + queueAdd();
+                outstr += queueAdd();
             else if (dataList[0] == 0x92)
-                outstr = outstr + queueAdd7();
+                outstr += queueAdd7();
             else if (dataList[0] == 0x93)
-                outstr = outstr + queueRead();
+                outstr += queueRead();
             else if (dataList[0] == 0x94)
-                outstr = outstr + queueInfo();
+                outstr += queueInfo();
             else if (dataList[0] == 0x95)
-                outstr = outstr + queueClone();
+                outstr += queueClone();
+            else if (dataList[0] == 0x96)
+                outstr += dataLogger();
+            else if (dataList[0] == 0x9F)
+                outstr += configureGeneric();
             else if (dataList[0] == 0xA0)
-                outstr = outstr + readRam();
+                outstr += readRam();
             else if (dataList[0] == 0xA1)
-                outstr = outstr + readFlash();
+                outstr += readFlash();
+            else if (dataList[0] == 0xA2)
+                outstr += readEeprom();
             else if (dataList[0] == 0xA3)
-                outstr = outstr + writeRam();
+                outstr += writeRam();
             else if (dataList[0] == 0xA4)
-                outstr = outstr + writeFlash();
+                outstr += writeFlash();
             else if (dataList[0] == 0xA5)
-                outstr = outstr + calibrateAnalog();
+                outstr += calibrateAnalog();
             else if (dataList[0] == 0xA6)
-                outstr = outstr + enable2ndUART();
+                outstr += enable2ndUART();
             else if (dataList[0] == 0xA7)
-                outstr = outstr + readLastErrorPacket();
+                outstr += readLastErrorPacket();
             else if (dataList[0] == 0xB0)
-                outstr = outstr + UART1TX7();
+                outstr += UART1TX7();
             else if (dataList[0] == 0xB1)
-                outstr = outstr + UART1RX7();
+                outstr += UART1RX7();
             else if (dataList[0] == 0xB2)
-                outstr = outstr + UART2TX7();
+                outstr += UART2TX7();
             else if (dataList[0] == 0xB3)
-                outstr = outstr + UART2RX7();
+                outstr += UART2RX7();
             else if (dataList[0] == 0xB4)
-                outstr = outstr + testSequence();
+                outstr += testSequence();
             else if (dataList[0] == 0xB5)
-                outstr = outstr + rwPinMemory();
+                outstr += rwPinMemory();
             else if (dataList[0] == 0xB6)
-                outstr = outstr + captureStartupSequence();
+                outstr += captureStartupSequence();
             else if (dataList[0] == 0xB7)
-                outstr = outstr + adjustFrequency();
-            else if (dataList[0] == 0xD2) //Output Scaling generic
-                outstr = outstr + configureOutputScaling();
-            else if (dataList[0] == 0xD3) //input processor generic
-                outstr = outstr + configureInputProcessor();
-            else if (((dataList[0] >= 0xC8 && dataList[0] <= 0xDA) || dataList[0] == 0xDC))
-                outstr = outstr + configurePin();
-            else if ((dataList[0] == 0xDB))
-                outstr = outstr + disablePin();
+                outstr += adjustFrequency();
+            else if (dataList[0] == 0xB8)
+                outstr += setPinHardware();
+            else if (dataList[0] == 0xB9)
+                outstr += setAddress();
+            else if (dataList[0] == 0xD2)
+                outstr += configureOutputScaling();
+            else if (dataList[0] == 0xD3)
+                outstr += configureInputProcessor();
+            else if (dataList[0] == 0xD4)
+                outstr += configureSWI2C();
+            else if (dataList[0] == 0xDA)
+                outstr += checkPinModeSupported();
+            else if (dataList[0] == 0xDB)
+                outstr += disablePin();
+            else if ((dataList[0] >= 0xC8 && dataList[0] <= 0xD1) ||
+                     (dataList[0] >= 0xDC && dataList[0] <= 0xDF))
+                outstr += configurePin();
+            else
+            {
+                outstr += $"Unknown command {hex2(0)} Data: {bytesToHex(1, 8)}";
+                unknown();
+            }
 
-
-            //wombat_frame.data["data"] = outstr
             return outstr;
-
         }
+
 
         static public string echo()
         {
@@ -243,61 +260,60 @@ namespace SerialWombat
             return outstr;
         }
         static string[] errorStrings = {
-            "SW_ERROR_UNNUMBERED_ERROR", /// = 32767,
-    "SW_ERROR_PINS_MUST_BE_ON_SAME_PORT", /// = 1, ///< Pins must be on the same microcontroller part (e.g. PORTA, PORTB, etc.).  See datasheet of micro for port assignments.
-    "SW_ERROR_ASCII_NUMBER_TOO_BIG_16", /// = 2, ///<A number bigger than 65535 was provided to convert to a 16 bit value
-            "SW_ERROR_UNKNOWN_PIN_MODE", /// = 3, ///< A Pin mode was indicated that is not avaialble on this model or version of Serial Wombat chip
-            "SW_ERROR_RESET_STRING_INCORRECT", /// = 4, ///<A Packet starting with 'R' was received but didn"t have the correct following bytes to cause a reset
-            "SW_ERROR_INVALID_COMMAND", /// = 5, ///< The first byte of a received packet does not correspond with a command supported by this model of Serial Wombat chip
-            "SW_ERROR_INSUFFICIENT_SPACE", /// = 6,  ///< There was not sufficient space in the queue or user area to complete the command.
-            "SW_ERROR_WUB_COUNT_GT_4", /// = 7, ///< A count greater than 4 was provided as a number of bytes to write to count user buffer
-            "SW_ERROR_WUB_INVALID_ADDRESS", /// = 8, ///<An attempt to write to a user buffer address outside the user buffer was attempted.
-            "SW_ERROR_WUB_CONTINUE_OUTOFBOUNDS", /// = 9, ///<  A call to Write User Buffer Continue would have written out of bounds.
-            "SW_ERROR_RF_ODD_ADDRESS", /// = 10, ///< Addresses Read From Flash must be even.
-            "SW_ERROR_FLASH_WRITE_INVALID_ADDRESS", /// = 11, ///<An attempt to write or erase flash was made to a protected or non-existant area
-	    "SW_ERROR_INVALID_PIN_COMMAND", /// = 12, ///< The pin command 0xC1, 0xC2, etc is not suported by this pin mode (May vary by model)
-            "SW_ERROR_PIN_CONFIG_WRONG_ORDER", /// = 13, ///<The called pin command 0xC1, 0xC2 was called before other required prior commands (e.g. 0xC0)
-            "SW_ERROR_WS2812_INDEX_GT_LEDS", /// = 14, ///<The command references an index that is greater or equal to the number of leds
-            "SW_ERROR_PIN_NOT_CAPABLE", /// = 15, ///<The commanded pin does not have the hardware support to perform the commanded pin mode
-	    "SW_ERROR_HW_RESOURCE_IN_USE", /// = 16, ///<The requested hardware or software resource in use has already been exclusively claimed by another pin
-            "SW_ERROR_INVALID_PARAMETER_3", /// = 17, ///<The pin configuration parameter in Byte 3 was invalid
-            "SW_ERROR_INVALID_PARAMETER_4", /// = 18, ///<The pin configuration parameter in Byte 4 was invalid
-            "SW_ERROR_INVALID_PARAMETER_5", /// = 19, ///<The pin configuration parameter in Byte 5 was invalid
-            "SW_ERROR_INVALID_PARAMETER_6", /// = 20, ///<The pin configuration parameter in Byte 6 was invalid
-            "SW_ERROR_INVALID_PARAMETER_7", /// = 21, ///<The pin configuration parameter in Byte 7 was invalid
-            "SW_ERROR_PIN_NUMBER_TOO_HIGH", /// = 22, ///<The pin number indicated was greater than the greatest avaialable pin
-            "SW_ERROR_PIN_IS_COMM_INTERFACE", /// = 23, ///<The pin number indicated is currently being used for Serial Wombat protocol communicaitons
-            "SW_ERROR_ANALOG_CAL_WRONG_UNLOCK", /// = 24, ///<The unlock value provided to write analog calibration was incorrect.
-            "SW_ERROR_2ND_INF_WRONG_UNLOCK", /// = 25, ///<The unlock value provided to enable the 2nd interface was incorrect.
-            "SW_ERROR_2ND_INF_UNAVAILABLE", /// = 26, ///<The 2nd interface hardware was not avaialble to claim
-            "SW_ERROR_UART_NOT_INITIALIZED", /// = 27, ///<A UART operation was requested but the UART was not intialized
-            "SW_ERROR_CMD_BYTE_1", /// = 28, ///< Byte 1 of the command was invalid
-            "SW_ERROR_CMD_BYTE_2", /// = 29, ///< Byte 2 of the command was invalid
-            "SW_ERROR_CMD_BYTE_3", /// = 30, ///< Byte 3 of the command was invalid
-            "SW_ERROR_CMD_BYTE_4", /// = 31, ///< Byte 4 of the command was invalid
-            "SW_ERROR_CMD_BYTE_5", /// = 32, ///< Byte 5 of the command was invalid
-            "SW_ERROR_CMD_BYTE_6", /// = 33, ///< Byte 6 of the command was invalid
-            "SW_ERROR_CMD_BYTE_7", /// = 34, ///< Byte 7 of the command was invalid
-            "SW_ERROR_CMD_UNSUPPORTED_BAUD_RATE", /// = 35, ///< invalid baud rate enumeration    
-            "SW_ERROR_QUEUE_RESULT_INSUFFICIENT_USER_SPACE", /// = 36,
-	"SW_ERROR_QUEUE_RESULT_UNALIGNED_ADDRESS", /// = 37,
-	"SW_ERROR_QUEUE_RESULT_INVALID_QUEUE", /// = 38,
-	"SW_ERROR_QUEUE_RESULT_FULL", /// = 39,
-	"SW_ERROR_QUEUE_RESULT_EMPTY", /// = 40,
-	"SW_ERROR_DATA_NOT_AVAILABLE", /// = 41,
-            "SW_ERROR_TM1637_WRONG_MODE", /// = 42, ///< The TM1637 pin is configured for the wrong TM1637 mode to process the command
-           "SW_ERROR_RUB_INVALID_ADDRESS", /// = 43, ///<An attempt to read user buffer address outside the user buffer was attempted.
-            "SW_ERROR_UNKNOWN_OUTPUTSCALE_COMMAND", /// = 44, // The command index for an output scaling command is not supported on this firmware
-            "SW_ERROR_UNKNOWN_INPUT_PROCESS_COMMAND", /// = 45, // The command index for an inputProcess command is not supported on this firmware
-	    "SW_ERROR_PULSE_ON_CHANGE_ENTRY_OUT_OF_RANGE", /// = 46, // The pulse on change entry number exceeded the number of entries
-	    "SW_ERROR_PULSE_ON_CHANGE_UNKNOWN_MODE", /// = 47, // The pulse on change Mode requested is unknown
-        "SW_ERROR_UNKNOWN_QUEUE_TYPE",/// = 48, ///< This Queue type is not supported on this firwmare
-            "SW_ERROR_CAPTURE_PACKET_WRONG",/// = 49, ///< The capture packet did not have the correct protection bytes
-	    "SW_ERROR_PS2KB_WRONG_MODE",/// = 50, ///< The command issued is not available for the current Queue mode
-
-
-
-    };
+            "SW_ERROR_UNNUMBERED_ERROR", // = 0
+            "SW_ERROR_PINS_MUST_BE_ON_SAME_PORT", // = 1
+            "SW_ERROR_ASCII_NUMBER_TOO_BIG_16", // = 2
+            "SW_ERROR_UNKNOWN_PIN_MODE", // = 3
+            "SW_ERROR_RESET_STRING_INCORRECT", // = 4
+            "SW_ERROR_INVALID_COMMAND", // = 5
+            "SW_ERROR_INSUFFICIENT_SPACE", // = 6
+            "SW_ERROR_WUB_COUNT_GT_4", // = 7
+            "SW_ERROR_WUB_INVALID_ADDRESS", // = 8
+            "SW_ERROR_WUB_CONTINUE_OUTOFBOUNDS", // = 9
+            "SW_ERROR_RF_ODD_ADDRESS", // = 10
+            "SW_ERROR_FLASH_WRITE_INVALID_ADDRESS", // = 11
+            "SW_ERROR_INVALID_PIN_COMMAND", // = 12
+            "SW_ERROR_PIN_CONFIG_WRONG_ORDER", // = 13
+            "SW_ERROR_WS2812_INDEX_GT_LEDS", // = 14
+            "SW_ERROR_PIN_NOT_CAPABLE", // = 15
+            "SW_ERROR_HW_RESOURCE_IN_USE", // = 16
+            "SW_ERROR_INVALID_PARAMETER_3", // = 17
+            "SW_ERROR_INVALID_PARAMETER_4", // = 18
+            "SW_ERROR_INVALID_PARAMETER_5", // = 19
+            "SW_ERROR_INVALID_PARAMETER_6", // = 20
+            "SW_ERROR_INVALID_PARAMETER_7", // = 21
+            "SW_ERROR_PIN_NUMBER_TOO_HIGH", // = 22
+            "SW_ERROR_PIN_IS_COMM_INTERFACE", // = 23
+            "SW_ERROR_ANALOG_CAL_WRONG_UNLOCK", // = 24
+            "SW_ERROR_2ND_INF_WRONG_UNLOCK", // = 25
+            "SW_ERROR_2ND_INF_UNAVAILABLE", // = 26
+            "SW_ERROR_UART_NOT_INITIALIZED", // = 27
+            "SW_ERROR_CMD_BYTE_1", // = 28
+            "SW_ERROR_CMD_BYTE_2", // = 29
+            "SW_ERROR_CMD_BYTE_3", // = 30
+            "SW_ERROR_CMD_BYTE_4", // = 31
+            "SW_ERROR_CMD_BYTE_5", // = 32
+            "SW_ERROR_CMD_BYTE_6", // = 33
+            "SW_ERROR_CMD_BYTE_7", // = 34
+            "SW_ERROR_CMD_UNSUPPORTED_BAUD_RATE", // = 35
+            "SW_ERROR_QUEUE_RESULT_INSUFFICIENT_USER_SPACE", // = 36
+            "SW_ERROR_QUEUE_RESULT_UNALIGNED_ADDRESS", // = 37
+            "SW_ERROR_QUEUE_RESULT_INVALID_QUEUE", // = 38
+            "SW_ERROR_QUEUE_RESULT_FULL", // = 39
+            "SW_ERROR_QUEUE_RESULT_EMPTY", // = 40
+            "SW_ERROR_DATA_NOT_AVAILABLE", // = 41
+            "SW_ERROR_TM1637_WRONG_MODE", // = 42
+            "SW_ERROR_RUB_INVALID_ADDRESS", // = 43
+            "SW_ERROR_UNKNOWN_OUTPUTSCALE_COMMAND", // = 44
+            "SW_ERROR_UNKNOWN_INPUT_PROCESS_COMMAND", // = 45
+            "SW_ERROR_PULSE_ON_CHANGE_ENTRY_OUT_OF_RANGE", // = 46
+            "SW_ERROR_PULSE_ON_CHANGE_UNKNOWN_MODE", // = 47
+            "SW_ERROR_LESS_THAN_8_BYTES_RETURNED", // = 48
+            "SW_ERROR_REENTRANCY_NOT_SUPPORTED", // = 49
+            "SW_ERROR_CLASS_INIITALIZATION_ERROR", // = 50
+            "SW_ERROR_WRONG_CHIP_TYPE", // = 51
+            "SW_ERROR_WRONG_CHIP_FIRMWARE_VERSION", // = 52
+        };
 
         static public string error()
         {
@@ -307,14 +323,16 @@ namespace SerialWombat
                        (dataList[3] - 0x30) * 100 +
                        (dataList[4] - 0x30) * 10 +
                        (dataList[5] - 0x30));
-            if ((errornum < errorStrings.Length))
+            if (errornum >= 0 && errornum < errorStrings.Length)
                 outstr += errorStrings[errornum];
             else
+            {
                 outstr += $" Unknown error {errornum}";
-            unknown();
+                unknown();
+            }
             return outstr;
-
         }
+
 
         static public string reset()
         {
@@ -323,9 +341,17 @@ namespace SerialWombat
 
         static public string sleep()
         {
-            return "sleep Command";
-
+            if (dataList[1] == (byte)'l' && dataList[2] == (byte)'E' &&
+                dataList[3] == (byte)'e' && dataList[4] == (byte)'P')
+            {
+                if (dataList[6] == (byte)'#' && dataList[7] == (byte)'*')
+                    return "Sleep Command";
+                else
+                    return $"Sleep Command delay {uint16(6)} mS";
+            }
+            return asciiSetData();
         }
+
 
         static public string readUserBuffer()
         {
@@ -341,13 +367,11 @@ namespace SerialWombat
 
         static public string writeUserBuffer()
         {
-            string s = $"Write User buffer: Addr: {hex4(1)} count: {dataList[3]} data:";
-            for (int i = 0; i < dataList[3]; ++i)
-            {
-                s += $" {hex2(dataList[4 + i])}";
-            }
-            return s;
+            int address = dataList[1] + 256 * dataList[2];
+            int count = dataList[3];
+            return $"Write User buffer: Addr: 0x{address:X4} count: {count} {bytesToHex(4, Math.Min(8, 4 + count))}";
         }
+
 
         static public string writeUserBufferContinue()
         {
@@ -362,35 +386,33 @@ namespace SerialWombat
 
         static public string readRam()
         {
-            string s = $"Read RAM Address 0x{dataList[1] + 256 * dataList[2]:x4}";
+            int address = dataList[1] + 256 * dataList[2];
             if (isResponse)
             {
-                s += hex2(3);
+                byte value = dataList[3];
+                return $"Read RAM Address: 0x{address:X4} Value: {value}/0x{value:X2} ";
             }
-            return s;
-
+            return $"Read RAM Address: 0x{address:X4}";
         }
 
         static public string readFlash()
         {
-            UInt32 address = (UInt16)(dataList[1] + 256 * dataList[2] + dataList[3] * 65536);
-            string s = $"Read Flash Address: 0x{address:x8}";
+            UInt32 address = (UInt32)(dataList[1] + 256 * dataList[2] + dataList[3] * 65536);
             if (isResponse)
             {
-
-                s += $" {hex8(4)}";
+                UInt32 value = (UInt32)(dataList[4] + dataList[5] * 256 + dataList[6] * 65536 + dataList[7] * 16777216);
+                return $"Read Flash Address: 0x{address:X4} Value: {value}/0x{value:X4} ";
             }
-            return s;
-
+            return $"Read Flash Address: 0x{address:X4}";
         }
 
         static public string writeRam()
         {
-            UInt32 address = (UInt32)(dataList[1] + 256 * dataList[2] + dataList[3] * 65536 + dataList[4] * 256 * 65536);
+            UInt32 address = (UInt32)(dataList[1] + 256 * dataList[2] + dataList[3] * 65536 + dataList[4] * 16777216);
             byte value = dataList[5];
-            return $"Write RAM Address: {hex8(address)} Value: {value}/ {hex2(5)} ";
-
+            return $"Write RAM Address: 0x{address:X4} Value: {value}/0x{value:X2} ";
         }
+
 
         static public string writeFlash()
         {
@@ -618,16 +640,22 @@ namespace SerialWombat
 
         static public string writePin()
         {
-            string outstr = $"Write Pin {dataList[1]}: {dataList[2] + dataList[3] * 256} / {hex4(2)}";
-            if ((dataList[4] != 0xFF))
-                outstr = outstr + $",  {dataList[4]}: {dataList[5] + dataList[6] * 256} / {hex4(2)}";
+            int value0 = dataList[2] + dataList[3] * 256;
+            string outstr = $"Write Pin {dataList[1]}: {value0} / 0x{value0:X}";
+            if (dataList[4] != 0xFF)
+            {
+                int value1 = dataList[5] + dataList[6] * 256;
+                outstr += $",  {dataList[4]}: {value1} / 0x{value1:X}";
+            }
             return outstr;
-
-
         }
+
 
         static public string configurePin()
         {
+            if (dataList[0] == 0xDA)
+                return checkPinModeSupported();
+
             if (dataList[2] == 0)
                 return setDigitalIO();
             else if (dataList[2] == 1)
@@ -652,7 +680,7 @@ namespace SerialWombat
                 return setTM1637();
             else if (dataList[2] == 12)
                 return setWS2812();
-            else if (dataList[2] == 14)  //#13 covered below
+            else if (dataList[2] == 14)
                 return setInputProcessor();
             else if (dataList[2] == 15)
                 return setMatrixKeypad();
@@ -682,54 +710,87 @@ namespace SerialWombat
                 return setHSCounter();
             else if (dataList[2] == 31)
                 return setVGA();
+            else if (dataList[2] == 32)
+                return setPS2Keyboard();
+            else if (dataList[2] == 33)
+                return setI2CController();
             else if (dataList[2] == 34)
                 return setQueuedPulseOutput();
+            else if (dataList[2] == 36)
+                return setFrequencyOutput();
+            else if (dataList[2] == 37)
+                return setIRRx();
+            else if (dataList[2] == 38)
+                return setIRTx();
+            else if (dataList[2] == 40)
+                return setBlink();
+            else if (dataList[2] == 41)
+                return setSPI();
+            else if (dataList[2] == 42)
+                return setRandomBlink();
+            else if (dataList[2] == 43)
+                return setCharlieplex();
             else
-                return $"Configure Pin {dataList[1]} mode {dataList[2]} ";
-
+                return $"Configure Pin {dataList[1]} {pinModeName(dataList[2])} raw packet {hex2(0)} {bytesToHex(3, 8)}";
         }
 
         static public string configureInputProcessor()
         {
-            if ((dataList[3] == 0))
+            if (dataList[3] == 0)
                 return $"Configure Pin {dataList[1]} Input Processing enabled {dataList[4]}";
-            else if ((dataList[3] == 1))
-                return $"Configure Pin {dataList[1]} IP SamplesToAverage: {dataList[4] + 256 * dataList[5]} FilterConstant: {dataList[6] + 256 * dataList[7]}";
-            else if ((dataList[3] == 2))
-                return $"Configure Pin {dataList[1]} IP ExcludeBelow: {dataList[4] + 256 * dataList[5]} ExcludeAbove: {dataList[6] + 256 * dataList[7]}";
-            else if ((dataList[3] == 3))
+            else if (dataList[3] == 1)
+                return $"Configure Pin {dataList[1]} IP SamplesToAverage: {uint16(4)} FilterConstant: {uint16(6)}";
+            else if (dataList[3] == 2)
+                return $"Configure Pin {dataList[1]} IP ExcludeBelow: {uint16(4)} ExcludeAbove: {uint16(6)}";
+            else if (dataList[3] == 3)
                 return $"Configure Pin {dataList[1]} IP Invert {dataList[4]}";
-            else if ((dataList[3] == 4))
+            else if (dataList[3] == 4)
                 return $"Configure Pin {dataList[1]} IP Public Data Mode: {dataList[4]}";
-            else if ((dataList[3] == 5))
-                return $"Configure Pin {dataList[1]} IP Queue: {dataList[4] + 256 * dataList[5]} Freq: {dataList[6]} HBLB: {dataList[7]}";
-            else if ((dataList[3] == 6))
-                return $"Configure Pin {dataList[1]} IP ScaleRange Mode - Low:{dataList[4] + 256 * dataList[5]} High:{dataList[6] + 256 * dataList[7]}";
-            else if ((dataList[3] == 7))
+            else if (dataList[3] == 5)
+                return $"Configure Pin {dataList[1]} IP Queue: {uint16(4)} Freq: {dataList[6]} HBLB: {dataList[7]}";
+            else if (dataList[3] == 6)
+                return $"Configure Pin {dataList[1]} IP ScaleRange Mode - Low:{uint16(4)} High:{uint16(6)}";
+            else if (dataList[3] == 7)
                 return $"Configure Pin {dataList[1]} IP Slope Int32";
-            else if ((dataList[3] == 8))
+            else if (dataList[3] == 8)
                 return $"Configure Pin {dataList[1]} IP Offset Int32";
-            else if ((dataList[3] == 9))
+            else if (dataList[3] == 9)
+            {
                 if (isResponse)
-                    return $"Set pin {dataList[1]} IP read Min: {dataList[4] + dataList[5] * 256}";
-                else
-                    return $"Set pin {dataList[1]} IP read Min. Reset: {dataList[4]}";
-            else if ((dataList[3] == 10))
+                    return $"Set pin {dataList[1]} IP read Min: {uint16(4)}";
+                return $"Set pin {dataList[1]} IP read Min. Reset: {dataList[4]}";
+            }
+            else if (dataList[3] == 10)
+            {
                 if (isResponse)
-                    return $"Set pin {dataList[1]} IP read Max: {dataList[4] + dataList[5] * 256}";
-                else
-                    return $"Set pin {dataList[1]} IP read Max. Reset: {dataList[4]}";
-            else if ((dataList[3] == 11))
+                    return $"Set pin {dataList[1]} IP read Max: {uint16(4)}";
+                return $"Set pin {dataList[1]} IP read Max. Reset: {dataList[4]}";
+            }
+            else if (dataList[3] == 11)
+            {
                 if (isResponse)
-                    return $"Set pin {dataList[1]} IP read avg: {dataList[4] + dataList[5] * 256} filtered: {dataList[6] + dataList[7] * 256}";
-                else
-                    return $"Set pin {dataList[1]} IP read avg, filtered";
-            else
-                unknown();
-            return $"Set pin {dataList[1]} Input Process unknown command";
+                    return $"Set pin {dataList[1]} IP read avg: {uint16(4)} filtered: {uint16(6)}";
+                else if (dataList[4] != 0x55 || dataList[5] != 0x55)
+                    return $"Configure Pin {dataList[1]} IP First Order Filter Constant: {uint16(4)}";
+                return $"Set pin {dataList[1]} IP read avg, filtered";
+            }
+            else if (dataList[3] == 12)
+                return $"Configure Pin {dataList[1]} IP Integrator negative max index {uint16(4)} negative mid index {uint16(6)}";
+            else if (dataList[3] == 13)
+                return $"Configure Pin {dataList[1]} IP Integrator negative dead zone {uint16(4)} positive dead zone {uint16(6)}";
+            else if (dataList[3] == 14)
+                return $"Configure Pin {dataList[1]} IP Integrator positive mid index {uint16(4)} positive max index {uint16(6)}";
+            else if (dataList[3] == 15)
+                return $"Configure Pin {dataList[1]} IP Integrator initial value {uint16(4)}";
+            else if (dataList[3] == 16)
+                return $"Configure Pin {dataList[1]} IP Integrator mid increment {uint16(4)} max increment {uint16(6)}";
+            else if (dataList[3] == 17)
+                return $"Configure Pin {dataList[1]} IP Integrator update frequency mask {dataList[4]}";
 
-
+            unknown();
+            return $"Set pin {dataList[1]} Input Process unknown command {dataList[3]}";
         }
+
 
         static public string configureOutputScaling()
         { //TODO These aren't right
@@ -840,37 +901,29 @@ namespace SerialWombat
 
         static public string setDigitalIO()
         {
-            string state = "";
+            string state;
+            byte stateValue = dataList[3];
+            if (stateValue == 0)
+                state = "Low";
+            else if (stateValue == 1)
+                state = "High";
+            else if (stateValue == 2)
+                state = "Input";
+            else
+                state = $"Unknown state {stateValue}";
+
             if (dataList[0] == 0xC8)
             {
-                if ((dataList[3] == 0))
-                {
-                    state = "Low";
-                    if ((dataList[6] == 1))
-                        state = state + ", Open Drain";
-                    else if ((dataList[3] == 1))
-                        state = "High";
-                    if ((dataList[6] == 1))
-                        state = state + ", Open Drain";
-                }
-                else if ((dataList[3] == 2))
-                    state = "Input";
-                else
-                    state = "Unknown";
-
-                if ((dataList[4] == 0))
-                    state = state + " - Pull Up Disabled";
-                else
-                    state = state + " - Pull Up Enabled";
-
-
-                return $"Set pin {dataList[1]} Digital {state}";
+                byte pullup = dataList[4];
+                byte pulldown = dataList[5];
+                byte openDrain = dataList[6] != 0x55 ? dataList[6] : dataList[7];
+                return $"Set pin {dataList[1]} Digital {state} - Pull Up {pullup} Pull Down {pulldown} Open Drain {openDrain}";
             }
-            else
-                unknown();
-            return $"Set pin {dataList[1]} Digital IO- Unknown command  ";
 
+            unknown();
+            return $"Set pin {dataList[1]} Digital IO- Unknown command {hex2(0)}";
         }
+
 
         static public string setControlled()
         {
@@ -887,14 +940,14 @@ namespace SerialWombat
                 return $"Set pin {dataList[1]} Servo- Position: {position} reverse:{reverse} ";
             }
             else if (dataList[0] == 0xC9)
-                return $"Set pin {dataList[1]} Servo- fixedTime: {dataList[3] + dataList[4] * 256} uS, variableTime:{dataList[5] + dataList[6] * 256} uS";
-            else
-            {
-                unknown();
-                return $"Set pin {dataList[1]} Servo- Unknown command {dataList[0]} ";
-            }
+                return $"Set pin {dataList[1]} Servo- fixedTime: {uint16(3)} uS, variableTime:{uint16(5)} uS";
+            else if (dataList[0] == 0xCB)
+                return $"Set pin {dataList[1]} Servo- period: {uint16(3)} uS";
 
+            unknown();
+            return $"Set pin {dataList[1]} Servo- Unknown command {hex2(0)}";
         }
+
 
         static public string setThroughputConsumer()
         {
@@ -912,14 +965,22 @@ namespace SerialWombat
         static public string setQuadEnc()
         {
             if (dataList[0] == 0xC8)
-                return $"Set pin {dataList[1]} QuadEnc- debounce count:{dataList[3] + dataList[4] * 256} 2nd Pin:{dataList[5]}  Read State: {dataList[6]} Pull Ups Enabled: {dataList[7]} ";
-            else
-            {
-                unknown();
-                return $"Set pin {dataList[1]} Quad Enc- Unknown command {dataList[0]} ";
-            }
+                return $"Set pin {dataList[1]} QuadEnc- debounce count:{uint16(3)} 2nd Pin:{dataList[5]}  Read State: {dataList[6]} Pull Ups Enabled: {dataList[7]} ";
+            else if (dataList[0] == 0xC9)
+                return $"Set pin {dataList[1]} QuadEnc- increment {uint16(3)}";
+            else if (dataList[0] == 0xCA)
+                return $"Set pin {dataList[1]} QuadEnc- minimum {uint16(3)} maximum {uint16(5)}";
+            else if (dataList[0] == 0xCB)
+                return $"Set pin {dataList[1]} QuadEnc- public data target pin {dataList[3]}";
+            else if (dataList[0] == 0xCC)
+                return $"Set pin {dataList[1]} QuadEnc- read state every {uint16(3)} mS";
+            else if (dataList[0] == 0xCD)
+                return $"Set pin {dataList[1]} QuadEnc- read state now";
 
+            unknown();
+            return $"Set pin {dataList[1]} Quad Enc- Unknown command {hex2(0)}";
         }
+
 
         static public string setHBridge()
         {
@@ -1072,38 +1133,27 @@ namespace SerialWombat
 
         static public string setQueuedPulseOutput()
         {
-            string units = "";
             if (dataList[0] == 0xC8)
             {
-                if ((dataList[5] > 0))
-                    units = "mS";
-                else
-                    units = "uS";
+                string units = dataList[5] > 0 ? "mS" : "uS";
                 return $"Set pin {dataList[1]} Queued Pulse Output - Initial State: {dataList[3]} Idle State: {dataList[4]} Units: {units}  Queue Address: {hex4(6)}";
             }
             else if (dataList[0] == 0xC9)
             {
-                string item1 = "";
-                string item2 = "";
-                if ((isResponse))
-                    return $"Set pin {dataList[1]} Queued Pulse Output - Queue result code:  {dataList[3]} items in queue: {uint16(4)} Free items in queue: {uint16(6)}";
-                else
-                    if ((dataList[4] >= 128))
-                    item1 = "High";
-                else
-                    item1 = "Low ";
-                if ((dataList[6] >= 128))
-                    item2 = "High";
-                else
-                    item2 = "Low";
-                return $"Set pin {dataList[1]} Queued Pulse Output - Queue {item1} {dataList[3] + (dataList[4] & 0x7F) * 256}, queue {item2} {dataList[5] + (dataList[6] & 0x7F) * 256}";
+                if (isResponse)
+                    return $"Set pin {dataList[1]} Queued Pulse Output - Queue result code:  {dataList[3]} items in queue: {dec4(4)} Free items in queue: {dec4(6)}";
+
+                string item1 = dataList[4] >= 128 ? "High" : "Low ";
+                string item2 = dataList[6] >= 128 ? "High" : "Low";
+                return $"Set pin {dataList[1]} Queued Pulse Output - Queue {item1} {dataList[3] + (dataList[4] & 0x7F) * 256}, queue {item2} {dataList[5] + (dataList[6] & 0x7F) * 256} Empty Queue First: {dataList[7]}";
             }
-            else
-                unknown();
-            return $"Set pin {dataList[1]} HF Servo- Unknown command {dataList[0]} ";
+            else if (dataList[0] == 0xCA)
+                return $"Set pin {dataList[1]} Queued Pulse Output - Paused: {dataList[3]}";
 
-
+            unknown();
+            return $"Set pin {dataList[1]} Queued Pulse Output- Unknown command {hex2(0)}";
         }
+
 
         static public string setProtectedOutput()
         {
@@ -1138,21 +1188,42 @@ namespace SerialWombat
         static public string setTM1637()
         {
             if (dataList[0] == 0xC8)
-                return $"Set pin {dataList[1]} TM1637: CLK Pin:{dataList[3]}, Digits: {dataList[4]}  Mode: {dataList[5]} Source: {dataList[6]} Bright: {dataList[7]}";
+                return $"Set pin {dataList[1]} TM1637: DIO Pin:{dataList[3]}, Digits: {dataList[4]}  Mode: {dataList[5]} Source: {dataList[6]} Bright: {dataList[7]}";
             else if (dataList[0] == 0xC9)
                 return $"Set pin {dataList[1]} TM1637: Map 0 dig:{dataList[3]}, Map 1 dig: {dataList[4]}  Map 2 dig: {dataList[5]} Map 3 dig: {dataList[6]} Map 4 dig: {dataList[7]}";
             else if (dataList[0] == 0xCA)
                 return $"Set pin {dataList[1]} TM1637: Map 5 dig:{dataList[3]}";
             else if (dataList[0] == 0xCB)
+            {
+                if (dataList[3] == 0x55 && dataList[4] != 0x55)
+                    return $"Set pin {dataList[1]} TM1637: Suppress leading zeros:{dataList[4]}";
                 return $"Set pin {dataList[1]} TM1637: Brightness:{dataList[3]}";
+            }
             else if (dataList[0] == 0xCC)
-                return $"Set pin {dataList[1]} TM1637: Output 0:{dataList[3]},  Output 1: {dataList[4]}  Output 2: {dataList[5]} Output 3: {dataList[6]} Output 4: {dataList[7]}  Anim: Addr: {hex4(3)} Delay:{hex4(5)} Frames: {dataList[7]}";
+                return $"Set pin {dataList[1]} TM1637: Output 0:{dataList[3]}, Output 1:{dataList[4]}, Output 2:{dataList[5]}, Output 3:{dataList[6]}, Output 4:{dataList[7]}";
             else if (dataList[0] == 0xCD)
+                return $"Set pin {dataList[1]} TM1637: Output 5:{dataList[3]}";
+            else if (dataList[0] == 0xCE)
                 return $"Set pin {dataList[1]} TM1637: Decimal bitmap:{dataList[3]}";
-            else
-                unknown();
-            return $"Set pin {dataList[1]} TM1637 - Unknown command {dataList[0]}";
+            else if (dataList[0] == 0xCF)
+                return $"Set pin {dataList[1]} TM1637: Blink bitmap:{dataList[3]}";
+            else if (dataList[0] == 0xD0)
+            {
+                int count = Math.Min(dataList[3], (byte)4);
+                StringBuilder sb = new StringBuilder();
+                for (int i = 0; i < count; ++i)
+                {
+                    byte b = dataList[4 + i];
+                    if (b >= 32 && b <= 126)
+                        sb.Append((char)b);
+                    else
+                        sb.Append($"\\x{b:X2}");
+                }
+                return $"Set pin {dataList[1]} TM1637: Write {dataList[3]} character(s): {sb}";
+            }
 
+            unknown();
+            return $"Set pin {dataList[1]} TM1637 - Unknown command {hex2(0)}";
         }
 
         static public string setWS2812()
@@ -1160,20 +1231,19 @@ namespace SerialWombat
             if (dataList[0] == 0xC8)
                 return $"Set pin {dataList[1]} WS2812: Buff indx: {hex4(3)}, #LEDs:{dataList[5]}";
             else if (dataList[0] == 0xC9)
-                return $"Set pin {dataList[1]} WS2812: Set LED:{dataList[3]} Blue: {hex2(4)} Green: {hex2(5)} Red: {hex2(5)}";
+                return $"Set pin {dataList[1]} WS2812: Set LED:{dataList[3]} Blue: {hex2(4)} Green: {hex2(5)} Red: {hex2(6)}";
             else if (dataList[0] == 0xCA)
             {
                 if (isResponse)
-                    return $"Set pin {dataList[1]} WS2812:  Bytes Required: {dataList[3] + dataList[4] * 256}";
-                else
-                    return $"Set pin {dataList[1]} WS2812:  Request bytes required for {dataList[3]} LEDs";
+                    return $"Set pin {dataList[1]} WS2812:  Bytes Required: {uint16(3)}";
+                return $"Set pin {dataList[1]} WS2812:  Request bytes required for {dataList[3]} LEDs";
             }
             else if (dataList[0] == 0xCB)
                 return $"Set pin {dataList[1]} WS2812: Set Frame:{dataList[3]} LED:{dataList[4]} Blue: {hex2(5)} Green: {hex2(6)} Red: {hex2(7)}";
             else if (dataList[0] == 0xCC)
                 return $"Set pin {dataList[1]} WS2812: Anim indx: {hex4(3)}, #Frames:{dataList[5]}";
             else if (dataList[0] == 0xCD)
-                return $"Set pin {dataList[1]} WS2812: Anim delay frame:{dataList[3]} to {dataList[4] + dataList[5] * 256} mS";
+                return $"Set pin {dataList[1]} WS2812: Anim delay frame:{dataList[3]} to {uint16(4)} mS";
             else if (dataList[0] == 0xCE)
             {
                 if (dataList[3] == 0)
@@ -1182,55 +1252,58 @@ namespace SerialWombat
                     return $"Set pin {dataList[1]} WS2812: Mode Animation";
                 else if (dataList[3] == 2)
                     return $"Set pin {dataList[1]} WS2812: Mode Chase";
-                else
-                {
-                    unknown();
-                    return $"Set pin {dataList[1]} WS2812: Mode UNKNOWN";
-                }
-            }
-            else
+                else if (dataList[3] == 3)
+                    return $"Set pin {dataList[1]} WS2812: Mode Bar Graph Source {dataList[4]}";
                 unknown();
-            return $"Set pin {dataList[1]} WS2812 - Unknown command {dataList[0]}";
+                return $"Set pin {dataList[1]} WS2812: Mode UNKNOWN";
+            }
+            else if (dataList[0] == 0xCF)
+                return $"Set pin {dataList[1]} WS2812: Bar graph min {uint16(3)} max {uint16(5)}";
 
-
-
+            unknown();
+            return $"Set pin {dataList[1]} WS2812 - Unknown command {hex2(0)}";
         }
+
 
         static public string setMatrixKeypad()
         {
             if (dataList[0] == 0xC8)
                 return $"Set pin {dataList[1]} Matrix Keypad r0: {dataList[3]} r1: {dataList[4]} r2: {dataList[5]} r3: {dataList[6]} c0: {dataList[7]} ";
+            else if (dataList[0] == 0xC9)
+            {
+                if (isResponse)
+                    return $"Set pin {dataList[1]} Matrix Keypad- Available: {dataList[4]} bytes";
+                return $"Set pin {dataList[1]} Matrix Keypad- Available request";
+            }
             else if (dataList[0] == 0xCA)
             {
                 if (isResponse)
-                    return $"Set pin {dataList[1]} Matrix Keypad- Read data: Read {dataList[3]} bytes:{hexList(4, dataList[3])} ";
-                else
-                    return $"Set pin {dataList[1]} Matrix Keypad- Read data: up to {dataList[3]} bytes";
+                    return $"Set pin {dataList[1]} Matrix Keypad- Read data: Read {dataList[3]} bytes:{bytesToHex(4, Math.Min(8, 4 + dataList[3]))} ";
+                return $"Set pin {dataList[1]} Matrix Keypad- Read data: up to {dataList[3]} bytes";
             }
             else if (dataList[0] == 0xCB)
             {
                 if (isResponse)
                     return $"Set pin {dataList[1]} Matrix Keypad- Peek data:   {dataList[3]} bytes rx available, 1st available data value: {hex2(5)}";
-                else
-                    return $"Set pin {dataList[1]} Matrix Keypad- Peek data";
+                return $"Set pin {dataList[1]} Matrix Keypad- Peek data";
             }
-            if (dataList[0] == 0xCD)
+            else if (dataList[0] == 0xCD)
                 return $"Set pin {dataList[1]} Matrix Keypad c1: {dataList[3]} c2: {dataList[4]} c3: {dataList[5]} buf mode: {dataList[6]} queue mode: {dataList[7]} ";
-            if (dataList[0] == 0xCE)
+            else if (dataList[0] == 0xCE)
             {
                 if (isResponse)
-                    return $"Set pin {dataList[1]} Matrix Keypad Get info Pressed: {dataList[3]} Changecount:{dataList[4] + dataList[5] * 256} Current held time: {dataList[6] + dataList[7] * 256}";
-                else
-                    return $"Set pin {dataList[1]} Matrix Keypad Get info for key Index {dataList[4]}  Reset count: {dataList[3]}";
+                    return $"Set pin {dataList[1]} Matrix Keypad Get info Pressed: {dataList[3]} Changecount:{uint16(4)} Current held time: {uint16(6)}";
+                return $"Set pin {dataList[1]} Matrix Keypad Get info for key Index {dataList[4]}  Reset count: {dataList[3]}";
             }
-            if (dataList[0] == 0xCF)
+            else if (dataList[0] == 0xCF)
                 return $"Set pin {dataList[1]} Matrix Keypad set queueMask {hex2(3)}";
-            if (dataList[0] == 0xD0)
-                return $"Set pin {dataList[1]} Matrix Keypad set delay Period {dataList[3]}";
-            else
-                unknown();
-            return $"Set pin {dataList[1]} Matrix Keypad - Unknown command {dataList[0]} ";
+            else if (dataList[0] == 0xD0)
+                return $"Set pin {dataList[1]} Matrix Keypad set row timing {dataList[3]}";
+            else if (dataList[0] == 0xD1)
+                return $"Set pin {dataList[1]} Matrix Keypad ASCII table index {dataList[3]} value {hex2(4)}";
 
+            unknown();
+            return $"Set pin {dataList[1]} Matrix Keypad - Unknown command {hex2(0)}";
         }
 
         static public string setPWM()
@@ -1240,13 +1313,13 @@ namespace SerialWombat
                 int counts = dataList[4] + dataList[5] * 256;
                 return $"Set pin {dataList[1]} PWM- Duty Cycle: {counts}/65535, {counts * 100 / 65535}%  Invert: {dataList[6]}";
             }
-            else
-            {
-                unknown();
-                return $"Set pin {dataList[1]} PWM - Unknown command {dataList[0]} ";
-            }
+            else if (dataList[0] == 0xDC)
+                return $"Set pin {dataList[1]} PWM- period {dec8(3)} uS";
 
+            unknown();
+            return $"Set pin {dataList[1]} PWM - Unknown command {hex2(0)}";
         }
+
 
         static public string setUARTTXRX()
         {
@@ -1318,39 +1391,31 @@ namespace SerialWombat
 
         static public string setPulseTimer()
         {
-            string units = "";
-            string pullUps = "";
             if (dataList[0] == 0xC8)
             {
-                if ((dataList[4] == 0))
-                    units = "uS";
-                else
-                    units = "mS";
-                if ((dataList[3] == 0))
-                    pullUps = "Pull Ups Disabled";
-                else
-                    pullUps = "Pull Ups Enabled";
+                string units = dataList[4] == 0 ? "uS" : "mS";
+                string pullUps = dataList[3] == 0 ? "Pull Ups Disabled" : "Pull Ups Enabled";
                 return $"Set pin {dataList[1]} Pulse Timer- {pullUps} units {units}  ";
             }
             else if (dataList[0] == 0xC9)
             {
                 if (isResponse)
-                    return $"Set pin {dataList[1]} Pulse Timer- High time: {dataList[3] + dataList[4] * 256}  Low time: {dataList[5] + dataList[6] * 256} Count LSB: {dataList[7]}";
-                else
-                    return $"Set pin {dataList[1]} Pulse Timer- Read High Time  Low Time";
+                    return $"Set pin {dataList[1]} Pulse Timer- High time: {uint16(3)}  Low time: {uint16(5)} Count LSB: {dataList[7]}";
+                return $"Set pin {dataList[1]} Pulse Timer- Read High Time and Low Time";
             }
             else if (dataList[0] == 0xCA)
             {
                 if (isResponse)
-                    return $"Set pin {dataList[1]} Pulse Timer- High time: {dataList[3] + dataList[4] * 256}  Count: {dataList[5] + dataList[6] * 256} Overflow: {dataList[7]}";
-                else
-                    return $"Set pin {dataList[1]} Pulse Timer- Read High Time  Low Time";
+                    return $"Set pin {dataList[1]} Pulse Timer- High time: {uint16(3)}  Count: {uint16(5)} Overflow: {dataList[7]}";
+                return $"Set pin {dataList[1]} Pulse Timer- Read High Time and Low Time";
             }
-            else
-                unknown();
-            return $"Set pin {dataList[1]} Pulse Timer - Unknown command {dataList[0]}";
+            else if (dataList[0] == 0xCB)
+                return $"Set pin {dataList[1]} Pulse Timer- Public Data Output: {dataList[3]}";
 
+            unknown();
+            return $"Set pin {dataList[1]} Pulse Timer - Unknown command {hex2(0)}";
         }
+
 
         static public string setFrameTimer()
         {
@@ -1388,54 +1453,28 @@ namespace SerialWombat
             else if (dataList[0] == 0xC9)
             {
                 if (isResponse)
-                    return $"Set pin {dataList[1]} Ultrasonic Distance Sensor - Distance: {dataList[3] + dataList[4] * 256} mm   Pulse Count: {dataList[5] + dataList[6] * 256} ";
-                else
-                    return $"Set pin {dataList[1]} UltraSonic Distance sensor  Manual Trigger: {dataList[3]}";
+                    return $"Set pin {dataList[1]} Ultrasonic Distance Sensor - Distance: {uint16(3)} mm   Pulse Count: {uint16(5)} ";
+                return $"Set pin {dataList[1]} UltraSonic Distance sensor  Manual Trigger: {dataList[3]}";
             }
             else if (dataList[0] == 0xCA)
             {
                 if (isResponse)
-                    return $"Set pin {dataList[1]} Ultrasonic Distance Sensor - Distance: {dataList[3] + dataList[4] * 256} mm   Pulse Count: {dataList[5] + dataList[6] * 256} ";
-                else
-                    return $"Set pin {dataList[1]} UltraSonic Distance sensor  Request Distance  Pulse Count";
+                    return $"Set pin {dataList[1]} Ultrasonic Distance Sensor - Distance: {uint16(3)} mm   Pulse Count: {uint16(5)} ";
+                return $"Set pin {dataList[1]} UltraSonic Distance sensor  Request Distance and Pulse Count";
             }
             else if (dataList[0] == 0xCB)
-            {
-                if (isResponse)
-                    return $"Set pin {dataList[1]} Ultrasonic Distance Sensor - Servo pin {dataList[3]} Mem Index: {hex2(4)}   Positions: {dataList[6] + dataList[7] * 256} ";
-                else
-                    return $"Set pin {dataList[1]} Ultrasonic Distance Sensor - Servo pin {dataList[3]} Mem Index: {hex2(4)}   Positions: {dataList[6] + dataList[7] * 256} ";
-            }
+                return $"Set pin {dataList[1]} Ultrasonic Distance Sensor - Servo pin {dataList[3]} Mem Index: {hex4(4)} Positions: {uint16(6)} ";
             else if (dataList[0] == 0xCC)
-            {
-                if (isResponse)
-                    return $"Set pin {dataList[1]} Ultrasonic Distance Sensor - Servo increment: {dataList[3] + dataList[4] * 256}   Reverse: {dataList[7]} ";
-                else
-                    return $"Set pin {dataList[1]} Ultrasonic Distance Sensor - Servo increment: {dataList[3] + dataList[4] * 256}   Reverse: {dataList[7]} ";
-            }
+                return $"Set pin {dataList[1]} Ultrasonic Distance Sensor - Servo increment: {uint16(3)} Reverse: {dataList[7]} ";
             else if (dataList[0] == 0xCD)
-            {
-                if (isResponse)
-                    return $"Set pin {dataList[1]} Ultrasonic Distance Sensor -  Move delay: {dataList[3] + dataList[4] * 256}   Return Delay: {dataList[5] + dataList[6] * 256} ";
-                else
-                    return $"Set pin {dataList[1]} Ultrasonic Distance Sensor -  Move delay: {dataList[3] + dataList[4] * 256}   Return Delay: {dataList[5] + dataList[6] * 256} ";
-            }
-            else if (dataList[0] == 0xCD)
-            {
-                if (isResponse)
-                    return $"Set pin {dataList[1]} Ultrasonic Distance Sensor -  Sweep Enable: {dataList[3]}";
-                else
-                    return $"Set pin {dataList[1]} Ultrasonic Distance Sensor -  Sweep Enable: {dataList[3]}";
-            }
+                return $"Set pin {dataList[1]} Ultrasonic Distance Sensor - Move delay: {uint16(3)} Return Delay: {uint16(5)} ";
+            else if (dataList[0] == 0xCE)
+                return $"Set pin {dataList[1]} Ultrasonic Distance Sensor - Sweep Enable: {dataList[3]}";
 
-            else
-            {
-                unknown();
-
-                return "Unknown Ultrasonic Distance Sensor Packet";
-            }
-
+            unknown();
+            return "Unknown Ultrasonic Distance Sensor Packet";
         }
+
 
         static public string setLiquidCrystal()
         {
@@ -1563,5 +1602,421 @@ namespace SerialWombat
             else
                 return $"Clone Queue Addr: {hex4(1)}  Copy Addr: {hex4(3)} ";
         }
-    }
+    
+
+        static public string dec2(int index)
+        {
+            return $"{dataList[index]}";
+        }
+
+        static public string dec4(int index)
+        {
+            return $"{dataList[index] + dataList[index + 1] * 256}";
+        }
+
+        static public string dec8(int index)
+        {
+            UInt32 value = (UInt32)(dataList[index] + dataList[index + 1] * 256 +
+                dataList[index + 2] * 65536 + dataList[index + 3] * 16777216);
+            return $"{value}";
+        }
+
+        static public string hex(int index)
+        {
+            return hex2(index);
+        }
+
+        static public string bytesToHex(int start, int end)
+        {
+            StringBuilder sb = new StringBuilder();
+            for (int i = start; i < end && i < dataList.Length; ++i)
+                sb.Append($"{dataList[i]:X2} ");
+            return sb.ToString();
+        }
+
+        static public string pinModeName(int mode)
+        {
+            switch (mode)
+            {
+                case 0: return "Digital I/O";
+                case 1: return "Controlled";
+                case 2: return "Analog Input";
+                case 3: return "Servo";
+                case 4: return "Throughput Consumer";
+                case 5: return "Quadrature Encoder";
+                case 6: return "H Bridge";
+                case 7: return "Watchdog";
+                case 8: return "Protected Output";
+                case 10: return "Debounce";
+                case 11: return "TM1637";
+                case 12: return "WS2812";
+                case 13: return "Software UART";
+                case 14: return "Input Processor";
+                case 15: return "Matrix Keypad";
+                case 16: return "PWM";
+                case 17: return "UART RX/TX";
+                case 18: return "Pulse Timer";
+                case 21: return "Frame Timer";
+                case 22: return "Cap Touch 18AB";
+                case 23: return "UART1 RX/TX";
+                case 24: return "Resistance Input";
+                case 25: return "Pulse On Change";
+                case 26: return "High Frequency Servo";
+                case 27: return "Ultrasonic Distance Sensor";
+                case 28: return "Liquid Crystal";
+                case 29: return "High Speed Clock";
+                case 30: return "High Speed Counter";
+                case 31: return "VGA";
+                case 32: return "PS/2 Keyboard";
+                case 33: return "I2C Controller";
+                case 34: return "Queued Pulse Output";
+                case 36: return "Frequency Output";
+                case 37: return "IR Rx";
+                case 38: return "IR Tx";
+                case 40: return "Blink";
+                case 41: return "SPI";
+                case 42: return "Random Blink";
+                case 43: return "Charlieplex";
+                case 255: return "Unknown";
+                default: return $"Mode {mode}";
+            }
+        }
+
+        static public string resync()
+        {
+            return "Resync / sync byte packet";
+        }
+
+        static public string supplyVoltage()
+        {
+            if (isResponse)
+                return $"Supply Voltage response: {uint16(1)} mV Raw: {bytesToHex(1, 8)}";
+            return "Supply Voltage Request";
+        }
+
+        static public string pinPollThreshold()
+        {
+            if (isResponse)
+                return $"Pin Poll Threshold Response: {bytesToHex(1, 8)}";
+            return $"Pin Poll Threshold: {uint16(1)}";
+        }
+
+        static public string dataLogger()
+        {
+            byte cmd = dataList[1];
+            if (cmd == 0)
+                return $"Data Logger Init: Queue Address {hex4(2)} Period enum {dataList[4]} Queue frame index {dataList[5]} Queue on change {dataList[6]}";
+            else if (cmd == 1)
+                return $"Data Logger Enable: {dataList[2]}";
+            else if (cmd == 2)
+                return $"Data Logger Configure Pin: Pin {dataList[2]} Queue low byte {dataList[3]} Queue high byte {dataList[4]}";
+
+            unknown();
+            return $"Data Logger Unknown command {cmd}: {bytesToHex(2, 8)}";
+        }
+
+        static public string configureGeneric()
+        {
+            return $"Generic Configure command: {bytesToHex(1, 8)}";
+        }
+
+        static public string readEeprom()
+        {
+            UInt32 address = (UInt32)(dataList[1] + 256 * dataList[2] + dataList[3] * 65536);
+            if (isResponse)
+                return $"Read EEPROM Address: 0x{address:X6} Data: {bytesToHex(4, 8)}";
+            return $"Read EEPROM Address: 0x{address:X6}";
+        }
+
+        static public string setPinHardware()
+        {
+            string outstr = $"Set Pin Hardware pin {dataList[1]}:";
+            if (dataList[2] != 0x55)
+                outstr += $" Pullup {dataList[2]}";
+            if (dataList[3] != 0x55)
+                outstr += $" Pulldown {dataList[3]}";
+            if (dataList[4] != 0x55)
+                outstr += $" OpenDrain/ForceDMA {dataList[4]}";
+            if (outstr.EndsWith(":"))
+                outstr += " no fields changed";
+            return outstr;
+        }
+
+        static public string setAddress()
+        {
+            UInt32 address = (UInt32)(dataList[1] + dataList[2] * 256 + dataList[3] * 65536 + dataList[4] * 16777216);
+            return $"Set Address: 0x{address:X8}";
+        }
+
+        static public string checkPinModeSupported()
+        {
+            if (isResponse)
+                return $"Check Pin Mode Supported: {pinModeName(dataList[2])} Result: {dataList[3]} Raw: {bytesToHex(1, 8)}";
+            return $"Check Pin Mode Supported: {pinModeName(dataList[2])}";
+        }
+
+        static public string configureSWI2C()
+        {
+            if (dataList[3] == 0)
+                return $"Configure Pin {dataList[1]} SWI2C SDA Pin: {dataList[4]}   Bytes Per Frame: {dataList[5]} Pull Ups: {dataList[6]} ";
+            else if (dataList[3] == 1)
+                return $"Configure Pin {dataList[1]} SWI2C beginTransmission Address: {hex2(4)}";
+            else if (dataList[3] == 2)
+                return $"Configure Pin {dataList[1]} SWI2C endTransmission Stop: {hex2(4)}";
+            else if (dataList[3] == 3)
+                return $"Configure Pin {dataList[1]} SWI2C writeByte {dataList[4]} / {hex2(4)}";
+            else if (dataList[3] == 4)
+                return $"Configure Pin {dataList[1]} SWI2C requestFrom Address: {hex2(4)} Quantity: {dataList[5]} Stop: {dataList[6]} iSize: {dataList[7]}";
+            else if (dataList[3] == 5)
+                return $"Configure Pin {dataList[1]} SWI2C requestFrom iaddress: {dec8(4)} / {hex8(4)}";
+            else if (dataList[3] == 7)
+                return $"Configure Pin {dataList[1]} SWI2C set Busy: {dataList[4]}";
+            else if (dataList[3] == 8)
+            {
+                if (isResponse)
+                    return $"Configure Pin {dataList[1]} SWI2C get Status Busy: {dataList[4]}, Bytes Txd: {dataList[5]} Bytes Rxd: {dataList[6]} NackResult: {dataList[7]}";
+                return $"Configure Pin {dataList[1]} SWI2C get Status:";
+            }
+            else if (dataList[3] == 9)
+            {
+                if (isResponse)
+                    return $"Configure Pin {dataList[1]} SWI2C get rx bytes 0-3: {bytesToHex(4, 8)}";
+                return $"Configure Pin {dataList[1]} SWI2C get rx bytes 0-3:";
+            }
+            else if (dataList[3] == 10)
+            {
+                if (isResponse)
+                    return $"Configure Pin {dataList[1]} SWI2C get rx bytes 4-7: {bytesToHex(4, 8)}";
+                return $"Configure Pin {dataList[1]} SWI2C get rx bytes 4-7:";
+            }
+
+            unknown();
+            return $"Set pin {dataList[1]} SWI2C Unknown Packet";
+        }
+
+        static public string setPS2Keyboard()
+        {
+            if (dataList[0] == 0xC8)
+                return $"Set pin {dataList[1]} PS/2 Keyboard: Data pin {dataList[3]} Queue mode {dataList[4]} Buffer mode {dataList[5]} PullUpDown {dataList[7]}";
+            else if (dataList[0] == 0xCE)
+                return $"Set pin {dataList[1]} PS/2 Keyboard: Queue address {hex4(3)}";
+            else if (dataList[0] == 0xC9)
+            {
+                if (isResponse)
+                    return $"Set pin {dataList[1]} PS/2 Keyboard: {dataList[4]} bytes available";
+                return $"Set pin {dataList[1]} PS/2 Keyboard: Available request";
+            }
+            else if (dataList[0] == 0xCA)
+            {
+                if (isResponse)
+                    return $"Set pin {dataList[1]} PS/2 Keyboard: Read {dataList[3]} bytes: {bytesToHex(4, Math.Min(8, 4 + Math.Min(dataList[3], (byte)4)))}";
+                return $"Set pin {dataList[1]} PS/2 Keyboard: Read up to {dataList[3]} bytes";
+            }
+            else if (dataList[0] == 0xCB)
+            {
+                if (isResponse)
+                    return $"Set pin {dataList[1]} PS/2 Keyboard: Peek, available {dataList[4]} first value {hex2(5)}";
+                return $"Set pin {dataList[1]} PS/2 Keyboard: Peek request";
+            }
+            else if (dataList[0] == 0xCF)
+            {
+                if (isResponse)
+                    return $"Set pin {dataList[1]} PS/2 Keyboard: Current scan codes {bytesToHex(3, 8)}";
+                return $"Set pin {dataList[1]} PS/2 Keyboard: Read current scan codes starting at {dataList[3]}";
+            }
+
+            unknown();
+            return $"Set pin {dataList[1]} PS/2 Keyboard - Unknown command {hex2(0)}";
+        }
+
+        static public string setFrequencyOutput()
+        {
+            if (dataList[0] == 0xC8)
+                return $"Set pin {dataList[1]} Frequency Output: Duty {uint16(3)} Max frequency {uint16(5)} Hz Low frequency mode {dataList[7]}";
+
+            unknown();
+            return $"Set pin {dataList[1]} Frequency Output - Unknown command {hex2(0)}";
+        }
+
+        static public string setBlink()
+        {
+            if (dataList[0] == 0xC8)
+                return $"Set pin {dataList[1]} Blink: Public data source {dataList[3]}";
+
+            unknown();
+            return $"Set pin {dataList[1]} Blink - Unknown command {hex2(0)}";
+        }
+
+        static public string setRandomBlink()
+        {
+            if (dataList[0] == 0xC8)
+                return $"Set pin {dataList[1]} Random Blink: On time max {uint16(3)} mS Off time max {uint16(5)} mS";
+            else if (dataList[0] == 0xC9)
+                return $"Set pin {dataList[1]} Random Blink: On PWM min {uint16(3)} On PWM max {uint16(5)}";
+            else if (dataList[0] == 0xCA)
+                return $"Set pin {dataList[1]} Random Blink: Off PWM min {uint16(3)} Off PWM max {uint16(5)}";
+            else if (dataList[0] == 0xCB)
+                return $"Set pin {dataList[1]} Random Blink: On time min {uint16(3)} mS Off time min {uint16(5)} mS";
+
+            unknown();
+            return $"Set pin {dataList[1]} Random Blink - Unknown command {hex2(0)}";
+        }
+
+        static public string setCharlieplex()
+        {
+            byte command = dataList[0];
+            byte pin = dataList[1];
+
+            if (command == 0xC8)
+            {
+                string displayModeName;
+                switch (dataList[4])
+                {
+                    case 0: displayModeName = "Bitmap"; break;
+                    case 1: displayModeName = "Public data 16-bit bitmap"; break;
+                    case 2: displayModeName = "Scaled single LED"; break;
+                    case 3: displayModeName = "Scaled bargraph"; break;
+                    default: displayModeName = $"Unknown display mode {dataList[4]}"; break;
+                }
+                string logicalPin2 = dataList[7] == 0xFF ? "Unused" : dataList[7].ToString();
+                return $"Set pin {pin} Charlieplex initialization: Number of pins {dataList[3]}, Display mode {dataList[4]} ({displayModeName}), Scan period {dataList[5]} mS, Physical pin for logical pin 1 / lookup storage pin {dataList[6]}, Physical pin for logical pin 2 {logicalPin2}";
+            }
+            else if (command == 0xC9)
+            {
+                List<string> descriptions = new List<string>();
+                for (int offset = 0; offset < 5; ++offset)
+                {
+                    int logicalPin = 3 + offset;
+                    byte physicalPin = dataList[3 + offset];
+                    descriptions.Add(physicalPin == 0xFF ? $"P{logicalPin}=Unused" : $"P{logicalPin}={physicalPin}");
+                }
+                return $"Set pin {pin} Charlieplex logical pins 3-7: {string.Join(", ", descriptions)}";
+            }
+            else if (command == 0xCA)
+                return $"Set pin {pin} Charlieplex bitmap LEDs 0-39: {hex2(3)}{hex2(4)}{hex2(5)}{hex2(6)}{hex2(7)}";
+            else if (command == 0xCB)
+                return $"Set pin {pin} Charlieplex bitmap LEDs 40-55: {hex2(3)}{hex2(4)}";
+            else if (command == 0xCC)
+            {
+                int firstLED = dataList[3];
+                List<string> mappings = new List<string>();
+                for (int offset = 0; offset < 4; ++offset)
+                {
+                    byte encodedPins = dataList[4 + offset];
+                    int highPin = (encodedPins >> 4) & 0x0F;
+                    int lowPin = encodedPins & 0x0F;
+                    mappings.Add($"LED {firstLED + offset}: P{highPin} high/P{lowPin} low (0x{encodedPins:X2})");
+                }
+                return $"Set pin {pin} Charlieplex lookup entries: {string.Join(", ", mappings)}";
+            }
+            else if (command == 0xCD || command == 0xCE)
+            {
+                List<string> ledIndexes = new List<string>();
+                for (int i = 3; i < 8; ++i)
+                    if (dataList[i] != 0xFF)
+                        ledIndexes.Add(dataList[i].ToString());
+                string ledText = ledIndexes.Count == 0 ? "none" : string.Join(", ", ledIndexes);
+                string operation = command == 0xCD ? "set" : "clear";
+                return $"Set pin {pin} Charlieplex {operation} LEDs: {ledText}";
+            }
+
+            unknown();
+            return $"Set pin {pin} Charlieplex - Unknown command {hex2(0)} Data: {bytesToHex(3, 8)}";
+        }
+
+        static public string setSPI()
+        {
+            if (dataList[0] == 0xC8)
+                return $"Set pin {dataList[1]} SPI: Mode {dataList[3]} MOSI {dataList[4]} MISO {dataList[5]} CS {dataList[6]}";
+            else if (dataList[0] == 0xC9 || dataList[0] == 0xCA)
+            {
+                string stayLow = dataList[0] == 0xCA ? "CS stay low" : "CS release";
+                int byteCount = (dataList[3] + 7) / 8;
+                string direction = isResponse ? "RX" : "TX";
+                return $"Set pin {dataList[1]} SPI Transfer {dataList[3]} bits ({stayLow}) {direction}: {bytesToHex(4, Math.Min(8, 4 + Math.Min(byteCount, 4)))}";
+            }
+            else if (dataList[0] == 0xCB || dataList[0] == 0xCC)
+            {
+                string stayLow = dataList[0] == 0xCC ? "CS stay low" : "CS release";
+                string direction = isResponse ? "RX" : "TX";
+                return $"Set pin {dataList[1]} SPI Transfer 40 bits ({stayLow}) {direction}: {bytesToHex(3, 8)}";
+            }
+            else if (dataList[0] == 0xCD)
+                return $"Set pin {dataList[1]} SPI Set CS High";
+
+            unknown();
+            return $"Set pin {dataList[1]} SPI - Unknown command {hex2(0)}";
+        }
+
+        static public string setI2CController()
+        {
+            if (dataList[0] == 0xC8)
+                return $"Set pin {dataList[1]} I2CController - SDA Pin: {dataList[3]} Bytes Per Frame: {dataList[4]} Pull Ups: {dataList[5]}";
+
+            unknown();
+            return $"Set pin {dataList[1]} I2CController - Unknown command {hex2(0)}";
+        }
+
+        static public string setIRRx()
+        {
+            if (dataList[0] == 0xC8)
+            {
+                string repeat = dataList[4] > 0 ? "UseRepeat" : "DontUseRepeat";
+                string level = dataList[5] == 0 ? "Low" : "High";
+                return $"Set pin {dataList[1]} IR Rx: mode:{dataList[3]}  {repeat} Active: {level}  Address Filter: {hex4(6)}";
+            }
+            else if (dataList[0] == 0xC9)
+            {
+                string af = dataList[7] > 0 ? "UseAddressFilter" : "DontUseAddressFilter";
+                return $"Set pin {dataList[1]} IR Rx: Timeout Per: {hex4(3)}  Timeout Val: {hex4(5)} {af}";
+            }
+            else if (dataList[0] == 0xCA)
+            {
+                if (isResponse)
+                    return $"Set pin {dataList[1]} IRRX - Read data: Read {dataList[3]} bytes:{bytesToHex(4, Math.Min(8, 4 + dataList[3]))}";
+                return $"Set pin {dataList[1]} IRRX - Read data: Read up to {dataList[3]} bytes";
+            }
+            else if (dataList[0] == 0xCB)
+            {
+                if (isResponse)
+                    return $"Set pin {dataList[1]} IRRX - Peek data: {dataList[4]} bytes available, first data {hex2(5)}";
+                return $"Set pin {dataList[1]} IRRX - Peek data";
+            }
+            else if (dataList[0] == 0xCC)
+            {
+                if (isResponse)
+                    return $"Set pin {dataList[1]} IRRX - Last Address {hex4(3)} Data Count {uint16(5)}";
+                return $"Set pin {dataList[1]} IRRX - Read last address and data count";
+            }
+            else if (dataList[0] == 0xCD)
+                return $"Set pin {dataList[1]} IRRX - Public data output mode {dataList[3]}";
+
+            unknown();
+            return $"Set pin {dataList[1]} IR Rx: Unknown command {hex2(0)}";
+        }
+
+        static public string setIRTx()
+        {
+            if (dataList[0] == 0xC8)
+                return $"Set pin {dataList[1]} IR Tx: mode:{dataList[3]}";
+            else if (dataList[0] == 0xC9)
+            {
+                if (isResponse)
+                    return $"Set pin {dataList[1]} IRTX - Tx bytes Free:  {dataList[3]}  ";
+                return $"Set pin {dataList[1]} IRTX - Tx addr {hex4(4)} cmd {dataList[6]} repeat {dataList[7]}";
+            }
+            else if (dataList[0] == 0xCB)
+            {
+                if (isResponse)
+                    return $"Set pin {dataList[1]} IRTX - Tx Free: Read {dataList[3]}  ";
+                return $"Set pin {dataList[1]} IRTX - Peek";
+            }
+            else if (dataList[0] == 0xDC)
+                return $"Set pin {dataList[1]} IRTX - Enable SW8B 38kHz carrier ";
+
+            unknown();
+            return $"Set pin {dataList[1]} IR Rx: Unknown command {hex2(0)}";
+        }
+
+}
 }

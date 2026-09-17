@@ -27,12 +27,12 @@ namespace SerialWombatWindowsFormsLibrary.Controls
             Pin = pin;
             groupBox1.Text = $"IR Tx on pin {pin} (Clock)";
             this.Name = $"Pin{pin}IRTx";
-            button1.Enabled = SerialWombatChip.isSW08();
+            button1.Enabled = SerialWombatChip.isSW08B();
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if (SerialWombatChip.isSW08())
+            if (SerialWombatChip.isSW08B())
             {
                 irTx.enableSW8b38KHzWP6();
             }

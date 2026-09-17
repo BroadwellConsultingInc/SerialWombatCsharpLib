@@ -20,8 +20,8 @@ namespace WombatPanelWindowsForms
     public partial class Bootload : Form
     {
         SerialWombatSW18ABBootloaderClient bl18 = null;
-        SerialWombatSW08BBootloaderClient bl08 = null;
-
+        SerialWombatSW08BBootloaderClient bl08B = null;
+        SerialWombatSW08CBootloaderClient bl08C = null;
         private delegate void SafeCallDelegate();
 
         public bool alreadyInBoot = false;
@@ -35,12 +35,18 @@ namespace WombatPanelWindowsForms
                 bl18 = new SerialWombatSW18ABBootloaderClient(serialWombatChip);
                 bl18.bootload(filename, resetBeforeLoading);
             }
-            else if (serialWombatChip.isSW08())
+            else if (serialWombatChip.isSW08B())
 
             {
-                bl08 = new SerialWombatSW08BBootloaderClient(serialWombatChip);
-                bl08.bootload(filename, resetBeforeLoading);
-            }           
+                bl08B = new SerialWombatSW08BBootloaderClient(serialWombatChip);
+                bl08B.bootload(filename, resetBeforeLoading);
+            }
+            else if (serialWombatChip.isSW08C())
+
+            {
+                bl08C = new SerialWombatSW08CBootloaderClient(serialWombatChip);
+                bl08C.bootload(filename, resetBeforeLoading);
+            }
 
         }
 
@@ -53,10 +59,15 @@ namespace WombatPanelWindowsForms
                 bl18 = new SerialWombatSW18ABBootloaderClient(serialWombatChip);
                 bl18.bootload(reader, resetBeforeLoading);
             }
-            else if (serialWombatChip.isSW08())
+            else if (serialWombatChip.isSW08B())
             {
-                bl08 = new SerialWombatSW08BBootloaderClient(serialWombatChip);
-                bl08.bootload(reader, resetBeforeLoading);
+                bl08B = new SerialWombatSW08BBootloaderClient(serialWombatChip);
+                bl08B.bootload(reader, resetBeforeLoading);
+            }
+            else if (serialWombatChip.isSW08C())
+            {
+                bl08C = new SerialWombatSW08CBootloaderClient(serialWombatChip);
+                bl08C.bootload(reader, resetBeforeLoading);
             }
 
 
@@ -83,20 +94,37 @@ namespace WombatPanelWindowsForms
                 statusUpdate();
                 progressUpdate();
             }
-            else if (bl08 != null)
+            else if (bl08B != null)
             {
-                while (bl08.Bootloading)
+                while (bl08B.Bootloading)
                 {
-                    status = bl08.Status;
-                    pctDone = bl08.PercentDone;
+                    status = bl08B.Status;
+                    pctDone = bl08B.PercentDone;
 
                     statusUpdate();
                     progressUpdate();
                     Thread.Sleep(200);
                 }
                 Thread.Sleep(200);
-                pctDone = bl08.PercentDone;
-                status = bl08.Status;
+                pctDone = bl08B.PercentDone;
+                status = bl08B.Status;
+                statusUpdate();
+                progressUpdate();
+            }
+            else if (bl08C != null)
+            {
+                while (bl08C.Bootloading)
+                {
+                    status = bl08C.Status;
+                    pctDone = bl08C.PercentDone;
+
+                    statusUpdate();
+                    progressUpdate();
+                    Thread.Sleep(200);
+                }
+                Thread.Sleep(200);
+                pctDone = bl08C.PercentDone;
+                status = bl08C.Status;
                 statusUpdate();
                 progressUpdate();
             }

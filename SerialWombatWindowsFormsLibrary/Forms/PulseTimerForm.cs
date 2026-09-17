@@ -38,7 +38,7 @@ namespace SerialWombatWindowsFormsLibrary
             pulseTimerControl1.begin(SerialWombatChip, pin);
             pulseTimerControl1.Name = $"Pin{pin}PulseTimer";
 
-            if (serialWombatChip.isSW18())
+            if (serialWombatChip.isSW08() || serialWombatChip.isSW18())
             {
                 SerialWombatAbstractProcessedInput processedInput = new SerialWombatAbstractProcessedInput(SerialWombatChip);
                 processedInput.begin(pin, SerialWombatPinModes.PIN_MODE_PULSETIMER);

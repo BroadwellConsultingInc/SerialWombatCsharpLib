@@ -71,7 +71,9 @@
             startToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             cancelToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             stopAndStoreToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            readToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            readStoredCommandsToLogToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            extractCommandsHexFileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            storeCommandsHexFileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             helpToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             searchToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             toolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
@@ -318,14 +320,14 @@
             // portOpenSerialMenuItem
             // 
             portOpenSerialMenuItem.Name = "portOpenSerialMenuItem";
-            portOpenSerialMenuItem.Size = new System.Drawing.Size(180, 22);
+            portOpenSerialMenuItem.Size = new System.Drawing.Size(179, 22);
             portOpenSerialMenuItem.Text = "Open&Serial";
             portOpenSerialMenuItem.Click += PortOpenSerialMenuItem_Click;
             // 
             // portOpenTCPMenuItem
             // 
             portOpenTCPMenuItem.Name = "portOpenTCPMenuItem";
-            portOpenTCPMenuItem.Size = new System.Drawing.Size(180, 22);
+            portOpenTCPMenuItem.Size = new System.Drawing.Size(179, 22);
             portOpenTCPMenuItem.Text = "Open &TCP";
             portOpenTCPMenuItem.Click += portOpenTCPMenuItem_Click_1;
             // 
@@ -333,20 +335,20 @@
             // 
             portOpenI2CBridgeMenuItem.Enabled = false;
             portOpenI2CBridgeMenuItem.Name = "portOpenI2CBridgeMenuItem";
-            portOpenI2CBridgeMenuItem.Size = new System.Drawing.Size(180, 22);
+            portOpenI2CBridgeMenuItem.Size = new System.Drawing.Size(179, 22);
             portOpenI2CBridgeMenuItem.Text = "Open I2C Bridge";
             // 
             // portCloseMenuItem
             // 
             portCloseMenuItem.Name = "portCloseMenuItem";
-            portCloseMenuItem.Size = new System.Drawing.Size(180, 22);
+            portCloseMenuItem.Size = new System.Drawing.Size(179, 22);
             portCloseMenuItem.Text = "&Close";
             portCloseMenuItem.Click += portCloseMenuItem_Click_1;
             // 
             // tsmiResetSWCOnOpen
             // 
             tsmiResetSWCOnOpen.Name = "tsmiResetSWCOnOpen";
-            tsmiResetSWCOnOpen.Size = new System.Drawing.Size(180, 22);
+            tsmiResetSWCOnOpen.Size = new System.Drawing.Size(179, 22);
             tsmiResetSWCOnOpen.Text = "Reset SWC on Open";
             tsmiResetSWCOnOpen.Click += tsmiResetSWCOnOpen_Click;
             // 
@@ -354,13 +356,13 @@
             // 
             reopenSerialToolStripMenuItem.Enabled = false;
             reopenSerialToolStripMenuItem.Name = "reopenSerialToolStripMenuItem";
-            reopenSerialToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            reopenSerialToolStripMenuItem.Size = new System.Drawing.Size(179, 22);
             reopenSerialToolStripMenuItem.Text = "Reopen Serial";
             reopenSerialToolStripMenuItem.Click += reopenSerialToolStripMenuItem_Click;
             // 
             // commandCaptureToolStripMenuItem
             // 
-            commandCaptureToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { startToolStripMenuItem, cancelToolStripMenuItem, stopAndStoreToolStripMenuItem, readToolStripMenuItem });
+            commandCaptureToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { startToolStripMenuItem, cancelToolStripMenuItem, stopAndStoreToolStripMenuItem, readStoredCommandsToLogToolStripMenuItem, extractCommandsHexFileToolStripMenuItem, storeCommandsHexFileToolStripMenuItem });
             commandCaptureToolStripMenuItem.Name = "commandCaptureToolStripMenuItem";
             commandCaptureToolStripMenuItem.Size = new System.Drawing.Size(118, 20);
             commandCaptureToolStripMenuItem.Text = "CommandCapture";
@@ -368,30 +370,44 @@
             // startToolStripMenuItem
             // 
             startToolStripMenuItem.Name = "startToolStripMenuItem";
-            startToolStripMenuItem.Size = new System.Drawing.Size(153, 22);
+            startToolStripMenuItem.Size = new System.Drawing.Size(239, 22);
             startToolStripMenuItem.Text = "Start";
             startToolStripMenuItem.Click += startToolStripMenuItem_Click;
             // 
             // cancelToolStripMenuItem
             // 
             cancelToolStripMenuItem.Name = "cancelToolStripMenuItem";
-            cancelToolStripMenuItem.Size = new System.Drawing.Size(153, 22);
+            cancelToolStripMenuItem.Size = new System.Drawing.Size(239, 22);
             cancelToolStripMenuItem.Text = "Cancel";
             cancelToolStripMenuItem.Click += cancelToolStripMenuItem_Click;
             // 
             // stopAndStoreToolStripMenuItem
             // 
             stopAndStoreToolStripMenuItem.Name = "stopAndStoreToolStripMenuItem";
-            stopAndStoreToolStripMenuItem.Size = new System.Drawing.Size(153, 22);
+            stopAndStoreToolStripMenuItem.Size = new System.Drawing.Size(239, 22);
             stopAndStoreToolStripMenuItem.Text = "Stop And Store";
             stopAndStoreToolStripMenuItem.Click += stopAndStoreToolStripMenuItem_Click;
             // 
-            // readToolStripMenuItem
+            // readStoredCommandsToLogToolStripMenuItem
             // 
-            readToolStripMenuItem.Name = "readToolStripMenuItem";
-            readToolStripMenuItem.Size = new System.Drawing.Size(153, 22);
-            readToolStripMenuItem.Text = "Read";
-            readToolStripMenuItem.Click += readToolStripMenuItem_Click;
+            readStoredCommandsToLogToolStripMenuItem.Name = "readStoredCommandsToLogToolStripMenuItem";
+            readStoredCommandsToLogToolStripMenuItem.Size = new System.Drawing.Size(239, 22);
+            readStoredCommandsToLogToolStripMenuItem.Text = "Read Stored Commands to Log";
+            readStoredCommandsToLogToolStripMenuItem.Click += readStoredCommandsToLogToolStripMenuItem_Click;
+            // 
+            // extractCommandsHexFileToolStripMenuItem
+            // 
+            extractCommandsHexFileToolStripMenuItem.Name = "extractCommandsHexFileToolStripMenuItem";
+            extractCommandsHexFileToolStripMenuItem.Size = new System.Drawing.Size(239, 22);
+            extractCommandsHexFileToolStripMenuItem.Text = "Extract Commands Hex File";
+            extractCommandsHexFileToolStripMenuItem.Click += extractCommandsHexFileToolStripMenuItem_Click;
+            // 
+            // storeCommandsHexFileToolStripMenuItem
+            // 
+            storeCommandsHexFileToolStripMenuItem.Name = "storeCommandsHexFileToolStripMenuItem";
+            storeCommandsHexFileToolStripMenuItem.Size = new System.Drawing.Size(239, 22);
+            storeCommandsHexFileToolStripMenuItem.Text = "Store Commands Hex File";
+            storeCommandsHexFileToolStripMenuItem.Click += storeCommandsHexFileToolStripMenuItem_Click;
             // 
             // helpToolStripMenuItem
             // 
@@ -565,7 +581,7 @@
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Name = "Form1";
-            Text = "Wombat Panel V2.2.50  20260825";
+            Text = "Wombat Panel V2.2.60  20260917";
             Load += Form1_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
@@ -620,7 +636,7 @@
         private System.Windows.Forms.ToolStripMenuItem startToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem cancelToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem stopAndStoreToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem readToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem readStoredCommandsToLogToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem sendStayInBootToolStripMenuItem;
         private SerialWombatWindowsFormsLibrary.GraphicPinSelectorControl graphicPinSelectorControl1;
         private System.Windows.Forms.ToolStripMenuItem searchToolStripMenuItem;
@@ -638,6 +654,8 @@
         private System.Windows.Forms.ToolStripMenuItem extractFlashToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem reopenSerialToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem formatArduinoFirmwareCArraysToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem extractCommandsHexFileToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem storeCommandsHexFileToolStripMenuItem;
     }
 }
 

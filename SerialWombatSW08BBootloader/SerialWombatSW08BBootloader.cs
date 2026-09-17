@@ -101,7 +101,7 @@
             }
             status = "In Boot Mode";
 
-            if (SerialWombatChip.verifySW08ConfigurationBits() == false)
+            if (SerialWombatChip.verifySW08BConfigurationBits() == false)
             {
                 Bootloading = false;
                 result = "Failed to verify SW08 configuration bits.  Check WCH programming check boxes and try again.";

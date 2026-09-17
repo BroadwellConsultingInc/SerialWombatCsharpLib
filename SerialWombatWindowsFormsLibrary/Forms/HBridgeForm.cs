@@ -29,7 +29,7 @@ namespace SerialWombatWindowsFormsLibrary
 
 
 
-            if (SerialWombatChip.isSW08() || SerialWombatChip.isSW18())
+            if (SerialWombatChip.isSW08B() || SerialWombatChip.isSW18())
             {
 
                 this.AutoSize = true;

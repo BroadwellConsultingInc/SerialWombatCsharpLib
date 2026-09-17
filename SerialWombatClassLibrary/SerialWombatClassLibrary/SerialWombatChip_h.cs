@@ -432,7 +432,7 @@ public enum SerialWombatDataSources
 		public UInt16 _supplyVoltagemV = 0;
 
 		/// Contains the last model retreived by queryVersion() as a zero-terminated string
-		public byte[] model = { (byte)'S',(byte)'1',(byte)'8' };
+		public byte[] model = { (byte)'S',(byte)'1',(byte)'8',(byte)'B' };
 
 		/// Contains the last firmware Version retreived by queryVersion() as a zero-terminated string
 		public byte[] fwVersion = { 0,0,0};

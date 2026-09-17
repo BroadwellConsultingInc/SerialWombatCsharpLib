@@ -19,7 +19,7 @@ namespace SerialWombatWindowsFormsLibrary
 
         public byte Pin = 0;
         public SerialWombatChip SerialWombatChip;
-     
+
         double Vcc = 3.3;
         AnalogInputResult LastResult = new AnalogInputResult();
         private delegate void SafeCallDelegate();
@@ -35,14 +35,14 @@ namespace SerialWombatWindowsFormsLibrary
 
         public void begin(SerialWombatChip serialWombatChip, byte pin)
         {
-        Pin = pin;
+            Pin = pin;
             SerialWombatChip = serialWombatChip;
-            AnalogInputControl_Load(this,null);
-        groupBox1.Text = "";
+            AnalogInputControl_Load(this, null);
+            groupBox1.Text = "";
             Text = $"Analog Input on pin {pin}";
             this.Name = $"Pin{pin}AnalogInput";
             AnalogInput = new SerialWombatAnalogInput(SerialWombatChip, pin);
-            
+
         }
 
 
@@ -50,9 +50,9 @@ namespace SerialWombatWindowsFormsLibrary
         {
             ckbAutosample.Checked = false;
         }
-        
 
-       
+
+
 
         private void bSample_Click(object sender, EventArgs e)
         {
@@ -62,16 +62,9 @@ namespace SerialWombatWindowsFormsLibrary
             LastResult.Maximum = AnalogInput.readMaximumCounts(false);
             LastResult.Minimum = AnalogInput.readMinimumCounts(false);
 
-            
-            if (ckbVolts.Checked)
-            {
-               realTimeScottPlot1.PlotData(  LastResult.PublicData / 65535.0 * Vcc);
-            }
-            else
-            {
-                realTimeScottPlot1.PlotData(LastResult.PublicData);
-            }
-            
+
+           
+
         }
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
@@ -105,14 +98,7 @@ namespace SerialWombatWindowsFormsLibrary
                         LastResult.Minimum = AnalogInput.readMinimumCounts(false);
 
 
-                        if (ckbVolts.Checked)
-                        {
-                            realTimeScottPlot1.PlotData(LastResult.PublicData / 65535.0 * Vcc);
-                        }
-                        else
-                        {
-                            realTimeScottPlot1.PlotData(LastResult.PublicData);
-                        }
+                      
                     }
                 }
                 catch { }
@@ -121,7 +107,7 @@ namespace SerialWombatWindowsFormsLibrary
 
             }
 
-          
+
         }
         public void updateData()
         {
@@ -137,7 +123,7 @@ namespace SerialWombatWindowsFormsLibrary
                 tbMax.Text = LastResult.Maximum.ToString();
                 tbMin.Text = LastResult.Minimum.ToString();
             }
-            
+
         }
         public void AnalogInputControl_FormClosing(object sender, FormClosingEventArgs e)
         {
@@ -154,7 +140,7 @@ namespace SerialWombatWindowsFormsLibrary
             try
             {
                 // AnalogInput = new AnalogInput(Pin, SerialWombatChip,Pin, (AnalogInPublicDataSelection)comboBox1.SelectedIndex, Convert.ToUInt16(tbFilterConstant.Text), Convert.ToUInt16(tbAverage.Text)); 
-                
+
                 Int16 result = AnalogInput.begin(Pin, Convert.ToUInt16(tbAverage.Text), Convert.ToUInt16(tbFilterConstant.Text), (AnalogInputPublicDataOutput)comboBox1.SelectedIndex);
                 if (result < 0)
                 {
@@ -163,7 +149,7 @@ namespace SerialWombatWindowsFormsLibrary
                 }
                 bSample.Enabled = true;
                 ckbAutosample.Enabled = true;
-                bGenCode.Enabled = true;    
+                bGenCode.Enabled = true;
             }
             catch (Exception ex)
             {
@@ -202,7 +188,7 @@ namespace SerialWombatWindowsFormsLibrary
         {
 
             string analogType = "SerialWombatAnalogInput";
-            if (AnalogInput._sw.isSW18() || AnalogInput._sw.isSW08())
+            if (AnalogInput._sw.isSW18() || AnalogInput._sw.isSW08B())
             {
                 analogType = "SerialWombatAnalogInput_18AB";
             }
@@ -235,6 +221,12 @@ namespace SerialWombatWindowsFormsLibrary
             processInfo.FileName = "https://youtu.be/_EKlrEVaEhg";
             processInfo.UseShellExecute = true;
             Process.Start(processInfo);
+        }
+
+        private void bOpenPublicDataViewer_Click(object sender, EventArgs e)
+        {
+            PublicDataMonitorForm pdfm = new(SerialWombatChip, Pin, true);
+            pdfm.Show();
         }
     }
 

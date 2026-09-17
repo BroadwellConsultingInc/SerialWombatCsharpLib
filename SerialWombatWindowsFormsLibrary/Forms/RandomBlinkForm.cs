@@ -29,7 +29,7 @@ namespace SerialWombatWindowsFormsLibrary.Forms
             randomBlinkControl1.begin(serialWombatChip, pin);
 
 
-            if (serialWombatChip.isSW18() || serialWombatChip.isSW08())
+            if (serialWombatChip.isSW18() || serialWombatChip.isSW08B())
             {
 
                 this.AutoSize = true;

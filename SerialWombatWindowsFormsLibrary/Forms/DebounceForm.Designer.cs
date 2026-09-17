@@ -28,46 +28,63 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.bRename = new System.Windows.Forms.Button();
-            this.debouncedInputControl1 = new SerialWombatWindowsFormsLibrary.Controls.DebouncedInputControl();
-            this.SuspendLayout();
+            bRename = new System.Windows.Forms.Button();
+            debouncedInputControl1 = new SerialWombatWindowsFormsLibrary.Controls.DebouncedInputControl();
+            ckbShowInputProcessing = new System.Windows.Forms.CheckBox();
+            SuspendLayout();
             // 
             // bRename
             // 
-            this.bRename.Location = new System.Drawing.Point(12, 524);
-            this.bRename.Name = "bRename";
-            this.bRename.Size = new System.Drawing.Size(75, 23);
-            this.bRename.TabIndex = 1;
-            this.bRename.Text = "Rename";
-            this.bRename.UseVisualStyleBackColor = true;
-            this.bRename.Click += new System.EventHandler(this.bRename_Click);
+            bRename.Location = new System.Drawing.Point(176, 403);
+            bRename.Name = "bRename";
+            bRename.Size = new System.Drawing.Size(75, 23);
+            bRename.TabIndex = 1;
+            bRename.Text = "Rename";
+            bRename.UseVisualStyleBackColor = true;
+            bRename.Click += bRename_Click;
             // 
             // debouncedInputControl1
             // 
-            this.debouncedInputControl1.AutoSize = true;
-            this.debouncedInputControl1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.debouncedInputControl1.Location = new System.Drawing.Point(12, 3);
-            this.debouncedInputControl1.Name = "debouncedInputControl1";
-            this.debouncedInputControl1.Size = new System.Drawing.Size(466, 515);
-            this.debouncedInputControl1.TabIndex = 2;
+            debouncedInputControl1.AutoSize = true;
+            debouncedInputControl1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            debouncedInputControl1.Location = new System.Drawing.Point(12, 3);
+            debouncedInputControl1.Name = "debouncedInputControl1";
+            debouncedInputControl1.Size = new System.Drawing.Size(466, 261);
+            debouncedInputControl1.TabIndex = 2;
+            debouncedInputControl1.Load += debouncedInputControl1_Load;
+            // 
+            // ckbShowInputProcessing
+            // 
+            ckbShowInputProcessing.AutoSize = true;
+            ckbShowInputProcessing.Checked = true;
+            ckbShowInputProcessing.CheckState = System.Windows.Forms.CheckState.Checked;
+            ckbShowInputProcessing.Location = new System.Drawing.Point(18, 403);
+            ckbShowInputProcessing.Name = "ckbShowInputProcessing";
+            ckbShowInputProcessing.Size = new System.Drawing.Size(146, 19);
+            ckbShowInputProcessing.TabIndex = 3;
+            ckbShowInputProcessing.Text = "Show Input Processing";
+            ckbShowInputProcessing.UseVisualStyleBackColor = true;
+            ckbShowInputProcessing.CheckedChanged += ckbShowInputProcessing_CheckedChanged;
             // 
             // DebounceForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(548, 546);
-            this.Controls.Add(this.debouncedInputControl1);
-            this.Controls.Add(this.bRename);
-            this.Name = "DebounceForm";
-            this.Text = "DebounceForm";
-            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.DebounceForm_FormClosing);
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            ClientSize = new System.Drawing.Size(625, 438);
+            Controls.Add(ckbShowInputProcessing);
+            Controls.Add(debouncedInputControl1);
+            Controls.Add(bRename);
+            Name = "DebounceForm";
+            Text = "DebounceForm";
+            FormClosing += DebounceForm_FormClosing;
+            ResumeLayout(false);
+            PerformLayout();
 
         }
 
         #endregion
         private System.Windows.Forms.Button bRename;
         private Controls.DebouncedInputControl debouncedInputControl1;
+        private System.Windows.Forms.CheckBox ckbShowInputProcessing;
     }
 }

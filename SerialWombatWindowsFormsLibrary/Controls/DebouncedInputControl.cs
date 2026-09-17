@@ -34,6 +34,7 @@ namespace SerialWombatWindowsFormsLibrary.Controls
             Name = $"Pin{pin}DebouncedInput";
 
             debouncedInput = new SerialWombatDebouncedInput(serialWombatChip);
+            swpdTargetPin.begin(serialWombatChip, 255);
 
         }
         private void DebouncedInputControl_Load(object sender, EventArgs e)
@@ -91,20 +92,15 @@ namespace SerialWombatWindowsFormsLibrary.Controls
 
         public void UpdateGraph()
         {
-            if (realTimeScottPlot1.InvokeRequired)
+            if (lTimePressed.InvokeRequired)
             {
                 var d = new SafeCallDelegate(UpdateGraph);
-                realTimeScottPlot1.Invoke(d, new object[] { });
+                lTimePressed.Invoke(d, new object[] { });
             }
             else
             {
-
-                realTimeScottPlot1.PlotData(PublicData);
-
                 lTimePressed.Text = timePressed.ToString();
                 lTransitions.Text = transitions.ToString();
-
-
             }
         }
         void SampleThread()
@@ -130,6 +126,18 @@ namespace SerialWombatWindowsFormsLibrary.Controls
             {
                 MessageBox.Show($"Error configuring Debounced Input: {SerialWombatChip.getErrorString(result)}");
                 return;
+            }
+            if (sbsiDoubleClickTime.value > 0)
+            {
+                debouncedInput.setDoubleClickPeriod(sbsiDoubleClickTime.value);
+            }
+            if (ckbToggleSimulation.Checked)
+            {
+                debouncedInput.setToggleSimulation(true);
+            }
+            if (swpdTargetPin.Pin !=255)
+            {
+                debouncedInput.setOutputPin(swpdTargetPin.Pin,sbsiPinValueOutput.value,sbsiDoubleClickValue.value);
             }
         }
 
@@ -170,6 +178,18 @@ namespace SerialWombatWindowsFormsLibrary.Controls
             processInfo.FileName = "https://www.youtube.com/watch?v=R1KM0J2Ug-M";
             processInfo.UseShellExecute = true;
             Process.Start(processInfo);
+        }
+
+        private void bOpenPublicDataViewer_Click(object sender, EventArgs e)
+        {
+            PublicDataMonitorForm pdfm = new(SerialWombatChip, Pin, true);
+            pdfm.Show();
+
+        }
+
+        private void sixteenBitSliderInput1_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

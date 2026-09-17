@@ -24,7 +24,7 @@ namespace SerialWombatWindowsFormsLibrary.Controls
 
             InitializeComponent();
         }
-        public Int16 begin(SerialWombatChip serialWombatChip, byte pin)
+        public Int16 begin(SerialWombatChip serialWombatChip, byte pin, bool startMonitoring = false)
         {
 
             SerialWombatChip = serialWombatChip;
@@ -42,6 +42,12 @@ namespace SerialWombatWindowsFormsLibrary.Controls
                 ++i;
             }
             groupBox1.Text = $"Pin {pin}";
+
+            if (startMonitoring)
+                {
+                bAdd_Click(this, new EventArgs());
+
+            }
             return 0;
         }
 

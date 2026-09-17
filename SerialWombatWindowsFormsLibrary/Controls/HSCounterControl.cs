@@ -35,14 +35,14 @@ namespace SerialWombatWindowsFormsLibrary.Controls
 
             hscounter = new SerialWombatHSCounter(serialWombatChip);
 
-            hscounter.begin(pin,(SerialWombatHSCounterPublicData) enumDropdown1.selectedItem,sbsiFramesBetweenUpdates.value,sbsiPublicDataDivisor.value);
+            hscounter.begin(pin, (SerialWombatHSCounterPublicData)enumDropdown1.selectedItem, sbsiFramesBetweenUpdates.value, sbsiPublicDataDivisor.value);
         }
 
         public void ReadRawDataAndPlot()
         {
             try
             {
-              
+
 
                 UpdateGraph();
 
@@ -58,19 +58,15 @@ namespace SerialWombatWindowsFormsLibrary.Controls
 
         public void UpdateGraph()
         {
-            if (realTimeScottPlot1.InvokeRequired)
+            if (lFreq.InvokeRequired)
             {
                 var d = new SafeCallDelegate(UpdateGraph);
-                realTimeScottPlot1.Invoke(d, new object[] { });
+                lFreq.Invoke(d, new object[] { });
             }
             else
             {
-
-                realTimeScottPlot1.PlotData(SerialWombatChip.readPublicData(Pin));
-
                 lFreq.Text = hscounter.readFrequency().ToString();
-                lCounts.Text = hscounter.readCounts().ToString(); 
-
+                lCounts.Text = hscounter.readCounts().ToString();
             }
         }
         private void bSample_Click(object sender, EventArgs e)
@@ -134,7 +130,7 @@ namespace SerialWombatWindowsFormsLibrary.Controls
 
         private void bGenCode_Click(object sender, EventArgs e)
         {
-            
+
             string s =
             @$"
                 //Put this line before setup()
@@ -147,6 +143,12 @@ namespace SerialWombatWindowsFormsLibrary.Controls
 
 
             Clipboard.SetText(s);
+        }
+
+        private void bOpenPublicDataViewer_Click(object sender, EventArgs e)
+        {
+            PublicDataMonitorForm pdfm = new(SerialWombatChip, Pin, true);
+            pdfm.Show();
         }
     }
 }

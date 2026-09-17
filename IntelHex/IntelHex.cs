@@ -639,5 +639,36 @@ namespace IntelHex
            // s += "};" + Environment.NewLine;
             return (s);
         }
+
+        public UInt32 get32Bit(UInt32 address)
+        {
+            UInt32 newData = (byte)Memory[(UInt32)address];
+            newData += (UInt32)((byte)Memory[(UInt32)(address + 1)]) << 8;
+            newData += (UInt32)((byte)Memory[(UInt32)(address + 2)]) << 16;
+            newData += (UInt32)((byte)Memory[(UInt32)(address + 3)]) << 24;
+            return newData;
+        }   
+
+        public UInt16 get16Bit(UInt32 address)
+        {
+            UInt16 newData = (byte)Memory[(UInt32)address];
+            newData += (UInt16)(((byte)Memory[(UInt32)(address + 1)]) << 8);
+            return newData;
+        }
+
+        public void set32Bit(UInt32 address, UInt32 value)
+        {
+            Memory[(UInt32)(address)] = (byte)(value & 0xFF);
+            Memory[(UInt32)(address + 1)] = (byte)((value >> 8) & 0xFF);
+            Memory[(UInt32)(address + 2)] = (byte)((value >> 16) & 0xFF);
+            Memory[(UInt32)(address + 3)] = (byte)((value >> 24) & 0xFF);
+        }
+
+        public void set16Bit(UInt32 address, UInt16 value)
+        {
+            Memory[(UInt32)(address)] = (byte)(value & 0xFF);
+            Memory[(UInt32)(address + 1)] = (byte)((value >> 8) & 0xFF);
+        }
+
     }
 }

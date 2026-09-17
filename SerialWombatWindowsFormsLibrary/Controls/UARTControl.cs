@@ -92,7 +92,7 @@ namespace SerialWombatWindowsFormsLibrary
                             pdTx.PinType = SerialWombatPinType.EnhancedPerformanceOutputPin;
                             pdTx.begin(SerialWombatChip);
                         }
-                        else if (SerialWombatChip.isSW08())
+                        else if (SerialWombatChip.isSW08B())
                         {
                             pdRx.PinType = SerialWombatPinType.InputPin;
                             pdRx.begin(SerialWombatChip);

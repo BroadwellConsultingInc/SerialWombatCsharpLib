@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -31,10 +31,7 @@ namespace SerialWombatWindowsFormsLibrary
             pidControl1.PinName = pinName;
             rampOutputScaleControl1.PinName = pinName;
         }
-        private void ckbScaledOutputEnable_CheckedChanged(object sender, EventArgs e)
-        {
-            ScaledOutput.writeScalingEnabled(ckbScaledOutputEnable.Checked, (byte)swpdsInput.DataSourceValue);
-        }
+
 
         private void bConfigureInputScaling_Click(object sender, EventArgs e)
         {
@@ -56,6 +53,19 @@ namespace SerialWombatWindowsFormsLibrary
         private void bConfigureTimeout_Click(object sender, EventArgs e)
         {
             ScaledOutput.writeTimeout(sbsiTimeout_mS.value, sbsiTimeoutOutputValue.value);
+        }
+
+        private void bConfigureEndstops_Click(object sender, EventArgs e)
+        {
+            ScaledOutput.writeEndstops(
+                (byte)swpdsEndstop0.DataSourceValue,
+                sbsiEndstop0TriggerValue.value,
+                sbsiEndstop0OutputValue.value,
+                ckbEndstop0GreaterThanOrEqual.Checked,
+                (byte)swpdsEndstop1.DataSourceValue,
+                sbsiEndstop1TriggerValue.value,
+                sbsiEndstop1OutputValue.value,
+                ckbEndstop1GreaterThanOrEqual.Checked);
         }
 
         private void bConfigureFiltering_Click(object sender, EventArgs e)
@@ -150,6 +160,21 @@ namespace SerialWombatWindowsFormsLibrary
      $@"//put this line in setup.
                     {PinName}.writeTimeout({sbsiTimeout_mS.value}, //Timeout in mS
                     {sbsiTimeoutOutputValue.value}); //Output value if timeout
+");
+        }
+
+        private void bGenEndstopCode_Click(object sender, EventArgs e)
+        {
+            addTextToClipboard(
+     $@"//put this line in setup.
+                    {PinName}.writeEndstops({(byte)swpdsEndstop0.DataSourceValue}, //Endstop 0 pin / public data source; 0xFF disables
+                    {sbsiEndstop0TriggerValue.value}, //Endstop 0 trigger value
+                    {sbsiEndstop0OutputValue.value}, //Endstop 0 output value
+                    {(ckbEndstop0GreaterThanOrEqual.Checked ? "true" : "false")}, //Endstop 0: true >= trigger, false <= trigger
+                    {(byte)swpdsEndstop1.DataSourceValue}, //Endstop 1 pin / public data source; 0xFF disables
+                    {sbsiEndstop1TriggerValue.value}, //Endstop 1 trigger value
+                    {sbsiEndstop1OutputValue.value}, //Endstop 1 output value
+                    {(ckbEndstop1GreaterThanOrEqual.Checked ? "true" : "false")}); //Endstop 1: true >= trigger, false <= trigger
 ");
         }
 
@@ -367,6 +392,16 @@ namespace SerialWombatWindowsFormsLibrary
         private void bSetCATVP_Click(object sender, EventArgs e)
         {
             ScaledOutput.writeTargetValuePin(swpdTargetValuePin.Pin);
+        }
+
+        private void bEnable_Click(object sender, EventArgs e)
+        {
+            ScaledOutput.writeScalingEnabled(true, (byte)swpdsInput.DataSourceValue);
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            ScaledOutput.writeScalingEnabled(false, (byte)swpdsInput.DataSourceValue);
         }
     }
 }

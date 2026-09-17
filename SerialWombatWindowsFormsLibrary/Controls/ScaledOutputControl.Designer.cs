@@ -1,4 +1,4 @@
-﻿namespace SerialWombatWindowsFormsLibrary
+namespace SerialWombatWindowsFormsLibrary
 {
     partial class ScaledOutputControl
     {
@@ -53,12 +53,31 @@
             pidControl1 = new PIDControl();
             tpRamp = new System.Windows.Forms.TabPage();
             rampOutputScaleControl1 = new RampOutputScaleControl();
+            tabPage4 = new System.Windows.Forms.TabPage();
+            bSetCATVP = new System.Windows.Forms.Button();
+            label2 = new System.Windows.Forms.Label();
+            swpdTargetValuePin = new SerialWombatPinDropdown();
             tpTimeout = new System.Windows.Forms.TabPage();
             bGenTimeoutCode = new System.Windows.Forms.Button();
             textBox4 = new System.Windows.Forms.TextBox();
             bConfigureTimeout = new System.Windows.Forms.Button();
             sbsiTimeoutOutputValue = new SixteenBitSliderInput();
             sbsiTimeout_mS = new SixteenBitSliderInput();
+            tpEndstops = new System.Windows.Forms.TabPage();
+            bGenEndstopCode = new System.Windows.Forms.Button();
+            bConfigureEndstops = new System.Windows.Forms.Button();
+            gbEndstop1 = new System.Windows.Forms.GroupBox();
+            ckbEndstop1GreaterThanOrEqual = new System.Windows.Forms.CheckBox();
+            sbsiEndstop1OutputValue = new SixteenBitSliderInput();
+            sbsiEndstop1TriggerValue = new SixteenBitSliderInput();
+            swpdsEndstop1 = new SerialWombatPublicDataControl();
+            lEndstop1Source = new System.Windows.Forms.Label();
+            gbEndstop0 = new System.Windows.Forms.GroupBox();
+            ckbEndstop0GreaterThanOrEqual = new System.Windows.Forms.CheckBox();
+            sbsiEndstop0OutputValue = new SixteenBitSliderInput();
+            sbsiEndstop0TriggerValue = new SixteenBitSliderInput();
+            swpdsEndstop0 = new SerialWombatPublicDataControl();
+            lEndstop0Source = new System.Windows.Forms.Label();
             tpFiltering = new System.Windows.Forms.TabPage();
             tabControl2 = new System.Windows.Forms.TabControl();
             tabPage2 = new System.Windows.Forms.TabPage();
@@ -91,12 +110,9 @@
             formsPlot1 = new ScottPlot.FormsPlot();
             swpdsInput = new SerialWombatPublicDataControl();
             toolTip1 = new System.Windows.Forms.ToolTip(components);
-            ckbScaledOutputEnable = new System.Windows.Forms.CheckBox();
             button4 = new System.Windows.Forms.Button();
-            tabPage4 = new System.Windows.Forms.TabPage();
-            swpdTargetValuePin = new SerialWombatPinDropdown();
-            label2 = new System.Windows.Forms.Label();
-            bSetCATVP = new System.Windows.Forms.Button();
+            bEnable = new System.Windows.Forms.Button();
+            button2 = new System.Windows.Forms.Button();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             tpPID.SuspendLayout();
@@ -104,7 +120,11 @@
             tabPage7.SuspendLayout();
             tpPID1.SuspendLayout();
             tpRamp.SuspendLayout();
+            tabPage4.SuspendLayout();
             tpTimeout.SuspendLayout();
+            tpEndstops.SuspendLayout();
+            gbEndstop1.SuspendLayout();
+            gbEndstop0.SuspendLayout();
             tpFiltering.SuspendLayout();
             tabControl2.SuspendLayout();
             tabPage2.SuspendLayout();
@@ -114,7 +134,6 @@
             MinMax.SuspendLayout();
             tabPage5.SuspendLayout();
             gb2DData.SuspendLayout();
-            tabPage4.SuspendLayout();
             SuspendLayout();
             // 
             // tabControl1
@@ -122,6 +141,7 @@
             tabControl1.Controls.Add(tabPage1);
             tabControl1.Controls.Add(tpPID);
             tabControl1.Controls.Add(tpTimeout);
+            tabControl1.Controls.Add(tpEndstops);
             tabControl1.Controls.Add(tpFiltering);
             tabControl1.Controls.Add(tpOutputScaling);
             tabControl1.Location = new System.Drawing.Point(3, 3);
@@ -393,6 +413,48 @@
             rampOutputScaleControl1.Size = new System.Drawing.Size(349, 379);
             rampOutputScaleControl1.TabIndex = 0;
             // 
+            // tabPage4
+            // 
+            tabPage4.Controls.Add(bSetCATVP);
+            tabPage4.Controls.Add(label2);
+            tabPage4.Controls.Add(swpdTargetValuePin);
+            tabPage4.Location = new System.Drawing.Point(4, 24);
+            tabPage4.Name = "tabPage4";
+            tabPage4.Padding = new System.Windows.Forms.Padding(3);
+            tabPage4.Size = new System.Drawing.Size(373, 390);
+            tabPage4.TabIndex = 4;
+            tabPage4.Text = "tpOptions";
+            tabPage4.UseVisualStyleBackColor = true;
+            // 
+            // bSetCATVP
+            // 
+            bSetCATVP.Location = new System.Drawing.Point(273, 7);
+            bSetCATVP.Name = "bSetCATVP";
+            bSetCATVP.Size = new System.Drawing.Size(75, 23);
+            bSetCATVP.TabIndex = 2;
+            bSetCATVP.Text = "Set";
+            bSetCATVP.UseVisualStyleBackColor = true;
+            bSetCATVP.Click += bSetCATVP_Click;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new System.Drawing.Point(12, 17);
+            label2.Name = "label2";
+            label2.Size = new System.Drawing.Size(155, 15);
+            label2.TabIndex = 1;
+            label2.Text = "Control Alg Target Value Pin";
+            // 
+            // swpdTargetValuePin
+            // 
+            swpdTargetValuePin.IncludeNAPin = false;
+            swpdTargetValuePin.Location = new System.Drawing.Point(173, 7);
+            swpdTargetValuePin.Name = "swpdTargetValuePin";
+            swpdTargetValuePin.Pin = 255;
+            swpdTargetValuePin.PinType = SerialWombat.SerialWombatPinType.SerialWombatPin;
+            swpdTargetValuePin.Size = new System.Drawing.Size(94, 25);
+            swpdTargetValuePin.TabIndex = 0;
+            // 
             // tpTimeout
             // 
             tpTimeout.Controls.Add(bGenTimeoutCode);
@@ -464,6 +526,175 @@
             sbsiTimeout_mS.TextBoxHint = "How long in mS before the timeout occurs.  Set to zero to disable the timeout";
             sbsiTimeout_mS.value = (ushort)0;
             // 
+            // tpEndstops
+            // 
+            tpEndstops.Controls.Add(bGenEndstopCode);
+            tpEndstops.Controls.Add(bConfigureEndstops);
+            tpEndstops.Controls.Add(gbEndstop1);
+            tpEndstops.Controls.Add(gbEndstop0);
+            tpEndstops.Location = new System.Drawing.Point(4, 24);
+            tpEndstops.Name = "tpEndstops";
+            tpEndstops.Padding = new System.Windows.Forms.Padding(3);
+            tpEndstops.Size = new System.Drawing.Size(393, 468);
+            tpEndstops.TabIndex = 4;
+            tpEndstops.Text = "Endstops";
+            tpEndstops.UseVisualStyleBackColor = true;
+            // 
+            // bGenEndstopCode
+            // 
+            bGenEndstopCode.BackColor = System.Drawing.Color.MediumPurple;
+            bGenEndstopCode.Location = new System.Drawing.Point(232, 407);
+            bGenEndstopCode.Name = "bGenEndstopCode";
+            bGenEndstopCode.Size = new System.Drawing.Size(110, 47);
+            bGenEndstopCode.TabIndex = 3;
+            bGenEndstopCode.Text = "Gen Endstop Code";
+            bGenEndstopCode.UseVisualStyleBackColor = false;
+            bGenEndstopCode.Click += bGenEndstopCode_Click;
+            // 
+            // bConfigureEndstops
+            // 
+            bConfigureEndstops.Location = new System.Drawing.Point(58, 412);
+            bConfigureEndstops.Name = "bConfigureEndstops";
+            bConfigureEndstops.Size = new System.Drawing.Size(130, 36);
+            bConfigureEndstops.TabIndex = 2;
+            bConfigureEndstops.Text = "Configure Endstops";
+            bConfigureEndstops.UseVisualStyleBackColor = true;
+            bConfigureEndstops.Click += bConfigureEndstops_Click;
+            // 
+            // gbEndstop1
+            // 
+            gbEndstop1.Controls.Add(ckbEndstop1GreaterThanOrEqual);
+            gbEndstop1.Controls.Add(sbsiEndstop1OutputValue);
+            gbEndstop1.Controls.Add(sbsiEndstop1TriggerValue);
+            gbEndstop1.Controls.Add(swpdsEndstop1);
+            gbEndstop1.Controls.Add(lEndstop1Source);
+            gbEndstop1.Location = new System.Drawing.Point(6, 204);
+            gbEndstop1.Name = "gbEndstop1";
+            gbEndstop1.Size = new System.Drawing.Size(375, 194);
+            gbEndstop1.TabIndex = 1;
+            gbEndstop1.TabStop = false;
+            gbEndstop1.Text = "Endstop 1";
+            // 
+            // ckbEndstop1GreaterThanOrEqual
+            // 
+            ckbEndstop1GreaterThanOrEqual.AutoSize = true;
+            ckbEndstop1GreaterThanOrEqual.Location = new System.Drawing.Point(17, 169);
+            ckbEndstop1GreaterThanOrEqual.Name = "ckbEndstop1GreaterThanOrEqual";
+            ckbEndstop1GreaterThanOrEqual.Size = new System.Drawing.Size(280, 19);
+            ckbEndstop1GreaterThanOrEqual.TabIndex = 4;
+            ckbEndstop1GreaterThanOrEqual.Text = "Activate when input >= trigger (unchecked: <=)";
+            toolTip1.SetToolTip(ckbEndstop1GreaterThanOrEqual, "Checked: active when the monitored value is greater than or equal to the trigger. Unchecked: active when less than or equal to the trigger.");
+            ckbEndstop1GreaterThanOrEqual.UseVisualStyleBackColor = true;
+            // 
+            // sbsiEndstop1OutputValue
+            // 
+            sbsiEndstop1OutputValue.Location = new System.Drawing.Point(12, 105);
+            sbsiEndstop1OutputValue.Maximum = 65535;
+            sbsiEndstop1OutputValue.Minimum = 0;
+            sbsiEndstop1OutputValue.Name = "sbsiEndstop1OutputValue";
+            sbsiEndstop1OutputValue.Size = new System.Drawing.Size(328, 60);
+            sbsiEndstop1OutputValue.TabIndex = 3;
+            sbsiEndstop1OutputValue.Text = "outputValue";
+            sbsiEndstop1OutputValue.TextBoxHint = "Scaled Output value to use while endstop 1 is active";
+            sbsiEndstop1OutputValue.value = (ushort)0;
+            // 
+            // sbsiEndstop1TriggerValue
+            // 
+            sbsiEndstop1TriggerValue.Location = new System.Drawing.Point(12, 49);
+            sbsiEndstop1TriggerValue.Maximum = 65535;
+            sbsiEndstop1TriggerValue.Minimum = 0;
+            sbsiEndstop1TriggerValue.Name = "sbsiEndstop1TriggerValue";
+            sbsiEndstop1TriggerValue.Size = new System.Drawing.Size(328, 60);
+            sbsiEndstop1TriggerValue.TabIndex = 2;
+            sbsiEndstop1TriggerValue.Text = "triggerValue";
+            sbsiEndstop1TriggerValue.TextBoxHint = "Public data threshold used to determine whether endstop 1 is active";
+            sbsiEndstop1TriggerValue.value = (ushort)0;
+            // 
+            // swpdsEndstop1
+            // 
+            swpdsEndstop1.DataSourceValue = 255;
+            swpdsEndstop1.DropDownToolTip = "Pin or public data source monitored by endstop 1.  255 disables this endstop.";
+            swpdsEndstop1.Location = new System.Drawing.Point(128, 17);
+            swpdsEndstop1.Name = "swpdsEndstop1";
+            swpdsEndstop1.Size = new System.Drawing.Size(231, 35);
+            swpdsEndstop1.TabIndex = 1;
+            // 
+            // lEndstop1Source
+            // 
+            lEndstop1Source.AutoSize = true;
+            lEndstop1Source.Location = new System.Drawing.Point(12, 27);
+            lEndstop1Source.Name = "lEndstop1Source";
+            lEndstop1Source.Size = new System.Drawing.Size(98, 15);
+            lEndstop1Source.TabIndex = 0;
+            lEndstop1Source.Text = "Pin / Public Data:";
+            // 
+            // gbEndstop0
+            // 
+            gbEndstop0.Controls.Add(ckbEndstop0GreaterThanOrEqual);
+            gbEndstop0.Controls.Add(sbsiEndstop0OutputValue);
+            gbEndstop0.Controls.Add(sbsiEndstop0TriggerValue);
+            gbEndstop0.Controls.Add(swpdsEndstop0);
+            gbEndstop0.Controls.Add(lEndstop0Source);
+            gbEndstop0.Location = new System.Drawing.Point(6, 6);
+            gbEndstop0.Name = "gbEndstop0";
+            gbEndstop0.Size = new System.Drawing.Size(375, 194);
+            gbEndstop0.TabIndex = 0;
+            gbEndstop0.TabStop = false;
+            gbEndstop0.Text = "Endstop 0 (priority if both are active)";
+            // 
+            // ckbEndstop0GreaterThanOrEqual
+            // 
+            ckbEndstop0GreaterThanOrEqual.AutoSize = true;
+            ckbEndstop0GreaterThanOrEqual.Location = new System.Drawing.Point(17, 169);
+            ckbEndstop0GreaterThanOrEqual.Name = "ckbEndstop0GreaterThanOrEqual";
+            ckbEndstop0GreaterThanOrEqual.Size = new System.Drawing.Size(280, 19);
+            ckbEndstop0GreaterThanOrEqual.TabIndex = 4;
+            ckbEndstop0GreaterThanOrEqual.Text = "Activate when input >= trigger (unchecked: <=)";
+            toolTip1.SetToolTip(ckbEndstop0GreaterThanOrEqual, "Checked: active when the monitored value is greater than or equal to the trigger. Unchecked: active when less than or equal to the trigger.");
+            ckbEndstop0GreaterThanOrEqual.UseVisualStyleBackColor = true;
+            // 
+            // sbsiEndstop0OutputValue
+            // 
+            sbsiEndstop0OutputValue.Location = new System.Drawing.Point(12, 105);
+            sbsiEndstop0OutputValue.Maximum = 65535;
+            sbsiEndstop0OutputValue.Minimum = 0;
+            sbsiEndstop0OutputValue.Name = "sbsiEndstop0OutputValue";
+            sbsiEndstop0OutputValue.Size = new System.Drawing.Size(328, 60);
+            sbsiEndstop0OutputValue.TabIndex = 3;
+            sbsiEndstop0OutputValue.Text = "outputValue";
+            sbsiEndstop0OutputValue.TextBoxHint = "Scaled Output value to use while endstop 0 is active";
+            sbsiEndstop0OutputValue.value = (ushort)0;
+            // 
+            // sbsiEndstop0TriggerValue
+            // 
+            sbsiEndstop0TriggerValue.Location = new System.Drawing.Point(12, 49);
+            sbsiEndstop0TriggerValue.Maximum = 65535;
+            sbsiEndstop0TriggerValue.Minimum = 0;
+            sbsiEndstop0TriggerValue.Name = "sbsiEndstop0TriggerValue";
+            sbsiEndstop0TriggerValue.Size = new System.Drawing.Size(328, 60);
+            sbsiEndstop0TriggerValue.TabIndex = 2;
+            sbsiEndstop0TriggerValue.Text = "triggerValue";
+            sbsiEndstop0TriggerValue.TextBoxHint = "Public data threshold used to determine whether endstop 0 is active";
+            sbsiEndstop0TriggerValue.value = (ushort)0;
+            // 
+            // swpdsEndstop0
+            // 
+            swpdsEndstop0.DataSourceValue = 255;
+            swpdsEndstop0.DropDownToolTip = "Pin or public data source monitored by endstop 0.  255 disables this endstop.";
+            swpdsEndstop0.Location = new System.Drawing.Point(128, 17);
+            swpdsEndstop0.Name = "swpdsEndstop0";
+            swpdsEndstop0.Size = new System.Drawing.Size(231, 35);
+            swpdsEndstop0.TabIndex = 1;
+            // 
+            // lEndstop0Source
+            // 
+            lEndstop0Source.AutoSize = true;
+            lEndstop0Source.Location = new System.Drawing.Point(12, 27);
+            lEndstop0Source.Name = "lEndstop0Source";
+            lEndstop0Source.Size = new System.Drawing.Size(98, 15);
+            lEndstop0Source.TabIndex = 0;
+            lEndstop0Source.Text = "Pin / Public Data:";
+            // 
             // tpFiltering
             // 
             tpFiltering.Controls.Add(tabControl2);
@@ -472,7 +703,7 @@
             tpFiltering.Name = "tpFiltering";
             tpFiltering.Padding = new System.Windows.Forms.Padding(3);
             tpFiltering.Size = new System.Drawing.Size(393, 468);
-            tpFiltering.TabIndex = 4;
+            tpFiltering.TabIndex = 5;
             tpFiltering.Text = "Filtering";
             tpFiltering.UseVisualStyleBackColor = true;
             // 
@@ -632,7 +863,7 @@
             tpOutputScaling.Name = "tpOutputScaling";
             tpOutputScaling.Padding = new System.Windows.Forms.Padding(3);
             tpOutputScaling.Size = new System.Drawing.Size(393, 468);
-            tpOutputScaling.TabIndex = 5;
+            tpOutputScaling.TabIndex = 6;
             tpOutputScaling.Text = "Output Scaling";
             tpOutputScaling.UseVisualStyleBackColor = true;
             // 
@@ -803,22 +1034,10 @@
             // 
             swpdsInput.DataSourceValue = 0;
             swpdsInput.DropDownToolTip = "The pin or public data id that should be read to drive the output value.  Only used when enabled is set to true";
-            swpdsInput.Location = new System.Drawing.Point(70, 505);
+            swpdsInput.Location = new System.Drawing.Point(84, 505);
             swpdsInput.Name = "swpdsInput";
-            swpdsInput.Size = new System.Drawing.Size(231, 35);
+            swpdsInput.Size = new System.Drawing.Size(217, 35);
             swpdsInput.TabIndex = 11;
-            // 
-            // ckbScaledOutputEnable
-            // 
-            ckbScaledOutputEnable.AutoSize = true;
-            ckbScaledOutputEnable.Location = new System.Drawing.Point(6, 523);
-            ckbScaledOutputEnable.Name = "ckbScaledOutputEnable";
-            ckbScaledOutputEnable.Size = new System.Drawing.Size(61, 19);
-            ckbScaledOutputEnable.TabIndex = 12;
-            ckbScaledOutputEnable.Text = "Enable";
-            toolTip1.SetToolTip(ckbScaledOutputEnable, "Enables the Scaled Output block.  If false then the current pin's public data value is used as the setting for the output");
-            ckbScaledOutputEnable.UseVisualStyleBackColor = true;
-            ckbScaledOutputEnable.CheckedChanged += ckbScaledOutputEnable_CheckedChanged;
             // 
             // button4
             // 
@@ -831,47 +1050,25 @@
             button4.UseVisualStyleBackColor = false;
             button4.Click += button4_Click;
             // 
-            // tabPage4
+            // bEnable
             // 
-            tabPage4.Controls.Add(bSetCATVP);
-            tabPage4.Controls.Add(label2);
-            tabPage4.Controls.Add(swpdTargetValuePin);
-            tabPage4.Location = new System.Drawing.Point(4, 24);
-            tabPage4.Name = "tabPage4";
-            tabPage4.Padding = new System.Windows.Forms.Padding(3);
-            tabPage4.Size = new System.Drawing.Size(373, 390);
-            tabPage4.TabIndex = 4;
-            tabPage4.Text = "tpOptions";
-            tabPage4.UseVisualStyleBackColor = true;
+            bEnable.Location = new System.Drawing.Point(0, 501);
+            bEnable.Name = "bEnable";
+            bEnable.Size = new System.Drawing.Size(75, 23);
+            bEnable.TabIndex = 31;
+            bEnable.Text = "Enable";
+            bEnable.UseVisualStyleBackColor = true;
+            bEnable.Click += bEnable_Click;
             // 
-            // swpdTargetValuePin
+            // button2
             // 
-            swpdTargetValuePin.IncludeNAPin = false;
-            swpdTargetValuePin.Location = new System.Drawing.Point(173, 7);
-            swpdTargetValuePin.Name = "swpdTargetValuePin";
-            swpdTargetValuePin.Pin = 255;
-            swpdTargetValuePin.PinType = SerialWombat.SerialWombatPinType.SerialWombatPin;
-            swpdTargetValuePin.Size = new System.Drawing.Size(94, 25);
-            swpdTargetValuePin.TabIndex = 0;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new System.Drawing.Point(12, 17);
-            label2.Name = "label2";
-            label2.Size = new System.Drawing.Size(155, 15);
-            label2.TabIndex = 1;
-            label2.Text = "Control Alg Target Value Pin";
-            // 
-            // bSetCATVP
-            // 
-            bSetCATVP.Location = new System.Drawing.Point(273, 7);
-            bSetCATVP.Name = "bSetCATVP";
-            bSetCATVP.Size = new System.Drawing.Size(75, 23);
-            bSetCATVP.TabIndex = 2;
-            bSetCATVP.Text = "Set";
-            bSetCATVP.UseVisualStyleBackColor = true;
-            bSetCATVP.Click += bSetCATVP_Click;
+            button2.Location = new System.Drawing.Point(0, 530);
+            button2.Name = "button2";
+            button2.Size = new System.Drawing.Size(75, 23);
+            button2.TabIndex = 32;
+            button2.Text = "Disable";
+            button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
             // 
             // ScaledOutputControl
             // 
@@ -879,12 +1076,13 @@
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             AutoSize = true;
             AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            Controls.Add(button2);
+            Controls.Add(bEnable);
             Controls.Add(button4);
-            Controls.Add(ckbScaledOutputEnable);
             Controls.Add(tabControl1);
             Controls.Add(swpdsInput);
             Name = "ScaledOutputControl";
-            Size = new System.Drawing.Size(407, 551);
+            Size = new System.Drawing.Size(407, 556);
             Load += ScaledOutputControl_Load;
             tabControl1.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
@@ -897,8 +1095,15 @@
             tpPID1.PerformLayout();
             tpRamp.ResumeLayout(false);
             tpRamp.PerformLayout();
+            tabPage4.ResumeLayout(false);
+            tabPage4.PerformLayout();
             tpTimeout.ResumeLayout(false);
             tpTimeout.PerformLayout();
+            tpEndstops.ResumeLayout(false);
+            gbEndstop1.ResumeLayout(false);
+            gbEndstop1.PerformLayout();
+            gbEndstop0.ResumeLayout(false);
+            gbEndstop0.PerformLayout();
             tpFiltering.ResumeLayout(false);
             tabControl2.ResumeLayout(false);
             tabPage2.ResumeLayout(false);
@@ -912,10 +1117,7 @@
             tabPage5.PerformLayout();
             gb2DData.ResumeLayout(false);
             gb2DData.PerformLayout();
-            tabPage4.ResumeLayout(false);
-            tabPage4.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
 
         }
 
@@ -931,6 +1133,21 @@
         private System.Windows.Forms.Button bConfigureTimeout;
         private  SixteenBitSliderInput sbsiTimeoutOutputValue;
         private  SixteenBitSliderInput sbsiTimeout_mS;
+        private System.Windows.Forms.TabPage tpEndstops;
+        private System.Windows.Forms.GroupBox gbEndstop0;
+        private System.Windows.Forms.GroupBox gbEndstop1;
+        private SerialWombatPublicDataControl swpdsEndstop0;
+        private SerialWombatPublicDataControl swpdsEndstop1;
+        private System.Windows.Forms.Label lEndstop0Source;
+        private System.Windows.Forms.Label lEndstop1Source;
+        private SixteenBitSliderInput sbsiEndstop0TriggerValue;
+        private SixteenBitSliderInput sbsiEndstop0OutputValue;
+        private SixteenBitSliderInput sbsiEndstop1TriggerValue;
+        private SixteenBitSliderInput sbsiEndstop1OutputValue;
+        private System.Windows.Forms.CheckBox ckbEndstop0GreaterThanOrEqual;
+        private System.Windows.Forms.CheckBox ckbEndstop1GreaterThanOrEqual;
+        private System.Windows.Forms.Button bConfigureEndstops;
+        private System.Windows.Forms.Button bGenEndstopCode;
         private System.Windows.Forms.TabPage tpFiltering;
         private  SixteenBitSliderInput sbsiFilterConstant;
         private EnumDropdown edFilteringPeriod;
@@ -943,7 +1160,6 @@
         private System.Windows.Forms.Button bConfigureOutputScaling;
         private SixteenBitSliderInput sbsiOutputScalingMax;
         private SixteenBitSliderInput sbsiOutputScalingMin;
-        private System.Windows.Forms.CheckBox ckbScaledOutputEnable;
         private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.TextBox textBox4;
         private System.Windows.Forms.TextBox textBox6;
@@ -988,5 +1204,7 @@
         private System.Windows.Forms.Label label2;
         private SerialWombatPinDropdown swpdTargetValuePin;
         private System.Windows.Forms.Button bSetCATVP;
+        private System.Windows.Forms.Button bEnable;
+        private System.Windows.Forms.Button button2;
     }
 }

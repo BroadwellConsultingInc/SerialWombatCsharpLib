@@ -235,7 +235,7 @@ namespace SerialWombatWindowsFormsLibrary
             }
 
 
-            else if (_model == SerialWombatModel.SerialWombat8B)
+            else if (_model == SerialWombatModel.SerialWombat8B || _model == SerialWombatModel.SerialWombat8C)
             {
                 _lastClickWombatPin = chipCalcPin8B(_lastClickLocation);
             }
@@ -903,6 +903,13 @@ namespace SerialWombatWindowsFormsLibrary
                         pictureBox1.Refresh();
                     }
                     break;
+                case 5:
+                    {
+                        _model = SerialWombatModel.SerialWombat8C;
+                        pictureBox1.Image = Properties.Resources.LIT00149_SW8B_PinDiagram;
+                        pictureBox1.Refresh();
+                    }
+                    break;
             }
         }
 
@@ -931,10 +938,18 @@ namespace SerialWombatWindowsFormsLibrary
                         }
                         break;
                     case SerialWombatModel.SerialWombat8B:
+                   
                         {
                             cbModel.SelectedIndex = 4;
                         }
                         break;
+                    case SerialWombatModel.SerialWombat8C:
+
+                        {
+                            cbModel.SelectedIndex = 5;
+                        }
+                        break;
+
 
                 }
                 _model = value;

@@ -41,6 +41,7 @@ namespace SerialWombatWindowsFormsLibrary
             publicDataMonitorControl1.Name = "publicDataMonitorControl1";
             publicDataMonitorControl1.Size = new System.Drawing.Size(463, 407);
             publicDataMonitorControl1.TabIndex = 0;
+            publicDataMonitorControl1.Load += publicDataMonitorControl1_Load;
             // 
             // PublicDataMonitorForm
             // 

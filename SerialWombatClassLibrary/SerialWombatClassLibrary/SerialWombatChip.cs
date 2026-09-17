@@ -153,7 +153,7 @@ namespace SerialWombat
             {
                 for (UInt32 address = 0x801600; address <= 0x801608; address += 2)
                 {
-                    UInt32 data = readFlashAddress(address);
+                    UInt32 data = readFlashAddress(address, true);
                     uniqueIdentifier[uniqueIdentifierLength] = (byte)(data & 0xFF);
                     ++uniqueIdentifierLength;
                     uniqueIdentifier[uniqueIdentifierLength] = (byte)((data >> 8) & 0xFF);
@@ -176,9 +176,9 @@ namespace SerialWombat
             }
             else if (isSW18())
             {
-                UInt32 data = readFlashAddress(0xFF0000);
+                UInt32 data = readFlashAddress(0xFF0000, true);
                 deviceIdentifier = (UInt16)data;
-                data = readFlashAddress(0xFF0002);
+                data = readFlashAddress(0xFF0002, true);
                 deviceRevision = (UInt16)(data & 0xF);
             }
         }
@@ -288,6 +288,11 @@ namespace SerialWombat
             if (IsSerial)
 
             {
+                if (!Serial.Port.IsOpen)
+                {
+                    rx = new byte[] { (byte)'E', 0, 0, 0, 0, 0, 0, 0 };
+                    return (-1 );
+                }
                 Serial.Port.DiscardInBuffer();
             }
             if (IsTCP)
@@ -449,7 +454,7 @@ namespace SerialWombat
             sendPacket(tx, out rx);
             version = rx.Skip(1).ToArray();
 
-            model = rx.Skip(1).Take(3).ToArray();
+            model = rx.Skip(1).Take(4).ToArray();
             fwVersion = rx.Skip(5).Take(3).ToArray();
             inBoot = rx[1] == 'B';
             return (version);
@@ -615,8 +620,12 @@ namespace SerialWombat
             sendPacket(tx);
         }
 
-        public UInt32 readFlashAddress(UInt32 address)
+        public UInt32 readFlashAddress(UInt32 address, bool isWordAddress = false)
         {
+            if (!isWordAddress  && isSW18())
+            {
+                address /= 2; // For Serial Wombat 18AB
+            }
             byte[] tx = { 0xA1, (byte)(address & 0xFF), (byte)(address >> 8), (byte)((address >> 16) & 0xFF), (byte)((address >> 24) & 0xFF), 0x55, 0x55, 0x55 };
             byte[] rx;
             sendPacket(tx, out rx);
@@ -639,9 +648,49 @@ namespace SerialWombat
         {
             return (model[1] == '1' && model[2] == '8');
         }
+
         public bool isSW08()
         {
-            return (model[1] == '0' && model[2] == '8');
+            return (model[1] == '0' && model[2] == '8' );
+        }
+        public bool isSW08B()
+        {
+            return (model[1] == '0' && model[2] == '8' && model[3] == 'B');
+        }
+
+        public bool isSW08C()
+        {
+            return (model[1] == '0' && model[2] == '8' && model[3] == 'C');
+        }
+
+        /*!
+	@brief Returns true if startup commands have been configured in the Serial Wombat chip.
+
+	For the Serial Wombat 8B this checks flash addresses 0x4FF0 through 0x4FFB.
+	If any byte in that range is not 0xFF, startup commands are considered configured.
+
+	@return true if startup commands are configured, false otherwise.
+	*/
+        public bool isConfiguredWithStartupCommands()
+        {
+            if (isSW08())
+            {
+                for (UInt32 address = 0x08003F00; address < 0x08003FC0; address += 4)
+                {
+                    UInt32 flashData = readFlashAddress(address);
+                    if (flashData != 0xFFFFFFFF)
+                    {
+                        return true;
+                    }
+                }
+                return false;
+            }
+            else if (isSW18())
+            {
+                // TODO: Implement startup command detection for Serial Wombat 18AB.
+                return false;
+            }
+            return false;
         }
         public void eraseFlashPage(UInt32 address)
         {
@@ -942,6 +991,12 @@ namespace SerialWombat
                 {
                     return SerialWombatModel.SerialWombat8B;
                 }
+                else if (version[0] == 'S' &&
+                version[1] == '0' &&
+                 version[2] == '8' && version[3] == 'C')
+                {
+                    return SerialWombatModel.SerialWombat8C;
+                }
                 else
                 {
 
@@ -1052,13 +1107,13 @@ namespace SerialWombat
         {
             if (isSW18())
             {
-                UInt32 birthday = (readFlashAddress(0x2A00C) >> 8) & 0xFF;
+                UInt32 birthday = (readFlashAddress(0x2A00C, true) >> 8) & 0xFF;
                 birthday *= 100;
-                birthday += (readFlashAddress(0x2A00C)) & 0xFF;
+                birthday += (readFlashAddress(0x2A00C, true)) & 0xFF;
                 birthday *= 100;
-                birthday += readFlashAddress(0x2A00E) & 0xFF;
+                birthday += readFlashAddress(0x2A00E, true) & 0xFF;
                 birthday *= 100;
-                birthday += readFlashAddress(0x2A010) & 0xFF;
+                birthday += readFlashAddress(0x2A010, true) & 0xFF;
                 return (birthday);
             }
             return 0;
@@ -1072,7 +1127,7 @@ namespace SerialWombat
             {
                 for (int i = 0; i < 32; ++i)
                 {
-                    UInt32 val = readFlashAddress((UInt32)(0x2A020 + i * 2));
+                    UInt32 val = readFlashAddress((UInt32)(0x2A020 + i * 2), true);
                     if ((val & 0xFF) != 0xFF)
                     {
                         data.Append((char)(val & 0xFF));
@@ -1266,12 +1321,12 @@ namespace SerialWombat
         /// <summary>
         /// Latest firmware value expected by this version of the library for SW18AB devices.
         /// </summary>
-        public const uint SW18AB_LATEST_FIRMWARE = 224;
+        public const uint SW18AB_LATEST_FIRMWARE = 226;
 
         /// <summary>
         /// Latest firmware value expected by this version of the library for SW08B devices.
         /// </summary>
-        public const uint SW08B_LATEST_FIRMWARE = 224;
+        public const uint SW08B_LATEST_FIRMWARE = 226;
 
         /// <summary>
         /// Latest firmware value expected by this version of the library for SW4B devices.
@@ -1331,7 +1386,7 @@ namespace SerialWombat
 
 
 
-        public bool verifySW08ConfigurationBits()
+        public bool verifySW08BConfigurationBits()
         {
             if (isSW08())
             {
@@ -1564,6 +1619,85 @@ namespace SerialWombat
             };
 
             return sendPacket(tx);
+        }
+        public UInt32 storedCommandPacketsStartAddress
+        {
+            get
+            {
+                if (isSW08())
+                {
+                    return 0x08003F00;
+                }
+                if (isSW18())
+                {
+                    return 0x27000 * 2;
+                }
+                return 0xFFFFFFFF;
+            }
+        }
+
+        public UInt32 storedCommandPacketsEndAddress
+        {
+            get
+            {
+                if (isSW08())
+                {
+                    return 0x08003FC0;
+                }
+                if (isSW18())
+                {
+                    return 0x27800 * 2;
+                }
+                return 0xFFFFFFFF;
+            }
+        }
+
+        public int StoredCommandsFlashBytesPerPacket
+        {
+            get
+            {
+                if (isSW18())
+                {
+                    return 12;
+                }
+                return 8;
+            }
+            }
+        public int maximumNumberOfStoredCommandPackets
+        {
+            get
+            {
+                    return((int)(storedCommandPacketsEndAddress - storedCommandPacketsStartAddress) / StoredCommandsFlashBytesPerPacket);
+            }
+        
+        }
+
+        public SerialWombatPacket readStartupCommand(int commandIndex)
+        {
+            if (commandIndex >= maximumNumberOfStoredCommandPackets)
+            {
+                return null;
+            }
+            SerialWombatPacket p = new SerialWombatPacket(new byte[] { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF });
+            UInt32 address = (UInt32)(storedCommandPacketsStartAddress + commandIndex * StoredCommandsFlashBytesPerPacket);
+            if (isSW08B())
+            {
+                
+                p.SetUInt32(readFlashAddress(address), 0);
+                p.SetUInt32(readFlashAddress(address + 4), 4);
+            }
+            if (isSW18())
+            {
+                UInt32 data = readFlashAddress(address);  // Byte address
+                p.SetUInt32(data, 0);
+                data = readFlashAddress(address + 4);
+                p.SetUInt32(data, 3);
+                data = readFlashAddress(address + 4);
+                p.SetUInt16(((UInt16)(data & 0xFFFF)), 3);
+            }
+            return p;
+
+
         }
 
         /// <summary>

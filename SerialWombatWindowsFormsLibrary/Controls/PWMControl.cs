@@ -54,7 +54,7 @@ namespace SerialWombatWindowsFormsLibrary.Controls
             {
                 cbWombat4ABFreq.Visible = false;
             }
-            if (serialWombatChip.isSW18()  || serialWombatChip.isSW08())
+            if (serialWombatChip.isSW18()  || serialWombatChip.isSW08B())
             {
                 lPeriod.Visible = true;
                 tbSW18ABPeriod.Visible = true;
@@ -76,7 +76,7 @@ namespace SerialWombatWindowsFormsLibrary.Controls
                     return;
                 }
 
-                if (SerialWombatChip.isSW18() || SerialWombatChip.isSW08())
+                if (SerialWombatChip.isSW18() || SerialWombatChip.isSW08B())
                 {
                     Pwm.setPeriod_SW18AB_uS(Convert.ToUInt32(tbSW18ABPeriod.Text));
                     
@@ -102,7 +102,7 @@ namespace SerialWombatWindowsFormsLibrary.Controls
         private void button4_Click(object sender, EventArgs e)
         {
             string pwmType = "SerialWombatPWM";
-            if (Pwm._sw.isSW18() || Pwm._sw.isSW08())
+            if (Pwm._sw.isSW18() || Pwm._sw.isSW08B())
             {
                 pwmType = "SerialWombatPWM_18AB";
             }
@@ -116,7 +116,7 @@ namespace SerialWombatWindowsFormsLibrary.Controls
                                 {ckbInvertSignal.Checked}); // Invert (subtracts duty cycle from 65535)
                                
 ";
-            if (Pwm._sw.isSW18() || Pwm._sw.isSW08())
+            if (Pwm._sw.isSW18() || Pwm._sw.isSW08B())
             {
                 s += $@" {Name}.writePeriod_uS({Convert.ToUInt16(tbSW18ABPeriod.Text)}); // Set period in uS
 ";

@@ -19,12 +19,12 @@ namespace SerialWombatWindowsFormsLibrary
 
         UInt16 LastResult = 0;
 
-        public PublicDataMonitorForm(SerialWombatChip serialWombatChip, byte pin)
+        public PublicDataMonitorForm(SerialWombatChip serialWombatChip, byte pin, bool startMonitoring = false)
         {
             InitializeComponent();
             SerialWombatChip = serialWombatChip;
             Pin = pin;
-            publicDataMonitorControl1.begin(serialWombatChip, pin);
+            publicDataMonitorControl1.begin(serialWombatChip, pin, startMonitoring);
             Text = serialWombatChip.description;
 
 
@@ -45,7 +45,12 @@ namespace SerialWombatWindowsFormsLibrary
 
         private void PublicDataMonitorForm_Resize(object sender, EventArgs e)
         {
-           
+
+        }
+
+        private void publicDataMonitorControl1_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

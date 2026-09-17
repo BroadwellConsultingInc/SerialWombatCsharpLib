@@ -160,6 +160,7 @@ namespace WombatPanelWindowsForms
         private List<string> ManualEntryStrings = new List<string>();
         private Queue<SerialWombatPacket> PacketLogQueue = new Queue<SerialWombatPacket>();
         private bool LoggingPackets = false;
+        private bool displayingPackets = true;
 
         private GroupBox createManualEntryBox(int x, int y)
         {
@@ -205,9 +206,16 @@ namespace WombatPanelWindowsForms
             }
         }
 
+        private bool readingStoredCommands = false;
+
         private delegate void SafeCallDelegate(SerialWombatPacket sent, SerialWombatPacket received, byte i2CAddress);
         void LogData(SerialWombatPacket sent, SerialWombatPacket received, byte i2CAddress = 0)
         {
+            // Flash reads for the stored-command listing are not live commands to log or capture.
+            if (readingStoredCommands && sent.Data[0] == 0xA1)
+            {
+                return;
+            }
             if (ckbIgnoreReads.Checked && received.Data[0] == 0x81)
             {
                 return;
@@ -233,18 +241,21 @@ namespace WombatPanelWindowsForms
                 {
                     address = $"0x{i2CAddress:X2}: ";
                 }
-                tbLog.AppendText($"{address}Tx: {sent.RawString}  {sd} {Environment.NewLine}{address}Rx: {received.RawString} {rd}{Environment.NewLine}{Environment.NewLine}");
+                if (displayingPackets)
+                {
+                    tbLog.AppendText($"{address}Tx: {sent.RawString}  {sd} {Environment.NewLine}{address}Rx: {received.RawString} {rd}{Environment.NewLine}{Environment.NewLine}");
+                }
             }
 
             if (LoggingPackets)
             {
                 PacketLogQueue.Enqueue(sent);
-                while (PacketLogQueue.Count > 24)
+                while (PacketLogQueue.Count > CurrentSerialWombatChip.maximumNumberOfStoredCommandPackets)
                 {
                     PacketLogQueue.Dequeue();
-                    tbLog.AppendText($"Warning:  Packet Log Queue exceeded 24 packets.  Oldest packet discarded.{Environment.NewLine}");
+                    tbLog.AppendText($"Warning:  Packet Log Queue exceeded {CurrentSerialWombatChip.maximumNumberOfStoredCommandPackets} packets.  Oldest packet discarded.{Environment.NewLine}");
                 }
-                tbLog.AppendText($"Packet Log Queue: {PacketLogQueue.Count} packets of 24{Environment.NewLine}");
+                tbLog.AppendText($"Packet Log Queue: {PacketLogQueue.Count} packets of {CurrentSerialWombatChip.maximumNumberOfStoredCommandPackets}{Environment.NewLine}");
             }
 
 
@@ -324,14 +335,17 @@ namespace WombatPanelWindowsForms
                             tbLog.AppendText(swdata);
                             graphicPinSelectorControl1.Enabled = !sw.inBoot;
                         }
-                        else if (sw.isSW08())
+                        else if (sw.isSW08B())
                         {
                             int ver = (b[4] - 0x30) * 100 + (b[5] - 0x30) * 10 + b[6] - 0x30;
                             if (sw.inBoot)
                             {
                                 MessageBox.Show($"This Serial Wombat chip is in bootloader mode.  Upload a hex file through the tools menu.  Most Wombat Panel operations will not work.");
                             }
+                            tbLog.AppendText("Running communication speed test.  This may take a few seconds." + Environment.NewLine);
+                            displayingPackets = false;
                             int packetTime = communicationsTest(100);
+                            displayingPackets = true;
                             string swdata = "";
                             swdata += ($"Serial Wombat SW08B on port {sps.SelectedPort} detected, firmware version {(char)b[4]}.{(char)b[5]}.{(char)b[6]} {Environment.NewLine}");
                             /* TODO
@@ -349,8 +363,53 @@ namespace WombatPanelWindowsForms
                             swdata += $"Packet time: {packetTime}mS per packet{Environment.NewLine}";
                             if (packetTime > 5)
                             {
-                                swdata += ("mS per packet may be slow due to Serial Port Settings.  Consider seeing if latency settings can be improved in the Port's Windows Device manager Advanced Properties");
+                                swdata += ("mS per packet may be slow due to Serial Port Settings.  Consider seeing if latency settings can be improved in the Port's Windows Device manager Advanced Properties" + Environment.NewLine);
                             }
+                            
+                            displayingPackets = false;
+                            if (sw.isConfiguredWithStartupCommands())
+                            {
+                                swdata += ("*****  NOTE:  STARTUP COMMANDS ARE CONFIGURED SO PIN BEHAVIOR MAY VARY FROM DEFAULT.   *****" + Environment.NewLine);
+                                swdata += ("*****  STARTUP COMMANDS CAN BE ERASED BY REDOWNLOADING FIRMWARE.   *****" + Environment.NewLine);
+                            }
+                            displayingPackets = true;
+                            tbLog.AppendText(swdata);
+                            graphicPinSelectorControl1.Enabled = !sw.inBoot;
+                        }
+                        else if (sw.isSW08C())
+                        {
+                            int ver = (b[4] - 0x30) * 100 + (b[5] - 0x30) * 10 + b[6] - 0x30;
+                            if (sw.inBoot)
+                            {
+                                MessageBox.Show($"This Serial Wombat chip is in bootloader mode.  Upload a hex file through the tools menu.  Most Wombat Panel operations will not work.");
+                            }
+                            int packetTime = communicationsTest(100);
+                            string swdata = "";
+                            swdata += ($"Serial Wombat SW08C on port {sps.SelectedPort} detected, firmware version {(char)b[4]}.{(char)b[5]}.{(char)b[6]} {Environment.NewLine}");
+                            /* TODO
+                             {
+                                 string s = "";
+                                 for (int i = 0; i < sw.uniqueIdentifierLength; ++i)
+                                 {
+                                     s += $"0x{sw.uniqueIdentifier[i]:X2} ";
+                                 }
+                                 swdata += ($"Unique Id: {s} {Environment.NewLine}");
+                             }
+                             swdata += ($"Device ID: {sw.deviceIdentifier}, Revision: {sw.deviceRevision} {Environment.NewLine}");
+                            */
+                            swdata += ($"Source Voltage: {sw._supplyVoltagemV / 1000.0}{Environment.NewLine}");
+                            swdata += $"Packet time: {packetTime}mS per packet{Environment.NewLine}";
+                            if (packetTime > 5)
+                            {
+                                swdata += ("mS per packet may be slow due to Serial Port Settings.  Consider seeing if latency settings can be improved in the Port's Windows Device manager Advanced Properties" + Environment.NewLine);
+                            }
+                            /* TODO
+                            if (sw.isConfiguredWithStartupCommands())
+                            {
+                                swdata += ("*****  NOTE:  STARTUP COMMANDS ARE CONFIGURED SO PIN BEHAVIOR MAY VARY FROM DEFAULT.   *****" + Environment.NewLine);
+                                swdata += ("*****  STARTUP COMMANDS CAN BE ERASED BY REDOWNLOADING FIRMWARE.   *****" + Environment.NewLine);
+                            }
+                            */
                             tbLog.AppendText(swdata);
                             graphicPinSelectorControl1.Enabled = !sw.inBoot;
                         }
@@ -438,10 +497,22 @@ namespace WombatPanelWindowsForms
                     blf.Show();
                 }
             }
-            if (CurrentSerialWombatChip.isSW08())
+            if (CurrentSerialWombatChip.isSW08B())
             {
                 SerialWombatSW08BBootloaderClient bl =
                    new SerialWombatSW08BBootloaderClient(CurrentSerialWombatChip);
+                OpenFileDialog ofd = new OpenFileDialog();
+                if (ofd.ShowDialog() == DialogResult.OK)
+                {
+                    Bootload blf = new Bootload(ofd.FileName, CurrentSerialWombatChip);
+                    blf.alreadyInBoot = false;
+
+                    blf.Show();
+                }
+            }
+            if (CurrentSerialWombatChip.isSW08C())
+            {
+
                 OpenFileDialog ofd = new OpenFileDialog();
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {
@@ -462,12 +533,27 @@ namespace WombatPanelWindowsForms
         {
             if (CurrentSerialWombatChip.isSW18())
             {
-                CurrentSerialWombatChip.StartCommandCapture();
+                if (CurrentSerialWombatChip.isConfiguredWithStartupCommands())
+                {
+                    MessageBox.Show("This chip has been previously configured with startup commands.  Download a firmware image to clear them before capturing.");
+                    return;
+                }
+
+                LoggingPackets = true;
+                PacketLogQueue.Clear();
+                tbLog.AppendText($"Logging packets.  Packet Log Queue: {PacketLogQueue.Count} packets of {CurrentSerialWombatChip.maximumNumberOfStoredCommandPackets} logged. {Environment.NewLine} ");
             }
             else if (CurrentSerialWombatChip.isSW08())
             {
+                if (CurrentSerialWombatChip.isConfiguredWithStartupCommands())
+                {
+                    MessageBox.Show("This chip has been previously configured with startup commands.  Download a firmware image to clear them before capturing.");
+                    return;
+                }
+
                 LoggingPackets = true;
                 PacketLogQueue.Clear();
+                tbLog.AppendText($"Logging packets.  Packet Log Queue: {PacketLogQueue.Count} packets of {CurrentSerialWombatChip.maximumNumberOfStoredCommandPackets} logged. {Environment.NewLine} ");
             }
         }
 
@@ -500,23 +586,141 @@ namespace WombatPanelWindowsForms
                 }
                 if (bytesToWrite.Count > 0)
                 {
+                    //TODO check if commands area is erased.  If not, throw message.
+                    LoggingPackets = false;
+
                     CurrentSerialWombatChip.writeUserBuffer(0, bytesToWrite.ToArray(), (UInt16)bytesToWrite.Count);
                     CurrentSerialWombatChip.writeFlashRow(address);
+                    bytesToWrite.Clear();
+
+
+
                 }
 
             }
             else if (CurrentSerialWombatChip.isSW18())
             {
-                CurrentSerialWombatChip.StopCommandCapture();
-                CurrentSerialWombatChip.StoreCommandCapture();
+                //TODO check if commands area is erased.  If not, throw message.
+
+                LoggingPackets = false;
+                UInt32 address = 0x27000 * 2;  // Beginning of sequence space
+                CurrentSerialWombatChip.eraseFlashPage(address);
+                Thread.Sleep(30);
+                List<byte> bytesToWrite = new List<byte>();
+
+                int userBufferIndex = 0;
+                while (PacketLogQueue.Count > 0)
+                {
+                    SerialWombatPacket p = PacketLogQueue.Dequeue();
+                    for (int i = 0; i < p.Data.Length; ++i)
+                    {
+
+                        bytesToWrite.Add(p.Data[i]);
+                        if (i == 7)
+                        {
+                            bytesToWrite.Add(0xFF); // 9 bytes to hold 8 bytes
+                        }
+                        if ((bytesToWrite.Count & 0x03) == 3)
+                        {
+                            bytesToWrite.Add(0xFF); // Padding byte.
+                        }
+
+                        if (bytesToWrite.Count >= 512)
+                        {
+                            CurrentSerialWombatChip.writeUserBuffer(0, bytesToWrite.ToArray(), 512);
+                            CurrentSerialWombatChip.writeFlashRow(address);
+                            address += 512;
+                            bytesToWrite.Clear();
+                        }
+                    }
+
+
+                }
+                if (bytesToWrite.Count > 0)
+                {
+                    while (bytesToWrite.Count < 512)
+                    {
+                        bytesToWrite.Add(0xFF); // Padding byte.
+                    }
+                    CurrentSerialWombatChip.writeUserBuffer(0, bytesToWrite.ToArray(), (UInt16)bytesToWrite.Count);
+                    CurrentSerialWombatChip.writeFlashRow(address);
+                }
             }
+
 
         }
 
-        private void readToolStripMenuItem_Click(object sender, EventArgs e)
+
+
+
+
+        /// <summary>
+        /// Reads the selected SW8B startup-command flash area and decodes each programmed packet.
+        /// </summary>
+        /// <returns>
+        /// The complete formatted listing, including flash addresses, raw packet bytes,
+        /// decoded commands, and a packet count. If reading fails, includes any packets
+        /// already read and an error message. An erased area returns a no-commands message.
+        /// </returns>
+        /// <remarks>
+        /// Does not update controls or display dialogs. Flash-read traffic is excluded
+        /// from this form's live log and command capture while the method runs.
+        /// Call on the form's UI thread, as with other chip operations on this form.
+        /// </remarks>
+        public string ReadStoredCommands()
         {
-            StartupCommandsViewer scv = new StartupCommandsViewer(CurrentSerialWombatChip);
-            scv.Show();
+            if (CurrentSerialWombatChip == null)
+            {
+                return "Select a Serial Wombat  chip to read stored commands." + Environment.NewLine;
+            }
+
+            StringBuilder log = new StringBuilder();
+            int programmedCount = 0;
+            readingStoredCommands = true;
+            try
+            {
+                log.AppendLine("Serial Wombat stored commands:");
+                for (int slot = 0; slot < CurrentSerialWombatChip.maximumNumberOfStoredCommandPackets; ++slot)
+                {
+
+                    SerialWombatPacket packet = CurrentSerialWombatChip.readStartupCommand(slot);
+
+
+                    // Scan all slots, including any programmed slots after an erased slot.
+                    if (packet.Data.All(value => value == 0xFF))
+                    {
+                        continue;
+                    }
+
+                    ++programmedCount;
+                    string raw = string.Join(" ", packet.Data.Select(value => $"0x{value:X2}"));
+                    string decoded;
+                    try
+                    {
+                        decoded = SerialWombatPacketDecoder.decode(packet.Data, false);
+                    }
+                    catch (Exception ex)
+                    {
+                        decoded = $"Unable to decode stored packet: {ex.Message}";
+                    }
+                    log.AppendLine($"Stored {slot + 1:D2} @ 0x{CurrentSerialWombatChip.storedCommandPacketsStartAddress + slot * CurrentSerialWombatChip.StoredCommandsFlashBytesPerPacket:X8}: {raw} // {decoded}");
+                }
+                log.AppendLine(programmedCount == 0 ? "No programmed stored commands found." :
+                    $"{programmedCount} programmed packets of {CurrentSerialWombatChip.maximumNumberOfStoredCommandPackets} slots.");
+
+
+
+            }
+            catch (Exception ex)
+            {
+                log.AppendLine($"Stored-command read failed: {ex.Message}");
+            }
+            finally
+            {
+                readingStoredCommands = false;
+            }
+            log.AppendLine();
+            return log.ToString();
         }
 
         private void sendStayInBootToolStripMenuItem_Click(object sender, EventArgs e)
@@ -804,17 +1008,43 @@ namespace WombatPanelWindowsForms
         private void extractFlashToolStripMenuItem_Click(object sender, EventArgs e)
         {
             IntelHex.HexData memory = new IntelHex.HexData();
-            for (uint address = 0; address < 0x40000; address += 4)
+            if (CurrentSerialWombatChip.isSW18())
             {
-                memory.Fill32(address, address + 4, CurrentSerialWombatChip.readFlashAddress(address));
+                for (uint address = 0; address < 0x2B000; address += 2)
+                {
+                    memory.Fill32(address * 2, address * 2 + 4, CurrentSerialWombatChip.readFlashAddress(address, true));
+                }
+            }
+            if (CurrentSerialWombatChip.isSW08B())
+            {
+                for (uint address = 0; address < 0x4000; address += 4)
+                {
+                    memory.Fill32(address, address + 4, CurrentSerialWombatChip.readFlashAddress(address));
+                }
             }
 
             SaveFileDialog sfd = new SaveFileDialog();
-            sfd.DefaultExt = ".hex";
+            // 1. Set the dropdown choice(s) and highlight your preferred extension
+            sfd.Filter = "Hex Files|*.hex";
+
+            // 2. Set the fallback extension if the user forgets to type one
+            sfd.DefaultExt = "hex";
+
+            // 3. Force the dialog to automatically attach the extension
+            sfd.AddExtension = true;
             if (sfd.ShowDialog() == DialogResult.OK)
             {
                 StreamWriter sw = new StreamWriter(sfd.FileName);
-                sw.Write(memory.toHexFileString(0, 0x40000));
+                UInt32 endAddress = 0;
+                if (CurrentSerialWombatChip.isSW18())
+                {
+                    endAddress = 0x2B000 * 2;
+                }
+                if (CurrentSerialWombatChip.isSW08B())
+                {
+                    endAddress = 0x4000;
+                }
+                sw.Write(memory.toHexFileString(0, endAddress));
                 sw.Close();
             }
 
@@ -855,7 +1085,7 @@ namespace WombatPanelWindowsForms
                 string inputDirectory = Path.GetDirectoryName(ofd.FileName);
 
                 if (inputDirectory == null)
-                    {
+                {
                     MessageBox.Show("Invalid input directory.");
                     return;
                 }
@@ -863,7 +1093,7 @@ namespace WombatPanelWindowsForms
                 if (ofd.ShowDialog() != DialogResult.OK)
                 {
                     return;
-                }   
+                }
                 string outputDirectory = Path.GetDirectoryName(ofd.FileName);
                 if (outputDirectory == null)
                 {
@@ -887,6 +1117,105 @@ namespace WombatPanelWindowsForms
                     "Firmware Conversion Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+            }
+        }
+
+        private void readStoredCommandsToLogToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            tbLog.AppendText(ReadStoredCommands());
+        }
+
+        private void extractCommandsHexFileToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            IntelHex.HexData memory = new IntelHex.HexData();
+
+            for (uint address = CurrentSerialWombatChip.storedCommandPacketsStartAddress; address < CurrentSerialWombatChip.storedCommandPacketsEndAddress; address += 4)
+            {
+                memory.Fill32(address, address + 4, CurrentSerialWombatChip.readFlashAddress(address));
+            }
+
+
+            SaveFileDialog sfd = new SaveFileDialog();
+            // 1. Set the dropdown choice(s) and highlight your preferred extension
+            sfd.Filter = "Hex Files|*.hex";
+
+            // 2. Set the fallback extension if the user forgets to type one
+            sfd.DefaultExt = "hex";
+
+            // 3. Force the dialog to automatically attach the extension
+            sfd.AddExtension = true;
+            if (sfd.ShowDialog() == DialogResult.OK)
+            {
+                StreamWriter sw = new StreamWriter(sfd.FileName);
+                UInt32 endAddress = 0;
+
+                sw.Write(memory.toHexFileString(CurrentSerialWombatChip.storedCommandPacketsStartAddress, CurrentSerialWombatChip.storedCommandPacketsEndAddress));
+                sw.Close();
+            }
+
+        }
+
+        private void storeCommandsHexFileToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog ofd = new OpenFileDialog();
+            // 1. Set the dropdown choice(s) and highlight your preferred extension
+            ofd.Filter = "Hex Files|*.hex";
+
+            // 2. Set the fallback extension if the user forgets to type one
+            ofd.DefaultExt = "hex";
+
+            // 3. Force the dialog to automatically attach the extension
+            ofd.AddExtension = true;
+            if (ofd.ShowDialog() == DialogResult.OK)
+            {
+                IntelHex.HexData memory = new IntelHex.HexData(ofd.FileName, false);
+
+                if (CurrentSerialWombatChip.isSW18())
+                {
+
+                    CurrentSerialWombatChip.eraseFlashPage(CurrentSerialWombatChip.storedCommandPacketsStartAddress);
+                    Thread.Sleep(30);
+                    List<byte> bytesToWrite = new List<byte>();
+                    UInt32 writeAddress =  CurrentSerialWombatChip.storedCommandPacketsStartAddress;
+
+                    for (uint address = CurrentSerialWombatChip.storedCommandPacketsStartAddress; address < CurrentSerialWombatChip.storedCommandPacketsEndAddress; address += 4)
+                    {
+                        SerialWombatPacket p = new SerialWombatPacket();
+                        bytesToWrite.AddRange(BitConverter.GetBytes(memory.get32Bit(address)));
+                        if (bytesToWrite.Count >= 512)
+                        {
+                            CurrentSerialWombatChip.writeUserBuffer(0, bytesToWrite.ToArray(), 512);
+                            CurrentSerialWombatChip.writeFlashRow(writeAddress);
+                            writeAddress += 512;
+                            bytesToWrite.Clear();
+                        }
+                    }
+                }
+
+                if (CurrentSerialWombatChip.isSW08B())
+                {
+                    if (CurrentSerialWombatChip.isConfiguredWithStartupCommands())
+                    {
+                        MessageBox.Show("Chip is already configured with startup commands.  Redownload firmware image to clear.");
+                        return;
+                    }
+                    CurrentSerialWombatChip.eraseFlashPage(0);  // Enable flash writing
+                    List<byte> bytesToWrite = new List<byte>();
+                    UInt32 writeAddress = CurrentSerialWombatChip.storedCommandPacketsStartAddress;
+
+                    for (uint address = CurrentSerialWombatChip.storedCommandPacketsStartAddress; address < CurrentSerialWombatChip.storedCommandPacketsEndAddress; address += 4)
+                    {
+                        SerialWombatPacket p = new SerialWombatPacket();
+                        bytesToWrite.AddRange(BitConverter.GetBytes(memory.get32Bit(address)));
+                        if (bytesToWrite.Count >= 64)
+                        {
+                            CurrentSerialWombatChip.writeUserBuffer(0, bytesToWrite.ToArray(), 64);
+                            CurrentSerialWombatChip.writeFlashRow(writeAddress);
+                            writeAddress += 64;
+                            bytesToWrite.Clear();
+                        }
+                    }
+                }
             }
         }
     }

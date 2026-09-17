@@ -15,6 +15,10 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SerialWombatSW18ABBootloade
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SerialWombatSW08BBootloader", "..\SerialWombatSW08BBootloader\SerialWombatSW08BBootloader.csproj", "{FF20065D-4DA4-495F-B788-79341EBF6B7F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SerialWombatSW08CBootloader", "..\SerialWombatSW08CBootloader\SerialWombatSW08CBootloader.csproj", "{574578B1-09F8-4B9A-B212-7B25AE370996}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "BootloadersAndHex", "BootloadersAndHex", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -45,9 +49,19 @@ Global
 		{FF20065D-4DA4-495F-B788-79341EBF6B7F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FF20065D-4DA4-495F-B788-79341EBF6B7F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FF20065D-4DA4-495F-B788-79341EBF6B7F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{574578B1-09F8-4B9A-B212-7B25AE370996}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{574578B1-09F8-4B9A-B212-7B25AE370996}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{574578B1-09F8-4B9A-B212-7B25AE370996}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{574578B1-09F8-4B9A-B212-7B25AE370996}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{8DB2ECA8-BD8F-4775-8D66-55BBE20F281F} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{6952F25F-0E08-469C-B565-33478007656C} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{FF20065D-4DA4-495F-B788-79341EBF6B7F} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{574578B1-09F8-4B9A-B212-7B25AE370996} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {C6611393-8B95-42A2-A115-4429090A4AD6}

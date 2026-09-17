@@ -26,7 +26,7 @@ namespace SerialWombatWindowsFormsLibrary
         private void SerialPortSelector_Load(object sender, EventArgs e)
         {
             listBox1.Items.AddRange(SerialPort.GetPortNames());
-         }
+        }
 
         private void button1_Click(object sender, EventArgs e)
         {
@@ -88,17 +88,17 @@ namespace SerialWombatWindowsFormsLibrary
                 SelectedPort = (string)listBox1.SelectedItem;
                 SelectedPortType = (SerialWombatClassLibrary.SerialPortChipType.GENERIC);
                 if (!ckbNoAddressing.Checked)
-                    
+
+                {
+                    if (cbI2CAddress.SelectedIndex > 0)
                     {
-                        if (cbI2CAddress.SelectedIndex > 0)
-                        {
-                            I2CAddress = (string)cbI2CAddress.SelectedItem;
-                        }
-                        else
-                        {
-                            I2CAddress = "0xFF";
-                        }
+                        I2CAddress = (string)cbI2CAddress.SelectedItem;
                     }
+                    else
+                    {
+                        I2CAddress = "0xFF";
+                    }
+                }
 
                 this.Close();
             }
@@ -108,6 +108,16 @@ namespace SerialWombatWindowsFormsLibrary
         {
             cbI2CAddress.Enabled = !ckbNoAddressing.Checked;
             noAddressing = ckbNoAddressing.Checked;
+        }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            // Open the URL in the system's default web browser
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+            {
+                FileName = "https://github.com/BroadwellConsultingInc/SerialWombatPython/tree/main/interfaces/circuitpython/USBToI2CBridge",
+                UseShellExecute = true // Required in .NET Core / .NET 5+
+            });
         }
     }
 
