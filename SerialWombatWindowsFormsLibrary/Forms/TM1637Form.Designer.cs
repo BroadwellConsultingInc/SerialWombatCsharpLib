@@ -28,36 +28,53 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.tM1637Control1 = new SerialWombatWindowsFormsLibrary.TM1637Control();
-            this.SuspendLayout();
+            tM1637Control1 = new TM1637Control();
+            ckbOutputScalingVisible = new System.Windows.Forms.CheckBox();
+            SuspendLayout();
             // 
             // tM1637Control1
             // 
-            this.tM1637Control1.AutoSize = true;
-            this.tM1637Control1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.tM1637Control1.Location = new System.Drawing.Point(12, 12);
-            this.tM1637Control1.Name = "tM1637Control1";
-            this.tM1637Control1.Size = new System.Drawing.Size(461, 636);
-            this.tM1637Control1.TabIndex = 0;
+            tM1637Control1.AutoSize = true;
+            tM1637Control1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            tM1637Control1.Location = new System.Drawing.Point(12, 12);
+            tM1637Control1.Name = "tM1637Control1";
+            tM1637Control1.Size = new System.Drawing.Size(461, 636);
+            tM1637Control1.TabIndex = 0;
+            tM1637Control1.Load += tM1637Control1_Load;
+            // 
+            // ckbOutputScalingVisible
+            // 
+            ckbOutputScalingVisible.AutoSize = true;
+            ckbOutputScalingVisible.Checked = true;
+            ckbOutputScalingVisible.CheckState = System.Windows.Forms.CheckState.Checked;
+            ckbOutputScalingVisible.Location = new System.Drawing.Point(266, 614);
+            ckbOutputScalingVisible.Name = "ckbOutputScalingVisible";
+            ckbOutputScalingVisible.Size = new System.Drawing.Size(182, 19);
+            ckbOutputScalingVisible.TabIndex = 6;
+            ckbOutputScalingVisible.Text = "Show Output Scaling Options";
+            ckbOutputScalingVisible.UseVisualStyleBackColor = true;
+            ckbOutputScalingVisible.Visible = false;
             // 
             // TM1637Form
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.AutoSize = true;
-            this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.ClientSize = new System.Drawing.Size(800, 662);
-            this.Controls.Add(this.tM1637Control1);
-            this.Name = "TM1637Form";
-            this.Text = "TM1637Form";
-            this.Load += new System.EventHandler(this.TM1637Form_Load);
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            AutoSize = true;
+            AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            ClientSize = new System.Drawing.Size(800, 662);
+            Controls.Add(ckbOutputScalingVisible);
+            Controls.Add(tM1637Control1);
+            Name = "TM1637Form";
+            Text = "TM1637Form";
+            Load += TM1637Form_Load;
+            ResumeLayout(false);
+            PerformLayout();
 
         }
 
         #endregion
 
         private TM1637Control tM1637Control1;
+        private System.Windows.Forms.CheckBox ckbOutputScalingVisible;
     }
 }

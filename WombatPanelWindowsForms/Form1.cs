@@ -29,7 +29,6 @@ namespace WombatPanelWindowsForms
 
             //Add menu item onClick.  These don't seem to be supported by the designer at this point.
             portOpenTCPMenuItem.Click += PortOpenTCPMenuItem_Click;
-            portOpenI2CBridgeMenuItem.Click += PortOpenI2CBridgeMenuItem_Click;
 
             int gbHeight = 0;
             for (int i = 0; i < 5; ++i)
@@ -43,45 +42,6 @@ namespace WombatPanelWindowsForms
 
 
         }
-
-
-
-
-        private void PortOpenI2CBridgeMenuItem_Click(object sender, EventArgs e)
-        {
-            SerialPortSelector sps = new SerialPortSelector();
-            sps.ShowDialog(FindForm());
-            if (sps.SelectedPort != null)
-            {
-                {
-                    SerialWombatChip sw = new SerialWombatChip();
-                    SerialWombatChip.SendDelegate LogDataDelegate = new SerialWombatChip.SendDelegate(LogData);
-                    sw.SendDelegates.Add(LogDataDelegate);
-                    //TODO sw.OpenI2CBridge(sps.SelectedPort,0x6C);  //TODO - make I2C variable
-                    //TODO add check to see that there's a wombat there.
-                    ChipDictionary.Add(sw.i2cAddress, sw);
-                    CurrentSerialWombatChip = sw;
-                }
-
-
-                foreach (GroupBox gb in ManualEntryBoxes)
-                {
-                    ComboBox cb = (ComboBox)gb.Controls[1];
-                    int previousIndex = cb.SelectedIndex;
-                    cb.Items.Clear();
-
-                }
-
-                graphicPinSelectorControl1.SerialWombatChip = CurrentSerialWombatChip;
-                graphicPinSelectorControl1.Model = CurrentSerialWombatChip.ModelEnum;
-                Text = CurrentSerialWombatChip.ToString() + $" On Serial Port {sps.SelectedPort}";
-
-
-            }
-        }
-
-
-
 
 
         private void TsmiDownloadNewHexFile_Click(object sender, EventArgs e)
@@ -270,13 +230,14 @@ namespace WombatPanelWindowsForms
                 {
                     SerialWombatChip sw = new SerialWombatChip();
                     SerialWombatChip.SendDelegate LogDataDelegate = new SerialWombatChip.SendDelegate(LogData);
+                    string swdata = "";
                     sw.SendDelegates.Add(LogDataDelegate);
 
                     if (!sps.noAddressing)
                     {
                         try
                         {
-                            sw.i2cAddress = Convert.ToByte(sps.I2CAddress, 16);
+                             sw.i2cAddress = Convert.ToByte(sps.I2CAddress, 16);
 
                         }
                         catch { }
@@ -286,6 +247,20 @@ namespace WombatPanelWindowsForms
                     try
                     {
                         sw.begin(sps.SelectedPort, tsmiResetSWCOnOpen.Checked, sps.SelectedPortType);
+                        byte addr = sw.i2cAddress;
+                        sw.i2cAddress = 0x01;  // Talking to the bridge
+                        SerialWombatPacket wp = new SerialWombatPacket(new byte[] { 1, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55 });
+                        var response = sw.sendPacket(wp);
+                        sw.i2cAddress = addr;
+                        if (response.Data[0] != (byte)'S' || response.Data[1] != (byte)'W' || response.Data[2] != (byte)'B'  || response.Data[3] != (byte)'R')
+                        {
+                          MessageBox.Show($"Bridge did not respond with SWBR.  Response was {response.RawString}.  Is the bridge app loaded on the selected port?  Is your bridge app up to date with latest version?");
+                            return;
+                        }
+                        else
+                        {
+                            swdata += ($"Bridge detected on port {sps.SelectedPort} , version {response[4]}.{response[5]}.{response[6]}{Environment.NewLine}");
+                        }
                     }
                     catch (Exception beginException)
                     {
@@ -294,6 +269,13 @@ namespace WombatPanelWindowsForms
                     }
                     try
                     {
+                        SerialWombatPacket echo = new SerialWombatPacket("\"!ABCDEFG\"");
+                        var echoResponse = sw.sendPacket(echo);
+                        if (!echoResponse.DataEqual(echo))
+                        {
+                            MessageBox.Show($"Serial Wombat chip did not respond to echo.  Check your connections, I2C address and pull up resistors.  Consider power cycling the entire system.  Support is available at help@serialwombat.com");
+                            return;
+                        }
                         byte[] b = sw.readVersion();
                         ChipDictionary.Add(sw.i2cAddress, sw);
                         CurrentSerialWombatChip = sw;
@@ -307,7 +289,7 @@ namespace WombatPanelWindowsForms
                             }
 
                             int packetTime = communicationsTest(100);
-                            string swdata = "";
+                            
 
                             swdata += ($"Serial Wombat SW18AB on port {sps.SelectedPort} detected, firmware version {(char)b[4]}.{(char)b[5]}.{(char)b[6]} {Environment.NewLine}");
                             {
@@ -346,7 +328,6 @@ namespace WombatPanelWindowsForms
                             displayingPackets = false;
                             int packetTime = communicationsTest(100);
                             displayingPackets = true;
-                            string swdata = "";
                             swdata += ($"Serial Wombat SW08B on port {sps.SelectedPort} detected, firmware version {(char)b[4]}.{(char)b[5]}.{(char)b[6]} {Environment.NewLine}");
                             /* TODO
                              {
@@ -365,7 +346,7 @@ namespace WombatPanelWindowsForms
                             {
                                 swdata += ("mS per packet may be slow due to Serial Port Settings.  Consider seeing if latency settings can be improved in the Port's Windows Device manager Advanced Properties" + Environment.NewLine);
                             }
-                            
+
                             displayingPackets = false;
                             if (sw.isConfiguredWithStartupCommands())
                             {
@@ -384,7 +365,7 @@ namespace WombatPanelWindowsForms
                                 MessageBox.Show($"This Serial Wombat chip is in bootloader mode.  Upload a hex file through the tools menu.  Most Wombat Panel operations will not work.");
                             }
                             int packetTime = communicationsTest(100);
-                            string swdata = "";
+
                             swdata += ($"Serial Wombat SW08C on port {sps.SelectedPort} detected, firmware version {(char)b[4]}.{(char)b[5]}.{(char)b[6]} {Environment.NewLine}");
                             /* TODO
                              {
@@ -543,7 +524,7 @@ namespace WombatPanelWindowsForms
                 PacketLogQueue.Clear();
                 tbLog.AppendText($"Logging packets.  Packet Log Queue: {PacketLogQueue.Count} packets of {CurrentSerialWombatChip.maximumNumberOfStoredCommandPackets} logged. {Environment.NewLine} ");
             }
-            else if (CurrentSerialWombatChip.isSW08())
+            else if (CurrentSerialWombatChip.isSW08B())
             {
                 if (CurrentSerialWombatChip.isConfiguredWithStartupCommands())
                 {
@@ -559,13 +540,13 @@ namespace WombatPanelWindowsForms
 
         private void cancelToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            CurrentSerialWombatChip.StartCommandCapture();
-            CurrentSerialWombatChip.StopCommandCapture();
+            LoggingPackets = false;
+            PacketLogQueue.Clear();
         }
 
         private void stopAndStoreToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (CurrentSerialWombatChip.isSW08())
+            if (CurrentSerialWombatChip.isSW08B())
             {
                 //TODO check if commands area is erased.  If not, throw message.
                 LoggingPackets = false;
@@ -598,6 +579,54 @@ namespace WombatPanelWindowsForms
                 }
 
             }
+            if (CurrentSerialWombatChip.isSW08C())
+            {
+                //TODO check if commands area is erased.  If not, throw message.
+                LoggingPackets = false;
+                CurrentSerialWombatChip.flashWriteEnableSW8C();
+                UInt32 address = 0x0800EC00;
+                List<byte> bytesToWrite = new List<byte>();
+                while (PacketLogQueue.Count > 0)
+                {
+                    SerialWombatPacket p = PacketLogQueue.Dequeue();
+                    bytesToWrite.AddRange(p.Data);
+                    if (bytesToWrite.Count >= 256)
+                    {
+                        CurrentSerialWombatChip.writeUserBuffer(0, bytesToWrite.ToArray(), 256);
+                        CurrentSerialWombatChip.writeFlashRow(address);
+                        address += 256;
+                        bytesToWrite.Clear();
+                    }
+                }
+                if (bytesToWrite.Count > 0)
+                {
+                    //TODO check if commands area is erased.  If not, throw message.
+                    LoggingPackets = false;
+                    while (bytesToWrite.Count < 256)
+                    {
+                        bytesToWrite.Add(0xFF); // Padding byte.
+                    }
+                    CurrentSerialWombatChip.writeUserBuffer(0, bytesToWrite.ToArray(), (UInt16)bytesToWrite.Count);
+                    CurrentSerialWombatChip.writeFlashRow(address);
+                    address += 256;
+                    bytesToWrite.Clear();
+
+
+
+                }
+                for (int i = 0; i < 256; ++i)
+                {
+                    bytesToWrite.Add(0xFF); // Padding byte.
+                }
+                CurrentSerialWombatChip.writeUserBuffer(0, bytesToWrite.ToArray(), (UInt16)bytesToWrite.Count);
+
+                while (address < 0x0800F000)
+                {
+                    CurrentSerialWombatChip.writeFlashRow(address);
+                    address += 256;
+                }
+
+            }
             else if (CurrentSerialWombatChip.isSW18())
             {
                 //TODO check if commands area is erased.  If not, throw message.
@@ -608,7 +637,6 @@ namespace WombatPanelWindowsForms
                 Thread.Sleep(30);
                 List<byte> bytesToWrite = new List<byte>();
 
-                int userBufferIndex = 0;
                 while (PacketLogQueue.Count > 0)
                 {
                     SerialWombatPacket p = PacketLogQueue.Dequeue();
@@ -1125,7 +1153,7 @@ namespace WombatPanelWindowsForms
             tbLog.AppendText(ReadStoredCommands());
         }
 
-        private void extractCommandsHexFileToolStripMenuItem_Click(object sender, EventArgs e)
+        private void extractCommandsFromChipToFileMenuItem_Click(object sender, EventArgs e)
         {
             IntelHex.HexData memory = new IntelHex.HexData();
 
@@ -1147,8 +1175,6 @@ namespace WombatPanelWindowsForms
             if (sfd.ShowDialog() == DialogResult.OK)
             {
                 StreamWriter sw = new StreamWriter(sfd.FileName);
-                UInt32 endAddress = 0;
-
                 sw.Write(memory.toHexFileString(CurrentSerialWombatChip.storedCommandPacketsStartAddress, CurrentSerialWombatChip.storedCommandPacketsEndAddress));
                 sw.Close();
             }
@@ -1176,7 +1202,7 @@ namespace WombatPanelWindowsForms
                     CurrentSerialWombatChip.eraseFlashPage(CurrentSerialWombatChip.storedCommandPacketsStartAddress);
                     Thread.Sleep(30);
                     List<byte> bytesToWrite = new List<byte>();
-                    UInt32 writeAddress =  CurrentSerialWombatChip.storedCommandPacketsStartAddress;
+                    UInt32 writeAddress = CurrentSerialWombatChip.storedCommandPacketsStartAddress;
 
                     for (uint address = CurrentSerialWombatChip.storedCommandPacketsStartAddress; address < CurrentSerialWombatChip.storedCommandPacketsEndAddress; address += 4)
                     {
@@ -1217,6 +1243,46 @@ namespace WombatPanelWindowsForms
                     }
                 }
             }
+        }
+
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            // Create a snapshot list of open forms to avoid "collection modified" errors
+            List<Form> formsToClose = new List<Form>();
+
+            foreach (Form openForm in Application.OpenForms)
+            {
+                // Don't call Close() on the main form itself, as it's already closing
+                if (openForm != this)
+                {
+                    formsToClose.Add(openForm);
+                }
+            }
+
+            // Explicitly close each secondary form
+            foreach (Form secondaryForm in formsToClose)
+            {
+                secondaryForm.Close();
+                // This line successfully triggers secondaryForm_FormClosing 
+                // and secondaryForm_FormClosed on those forms.
+            }
+        }
+
+        private void eraseStoredCommandsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (CurrentSerialWombatChip.isSW08B())
+            {
+                MessageBox.Show("The Serial Wombat 8B cannot directly erase commands.  Re-download the firmware image to clear the commands.");
+                return;
+            }
+            cancelToolStripMenuItem_Click(null, null);
+            stopAndStoreToolStripMenuItem_Click(null, null);
+
+        }
+
+        private void ckbDisplayPackets_CheckedChanged(object sender, EventArgs e)
+        {
+           displayingPackets = ckbDisplayPackets.Checked;
         }
     }
 

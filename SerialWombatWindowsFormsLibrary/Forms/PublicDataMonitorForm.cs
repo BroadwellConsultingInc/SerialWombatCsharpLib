@@ -17,7 +17,6 @@ namespace SerialWombatWindowsFormsLibrary
         public SerialWombatChip SerialWombatChip;
         public List<SerialWombatDataSources> monitoredSources = new List<SerialWombatDataSources>();
 
-        UInt16 LastResult = 0;
 
         public PublicDataMonitorForm(SerialWombatChip serialWombatChip, byte pin, bool startMonitoring = false)
         {
@@ -51,6 +50,11 @@ namespace SerialWombatWindowsFormsLibrary
         private void publicDataMonitorControl1_Load(object sender, EventArgs e)
         {
 
+        }
+
+        private void PublicDataMonitorForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            publicDataMonitorControl1.end();
         }
     }
 }

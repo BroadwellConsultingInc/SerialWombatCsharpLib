@@ -30,10 +30,10 @@
         {
             components = new System.ComponentModel.Container();
             groupBox1 = new System.Windows.Forms.GroupBox();
+            bOpenPublicDataViewer = new System.Windows.Forms.Button();
             linkLabel2 = new System.Windows.Forms.LinkLabel();
             linkLabel1 = new System.Windows.Forms.LinkLabel();
             bGenCode = new System.Windows.Forms.Button();
-            ckbVolts = new System.Windows.Forms.CheckBox();
             ckbAllValues = new System.Windows.Forms.CheckBox();
             comboBox1 = new System.Windows.Forms.ComboBox();
             tbFilterConstant = new System.Windows.Forms.TextBox();
@@ -54,35 +54,26 @@
             bSample = new System.Windows.Forms.Button();
             bConfigure = new System.Windows.Forms.Button();
             toolTip1 = new System.Windows.Forms.ToolTip(components);
-            bOpenPublicDataViewer = new System.Windows.Forms.Button();
+            groupBox2 = new System.Windows.Forms.GroupBox();
+            ckbmV = new System.Windows.Forms.CheckBox();
             groupBox1.SuspendLayout();
+            groupBox2.SuspendLayout();
             SuspendLayout();
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(ckbmV);
+            groupBox1.Controls.Add(groupBox2);
             groupBox1.Controls.Add(bOpenPublicDataViewer);
             groupBox1.Controls.Add(linkLabel2);
             groupBox1.Controls.Add(linkLabel1);
             groupBox1.Controls.Add(bGenCode);
-            groupBox1.Controls.Add(ckbVolts);
-            groupBox1.Controls.Add(ckbAllValues);
             groupBox1.Controls.Add(comboBox1);
             groupBox1.Controls.Add(tbFilterConstant);
-            groupBox1.Controls.Add(tbMax);
-            groupBox1.Controls.Add(tbAveraged);
-            groupBox1.Controls.Add(tbMin);
-            groupBox1.Controls.Add(tbFiltered);
-            groupBox1.Controls.Add(tbRaw);
-            groupBox1.Controls.Add(label8);
-            groupBox1.Controls.Add(label4);
-            groupBox1.Controls.Add(label7);
             groupBox1.Controls.Add(tbAverage);
-            groupBox1.Controls.Add(label5);
-            groupBox1.Controls.Add(label3);
             groupBox1.Controls.Add(label2);
             groupBox1.Controls.Add(label1);
             groupBox1.Controls.Add(ckbAutosample);
-            groupBox1.Controls.Add(bSample);
             groupBox1.Controls.Add(bConfigure);
             groupBox1.Location = new System.Drawing.Point(0, 3);
             groupBox1.Name = "groupBox1";
@@ -91,10 +82,20 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "groupBox1";
             // 
+            // bOpenPublicDataViewer
+            // 
+            bOpenPublicDataViewer.Location = new System.Drawing.Point(7, 252);
+            bOpenPublicDataViewer.Name = "bOpenPublicDataViewer";
+            bOpenPublicDataViewer.Size = new System.Drawing.Size(197, 23);
+            bOpenPublicDataViewer.TabIndex = 40;
+            bOpenPublicDataViewer.Text = "Open Public Data Viewer";
+            bOpenPublicDataViewer.UseVisualStyleBackColor = true;
+            bOpenPublicDataViewer.Click += bOpenPublicDataViewer_Click;
+            // 
             // linkLabel2
             // 
             linkLabel2.AutoSize = true;
-            linkLabel2.Location = new System.Drawing.Point(403, 43);
+            linkLabel2.Location = new System.Drawing.Point(416, 27);
             linkLabel2.Name = "linkLabel2";
             linkLabel2.Size = new System.Drawing.Size(81, 15);
             linkLabel2.TabIndex = 32;
@@ -105,7 +106,7 @@
             // linkLabel1
             // 
             linkLabel1.AutoSize = true;
-            linkLabel1.Location = new System.Drawing.Point(401, 87);
+            linkLabel1.Location = new System.Drawing.Point(401, 60);
             linkLabel1.Name = "linkLabel1";
             linkLabel1.Size = new System.Drawing.Size(120, 15);
             linkLabel1.TabIndex = 31;
@@ -126,23 +127,12 @@
             bGenCode.UseVisualStyleBackColor = false;
             bGenCode.Click += button4_Click;
             // 
-            // ckbVolts
-            // 
-            ckbVolts.AutoSize = true;
-            ckbVolts.Location = new System.Drawing.Point(217, 186);
-            ckbVolts.Name = "ckbVolts";
-            ckbVolts.Size = new System.Drawing.Size(51, 19);
-            ckbVolts.TabIndex = 8;
-            ckbVolts.Text = "Volts";
-            ckbVolts.UseVisualStyleBackColor = true;
-            ckbVolts.CheckedChanged += ckbVolts_CheckedChanged;
-            // 
             // ckbAllValues
             // 
             ckbAllValues.AutoSize = true;
             ckbAllValues.Checked = true;
             ckbAllValues.CheckState = System.Windows.Forms.CheckState.Checked;
-            ckbAllValues.Location = new System.Drawing.Point(217, 165);
+            ckbAllValues.Location = new System.Drawing.Point(222, 50);
             ckbAllValues.Name = "ckbAllValues";
             ckbAllValues.Size = new System.Drawing.Size(69, 19);
             ckbAllValues.TabIndex = 7;
@@ -169,7 +159,7 @@
             // 
             // tbMax
             // 
-            tbMax.Location = new System.Drawing.Point(404, 166);
+            tbMax.Location = new System.Drawing.Point(409, 51);
             tbMax.Name = "tbMax";
             tbMax.Size = new System.Drawing.Size(100, 23);
             tbMax.TabIndex = 5;
@@ -178,7 +168,7 @@
             // 
             // tbAveraged
             // 
-            tbAveraged.Location = new System.Drawing.Point(70, 166);
+            tbAveraged.Location = new System.Drawing.Point(75, 51);
             tbAveraged.Name = "tbAveraged";
             tbAveraged.Size = new System.Drawing.Size(100, 23);
             tbAveraged.TabIndex = 5;
@@ -187,7 +177,7 @@
             // 
             // tbMin
             // 
-            tbMin.Location = new System.Drawing.Point(402, 131);
+            tbMin.Location = new System.Drawing.Point(407, 16);
             tbMin.Name = "tbMin";
             tbMin.Size = new System.Drawing.Size(100, 23);
             tbMin.TabIndex = 5;
@@ -196,7 +186,7 @@
             // 
             // tbFiltered
             // 
-            tbFiltered.Location = new System.Drawing.Point(259, 131);
+            tbFiltered.Location = new System.Drawing.Point(264, 16);
             tbFiltered.Name = "tbFiltered";
             tbFiltered.Size = new System.Drawing.Size(100, 23);
             tbFiltered.TabIndex = 5;
@@ -205,7 +195,7 @@
             // 
             // tbRaw
             // 
-            tbRaw.Location = new System.Drawing.Point(70, 131);
+            tbRaw.Location = new System.Drawing.Point(75, 16);
             tbRaw.Name = "tbRaw";
             tbRaw.Size = new System.Drawing.Size(100, 23);
             tbRaw.TabIndex = 5;
@@ -215,7 +205,7 @@
             // label8
             // 
             label8.AutoSize = true;
-            label8.Location = new System.Drawing.Point(365, 169);
+            label8.Location = new System.Drawing.Point(370, 54);
             label8.Name = "label8";
             label8.Size = new System.Drawing.Size(32, 15);
             label8.TabIndex = 4;
@@ -224,7 +214,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new System.Drawing.Point(1, 169);
+            label4.Location = new System.Drawing.Point(6, 54);
             label4.Name = "label4";
             label4.Size = new System.Drawing.Size(53, 15);
             label4.TabIndex = 4;
@@ -233,7 +223,7 @@
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new System.Drawing.Point(365, 134);
+            label7.Location = new System.Drawing.Point(370, 19);
             label7.Name = "label7";
             label7.Size = new System.Drawing.Size(31, 15);
             label7.TabIndex = 4;
@@ -250,7 +240,7 @@
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new System.Drawing.Point(190, 134);
+            label5.Location = new System.Drawing.Point(195, 19);
             label5.Name = "label5";
             label5.Size = new System.Drawing.Size(49, 15);
             label5.TabIndex = 4;
@@ -259,7 +249,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new System.Drawing.Point(1, 134);
+            label3.Location = new System.Drawing.Point(6, 19);
             label3.Name = "label3";
             label3.Size = new System.Drawing.Size(32, 15);
             label3.TabIndex = 4;
@@ -299,7 +289,7 @@
             // bSample
             // 
             bSample.Enabled = false;
-            bSample.Location = new System.Drawing.Point(103, 22);
+            bSample.Location = new System.Drawing.Point(394, 101);
             bSample.Name = "bSample";
             bSample.Size = new System.Drawing.Size(75, 23);
             bSample.TabIndex = 1;
@@ -319,15 +309,36 @@
             bConfigure.UseVisualStyleBackColor = true;
             bConfigure.Click += bConfigure_Click;
             // 
-            // bOpenPublicDataViewer
+            // groupBox2
             // 
-            bOpenPublicDataViewer.Location = new System.Drawing.Point(33, 232);
-            bOpenPublicDataViewer.Name = "bOpenPublicDataViewer";
-            bOpenPublicDataViewer.Size = new System.Drawing.Size(197, 23);
-            bOpenPublicDataViewer.TabIndex = 40;
-            bOpenPublicDataViewer.Text = "Open Public Data Viewer";
-            bOpenPublicDataViewer.UseVisualStyleBackColor = true;
-            bOpenPublicDataViewer.Click += bOpenPublicDataViewer_Click;
+            groupBox2.Controls.Add(label3);
+            groupBox2.Controls.Add(label5);
+            groupBox2.Controls.Add(label7);
+            groupBox2.Controls.Add(label4);
+            groupBox2.Controls.Add(label8);
+            groupBox2.Controls.Add(ckbAllValues);
+            groupBox2.Controls.Add(tbRaw);
+            groupBox2.Controls.Add(tbFiltered);
+            groupBox2.Controls.Add(tbMin);
+            groupBox2.Controls.Add(tbMax);
+            groupBox2.Controls.Add(tbAveraged);
+            groupBox2.Controls.Add(bSample);
+            groupBox2.Location = new System.Drawing.Point(7, 116);
+            groupBox2.Name = "groupBox2";
+            groupBox2.Size = new System.Drawing.Size(514, 130);
+            groupBox2.TabIndex = 41;
+            groupBox2.TabStop = false;
+            groupBox2.Text = "Read Values";
+            // 
+            // ckbmV
+            // 
+            ckbmV.AutoSize = true;
+            ckbmV.Location = new System.Drawing.Point(269, 92);
+            ckbmV.Name = "ckbmV";
+            ckbmV.Size = new System.Drawing.Size(194, 19);
+            ckbmV.TabIndex = 42;
+            ckbmV.Text = "Output In mV instead of Counts";
+            ckbmV.UseVisualStyleBackColor = true;
             // 
             // AnalogInputControl
             // 
@@ -340,12 +351,13 @@
             Size = new System.Drawing.Size(533, 287);
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
+            groupBox2.ResumeLayout(false);
+            groupBox2.PerformLayout();
             ResumeLayout(false);
         }
 
         #endregion
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.CheckBox ckbVolts;
         private System.Windows.Forms.CheckBox ckbAllValues;
         private System.Windows.Forms.ComboBox comboBox1;
         private System.Windows.Forms.TextBox tbFilterConstant;
@@ -370,5 +382,7 @@
         private System.Windows.Forms.LinkLabel linkLabel2;
         private System.Windows.Forms.ToolTip toolTip1;
         private System.Windows.Forms.Button bOpenPublicDataViewer;
+        private System.Windows.Forms.CheckBox ckbmV;
+        private System.Windows.Forms.GroupBox groupBox2;
     }
 }

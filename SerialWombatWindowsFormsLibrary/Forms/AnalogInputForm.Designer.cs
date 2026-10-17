@@ -28,54 +28,52 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.label6 = new System.Windows.Forms.Label();
-            this.analogInputControl1 = new SerialWombatWindowsFormsLibrary.AnalogInputControl();
-            this.bRename = new System.Windows.Forms.Button();
-            this.SuspendLayout();
+            label6 = new System.Windows.Forms.Label();
+            analogInputControl1 = new AnalogInputControl();
+            bRename = new System.Windows.Forms.Button();
+            SuspendLayout();
             // 
             // label6
             // 
-            this.label6.Location = new System.Drawing.Point(19, 488);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(494, 34);
-            this.label6.TabIndex = 1;
-            this.label6.Text = "Real time chart created with Scott Hardin\'s excellent  ScottPlot Library (https:/" +
-    "/swharden.com/scottplot/)";
-            this.label6.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            label6.Location = new System.Drawing.Point(19, 488);
+            label6.Name = "label6";
+            label6.Size = new System.Drawing.Size(494, 34);
+            label6.TabIndex = 1;
+            label6.Text = "Real time chart created with Scott Hardin's excellent  ScottPlot Library (https://swharden.com/scottplot/)";
+            label6.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // analogInputControl1
             // 
-            this.analogInputControl1.AutoSize = true;
-            this.analogInputControl1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.analogInputControl1.Location = new System.Drawing.Point(12, 12);
-            this.analogInputControl1.Name = "analogInputControl1";
-            this.analogInputControl1.Size = new System.Drawing.Size(533, 513);
-            this.analogInputControl1.TabIndex = 2;
-            this.analogInputControl1.Load += new System.EventHandler(this.analogInputControl1_Load);
+            analogInputControl1.AutoSize = true;
+            analogInputControl1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            analogInputControl1.Location = new System.Drawing.Point(12, 12);
+            analogInputControl1.Name = "analogInputControl1";
+            analogInputControl1.Size = new System.Drawing.Size(533, 287);
+            analogInputControl1.TabIndex = 2;
             // 
             // bRename
             // 
-            this.bRename.Location = new System.Drawing.Point(12, 535);
-            this.bRename.Name = "bRename";
-            this.bRename.Size = new System.Drawing.Size(75, 23);
-            this.bRename.TabIndex = 3;
-            this.bRename.Text = "Rename";
-            this.bRename.UseVisualStyleBackColor = true;
-            this.bRename.Click += new System.EventHandler(this.bRename_Click);
+            bRename.Location = new System.Drawing.Point(12, 535);
+            bRename.Name = "bRename";
+            bRename.Size = new System.Drawing.Size(75, 23);
+            bRename.TabIndex = 3;
+            bRename.Text = "Rename";
+            bRename.UseVisualStyleBackColor = true;
+            bRename.Click += bRename_Click;
             // 
             // AnalogInputForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(568, 570);
-            this.Controls.Add(this.bRename);
-            this.Controls.Add(this.analogInputControl1);
-            this.Controls.Add(this.label6);
-            this.Name = "AnalogInputForm";
-            this.Text = "AnalogInputForm";
-            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.AnalogInputForm_FormClosing);
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            ClientSize = new System.Drawing.Size(568, 570);
+            Controls.Add(bRename);
+            Controls.Add(analogInputControl1);
+            Controls.Add(label6);
+            Name = "AnalogInputForm";
+            Text = "AnalogInputForm";
+            FormClosing += AnalogInputForm_FormClosing;
+            ResumeLayout(false);
+            PerformLayout();
 
         }
 

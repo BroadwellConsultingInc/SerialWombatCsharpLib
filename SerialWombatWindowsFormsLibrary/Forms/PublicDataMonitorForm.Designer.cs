@@ -52,6 +52,7 @@ namespace SerialWombatWindowsFormsLibrary
             Name = "PublicDataMonitorForm";
             Text = "Form1";
             FormClosing += AnalogInputForm_FormClosing;
+            FormClosed += PublicDataMonitorForm_FormClosed;
             Resize += PublicDataMonitorForm_Resize;
             ResumeLayout(false);
             PerformLayout();

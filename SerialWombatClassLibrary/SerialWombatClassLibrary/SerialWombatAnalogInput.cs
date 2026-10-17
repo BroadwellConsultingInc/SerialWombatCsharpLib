@@ -93,7 +93,7 @@ https://youtu.be/_EKlrEVaEhg
 		/// All non-zero values will be treated as 64 on these platforms.
 		/// \param filterConstant First Order IIR filter constant, expressed as 1/65536ths .
 		/// Values closer to 65536 give heav
-		public Int16 begin(byte pin, UInt16 averageSamples = 64, UInt16 filterConstant = 0xFF80, AnalogInputPublicDataOutput output = AnalogInputPublicDataOutput.Raw)
+		public Int16 begin(byte pin, UInt16 averageSamples = 64, UInt16 filterConstant = 0xFF80, AnalogInputPublicDataOutput output = AnalogInputPublicDataOutput.Raw, bool outputInmV = false)
 		{
 			_pin = pin;
 			_pinMode = (byte)SerialWombatPinModes.PIN_MODE_ANALOGINPUT;
@@ -106,7 +106,15 @@ https://youtu.be/_EKlrEVaEhg
             }
             byte[] tx1 = { 201, _pin, _pinMode, (byte)(averageSamples & 0xFF), (byte)((averageSamples >> 8) & 0xFF), (byte)(filterConstant & 0xFF), (byte)((filterConstant >> 8) & 0xFF), (byte)output };
 			result = _sw.sendPacket(tx1);
-			return result;
+            if (result < 0)
+            {
+                return result;
+            }
+			if (outputInmV)
+			{
+				result = initPacketNoResponse(5, (byte)1);
+            }
+                return result;
         }
 
 

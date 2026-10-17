@@ -30,6 +30,7 @@ namespace SerialWombat
 {
     public class SerialWombatTM1637 : SerialWombatPin
     {
+        public SerialWombatAbstractScaledOutput scaledOutput;
         public enum SWTM1637Mode
         {
             tm1637Decimal16 = 0,  ///< Get the number to display from a pin or data source and display in decimal
@@ -44,10 +45,12 @@ namespace SerialWombat
         public SerialWombatTM1637(SerialWombatChip sw) : base(sw)
         {
             _pinMode = (byte)SerialWombatPinModes.PIN_MODE_TM1637;
+            scaledOutput = new SerialWombatAbstractScaledOutput(sw);
         }
         public Int16 begin(byte clkPin, byte dioPin, byte digits, SerialWombatTM1637.SWTM1637Mode mode, byte dataSourcePin, byte brightness0to7)
         {
             _pin = clkPin;
+            scaledOutput.begin(_pin, _pinMode);
             byte[] tx_200 = {
         200, // Pin Set command
 		clkPin,

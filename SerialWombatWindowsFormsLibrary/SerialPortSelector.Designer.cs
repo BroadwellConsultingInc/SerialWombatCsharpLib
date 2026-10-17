@@ -41,6 +41,8 @@
             toolTip1 = new System.Windows.Forms.ToolTip(components);
             ckbStayInBoot = new System.Windows.Forms.CheckBox();
             linkLabel1 = new System.Windows.Forms.LinkLabel();
+            label3 = new System.Windows.Forms.Label();
+            label4 = new System.Windows.Forms.Label();
             SuspendLayout();
             // 
             // button1
@@ -56,7 +58,7 @@
             // 
             // bCancel
             // 
-            bCancel.Location = new System.Drawing.Point(184, 193);
+            bCancel.Location = new System.Drawing.Point(166, 238);
             bCancel.Name = "bCancel";
             bCancel.Size = new System.Drawing.Size(75, 23);
             bCancel.TabIndex = 0;
@@ -67,9 +69,10 @@
             // listBox1
             // 
             listBox1.FormattingEnabled = true;
+            listBox1.HorizontalScrollbar = true;
             listBox1.Location = new System.Drawing.Point(25, 13);
             listBox1.Name = "listBox1";
-            listBox1.Size = new System.Drawing.Size(120, 154);
+            listBox1.Size = new System.Drawing.Size(356, 154);
             listBox1.TabIndex = 1;
             // 
             // label1
@@ -96,9 +99,9 @@
             // 
             button4.Location = new System.Drawing.Point(25, 251);
             button4.Name = "button4";
-            button4.Size = new System.Drawing.Size(120, 23);
+            button4.Size = new System.Drawing.Size(120, 45);
             button4.TabIndex = 4;
-            button4.Text = "Uno/Pico/Generic";
+            button4.Text = "Uno/Pico/Generic/WROOM";
             toolTip1.SetToolTip(button4, "Use this Button for Arduino Uno or Mega, or try it first for boards not listed");
             button4.UseVisualStyleBackColor = true;
             button4.Click += button4_Click;
@@ -106,7 +109,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new System.Drawing.Point(174, 13);
+            label2.Location = new System.Drawing.Point(166, 193);
             label2.Name = "label2";
             label2.Size = new System.Drawing.Size(72, 15);
             label2.TabIndex = 12;
@@ -117,7 +120,7 @@
             cbI2CAddress.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             cbI2CAddress.FormattingEnabled = true;
             cbI2CAddress.Items.AddRange(new object[] { "default", "0x60", "0x61", "0x62", "0x63", "0x64", "0x65", "0x66", "0x67", "0x68", "0x69", "0x6A", "0x6B", "0x6C", "0x6D", "0x6E", "0x6F" });
-            cbI2CAddress.Location = new System.Drawing.Point(174, 31);
+            cbI2CAddress.Location = new System.Drawing.Point(260, 193);
             cbI2CAddress.Name = "cbI2CAddress";
             cbI2CAddress.Size = new System.Drawing.Size(121, 23);
             cbI2CAddress.TabIndex = 11;
@@ -126,7 +129,7 @@
             // ckbNoAddressing
             // 
             ckbNoAddressing.AutoSize = true;
-            ckbNoAddressing.Location = new System.Drawing.Point(157, 226);
+            ckbNoAddressing.Location = new System.Drawing.Point(166, 277);
             ckbNoAddressing.Name = "ckbNoAddressing";
             ckbNoAddressing.Size = new System.Drawing.Size(104, 19);
             ckbNoAddressing.TabIndex = 13;
@@ -138,7 +141,7 @@
             // ckbStayInBoot
             // 
             ckbStayInBoot.AutoSize = true;
-            ckbStayInBoot.Location = new System.Drawing.Point(157, 251);
+            ckbStayInBoot.Location = new System.Drawing.Point(292, 277);
             ckbStayInBoot.Name = "ckbStayInBoot";
             ckbStayInBoot.Size = new System.Drawing.Size(89, 19);
             ckbStayInBoot.TabIndex = 13;
@@ -157,11 +160,31 @@
             linkLabel1.Text = "Configure a Raspberry Pi Pico as a Bridge";
             linkLabel1.LinkClicked += linkLabel1_LinkClicked;
             // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new System.Drawing.Point(12, 327);
+            label3.Name = "label3";
+            label3.Size = new System.Drawing.Size(258, 15);
+            label3.TabIndex = 15;
+            label3.Text = "Pico Bridge: Pin3 -> GND , Pin 4 - GP2 -> VDD,  ";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new System.Drawing.Point(12, 349);
+            label4.Name = "label4";
+            label4.Size = new System.Drawing.Size(193, 15);
+            label4.TabIndex = 16;
+            label4.Text = "Pin 5 GP3 -> SCL, Pin 6 GP4 -> SDA";
+            // 
             // SerialPortSelector
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(328, 349);
+            ClientSize = new System.Drawing.Size(415, 373);
+            Controls.Add(label4);
+            Controls.Add(label3);
             Controls.Add(linkLabel1);
             Controls.Add(ckbStayInBoot);
             Controls.Add(ckbNoAddressing);
@@ -194,5 +217,7 @@
         private System.Windows.Forms.ToolTip toolTip1;
         private System.Windows.Forms.CheckBox ckbStayInBoot;
         private System.Windows.Forms.LinkLabel linkLabel1;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label label4;
     }
 }

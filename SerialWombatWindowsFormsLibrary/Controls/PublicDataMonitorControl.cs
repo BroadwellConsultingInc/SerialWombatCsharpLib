@@ -17,7 +17,7 @@ namespace SerialWombatWindowsFormsLibrary.Controls
         public byte Pin = 0;
         public SerialWombatChip SerialWombatChip;
         public List<SerialWombatDataSources> monitoredSources = new List<SerialWombatDataSources>();
-
+        public bool threadrunning = false;
         UInt16 LastResult = 0;
         public PublicDataMonitorControl()
         {
@@ -69,12 +69,14 @@ namespace SerialWombatWindowsFormsLibrary.Controls
             }
             else
             {
+                threadrunning = false;
             }
         }
 
         void SampleThread()
         {
-            while (ckbAutosample.Checked)
+            threadrunning = true;
+            while (threadrunning)
             {
                 try
                 {
@@ -114,7 +116,7 @@ namespace SerialWombatWindowsFormsLibrary.Controls
         }
         public void end()
         {
-            ckbAutosample.Checked = false;
+            threadrunning = false;
         }
 
         private void PublicDataMonitorControl_Resize(object sender, EventArgs e)

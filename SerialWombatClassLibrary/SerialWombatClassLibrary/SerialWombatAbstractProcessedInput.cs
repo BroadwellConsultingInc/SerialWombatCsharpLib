@@ -88,6 +88,18 @@ namespace SerialWombat
             return (result);
         }
 
+        public Int16 writeProcessedInputPeriod(byte period)
+        {
+            byte[] tx = { (byte)SerialWombatCommands.CONFIGURE_PIN_INPUTPROCESS,
+                _pin,
+                                swPinModeNumber,
+                                18,
+                                                                period,
+                                                                0x55,0x55,0x55 };
+            Int16 result = _sw.sendPacket(tx);
+            return (result);
+         }
+
         public UInt16 readMinimum(bool reset)
         {
             byte[] tx = { (byte)SerialWombatCommands.CONFIGURE_PIN_INPUTPROCESS,

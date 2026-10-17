@@ -243,7 +243,7 @@
              * The command is synchronous through sendPacket(), but retain a small
              * settling delay before beginning the first 256-byte buffer transfer.
              */
-            Thread.Sleep(100);
+            Thread.Sleep(5000);
 
             UInt32 address;
 

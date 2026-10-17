@@ -25,32 +25,50 @@ namespace SerialWombatWindowsFormsLibrary
         public SerialWombatClassLibrary.SerialPortChipType SelectedPortType = SerialWombatClassLibrary.SerialPortChipType.GENERIC;
         private void SerialPortSelector_Load(object sender, EventArgs e)
         {
-            listBox1.Items.AddRange(SerialPort.GetPortNames());
+            listBox1.Items.Clear();
+            listBox1.Items.AddRange(SerialPortList.GetPorts().Cast<object>().ToArray());
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if (listBox1.SelectedIndex != -1)
-            {
-                SelectedPort = (string)listBox1.SelectedItem;
+           
                 SelectedPortType = (SerialWombatClassLibrary.SerialPortChipType.SEEDUINO_XIAO_SAMD21);
-                if (!ckbNoAddressing.Checked)
+            closeProcessing();
 
-                {
-                    if (cbI2CAddress.SelectedIndex > 0)
-                    {
-                        I2CAddress = (string)cbI2CAddress.SelectedItem;
-                    }
-                    else
-                    {
-                        I2CAddress = "0xFF";
-                    }
-                }
-                this.Close();
-            }
+
 
 
         }
+
+        private void closeProcessing()
+        {
+            if (listBox1.SelectedIndex != -1)
+            {
+                SelectedPort = ((SerialPortListItem)listBox1.SelectedItem).PortName;
+            }
+            else
+            {
+                MessageBox.Show("Please select a port.");
+                return;
+            }
+            if (!ckbNoAddressing.Checked)
+
+            {
+                if (cbI2CAddress.SelectedIndex > 0)
+                {
+                    I2CAddress = (string)cbI2CAddress.SelectedItem;
+                }
+                else
+                {
+
+                    MessageBox.Show("Please select an I2C address or check the 'No Addressing' box for Serial Wombat 18AB in UART mode.");
+                    return;
+
+                }
+            }
+            this.Close();
+        }
+
 
         private void button2_Click(object sender, EventArgs e)
         {
@@ -61,47 +79,17 @@ namespace SerialWombatWindowsFormsLibrary
 
         private void button3_Click(object sender, EventArgs e)
         {
-            if (listBox1.SelectedIndex != -1)
-            {
-                SelectedPort = (string)listBox1.SelectedItem;
+           
                 SelectedPortType = (SerialWombatClassLibrary.SerialPortChipType.SEEDUINO_XIAO_ESP32);
-                if (!ckbNoAddressing.Checked)
-
-                {
-                    if (cbI2CAddress.SelectedIndex > 0)
-                    {
-                        I2CAddress = (string)cbI2CAddress.SelectedItem;
-                    }
-                    else
-                    {
-                        I2CAddress = "0xFF";
-                    }
-                }
-                this.Close();
-            }
+            closeProcessing();
         }
 
         private void button4_Click(object sender, EventArgs e)
         {
-            if (listBox1.SelectedIndex != -1)
-            {
-                SelectedPort = (string)listBox1.SelectedItem;
+          
                 SelectedPortType = (SerialWombatClassLibrary.SerialPortChipType.GENERIC);
-                if (!ckbNoAddressing.Checked)
-
-                {
-                    if (cbI2CAddress.SelectedIndex > 0)
-                    {
-                        I2CAddress = (string)cbI2CAddress.SelectedItem;
-                    }
-                    else
-                    {
-                        I2CAddress = "0xFF";
-                    }
-                }
-
-                this.Close();
-            }
+            closeProcessing();
+           
         }
 
         private void ckbNoAddressing_CheckedChanged(object sender, EventArgs e)

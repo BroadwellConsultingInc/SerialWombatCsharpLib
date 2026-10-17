@@ -132,15 +132,22 @@ namespace WombatPanelWindowsForms
 
         void statusUpdate()
         {
-            if (lStatus.InvokeRequired)
+            try
             {
-                var d = new SafeCallDelegate(statusUpdate);
-                lStatus.Invoke(d, new object[] { });
-                return;
+                if (lStatus.InvokeRequired)
+                {
+                    var d = new SafeCallDelegate(statusUpdate);
+                    lStatus.Invoke(d, new object[] { });
+                    return;
+                }
+                else
+                {
+                    lStatus.Text = status;
+                }
             }
-            else
+            catch
             {
-                lStatus.Text = status;
+
             }
         }
 

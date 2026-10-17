@@ -28,6 +28,8 @@ namespace SerialWombatWindowsFormsLibrary
             Pin = pin;
             PulseOnChange = new SerialWombatPulseOnChange(serialWombatChip);
             groupBox1.Text = $"Pin {Pin} Pulse on Change";
+            swpdActivetoInactiveTargetPin.begin(serialWombatChip, 255);
+            swpdInactiveToActiveTargetPin.begin(serialWombatChip, 255);
         }
         private void edMode_SelectedEnumChanged(object sender, EventArgs e)
         {
@@ -159,8 +161,14 @@ namespace SerialWombatWindowsFormsLibrary
 
         private void bConfigure_Click(object sender, EventArgs e)
         {
+            UInt32 pulseOntime = (UInt32)sbsiActiveTime.value;
+            if (rbSeconds.Checked)
+            {
+                pulseOntime *= 1000;
+            }
             int result = PulseOnChange.begin(Pin, (SerialWombatPinStates)edActive.selectedItem, (SerialWombatPinStates)edInactive.selectedItem,
-                sbsiActiveTime.value, sbsiInactiveTime.value, rbLogicalOr.Checked, sbsiPWMPeriod.value, sbsiDutyCycle.value);
+                pulseOntime, sbsiInactiveTime.value, rbLogicalOr.Checked, sbsiPWMPeriod.value, sbsiDutyCycle.value,swpdInactiveToActiveTargetPin.Pin,sbsiInactivetoActivePinValueOutput.value,
+                swpdActivetoInactiveTargetPin.Pin,sbsiActivetoInactivePinValueOutput.value);
             if (result < 0)
             {
                 MessageBox.Show($"Error configuring Pulse on Change: {SerialWombatChip.getErrorString(result)}");

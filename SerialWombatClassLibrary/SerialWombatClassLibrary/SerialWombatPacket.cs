@@ -12,6 +12,7 @@ namespace SerialWombat
         protected bool _isresponse = false;
         public bool parseError = false;
 
+
         public SerialWombatPacket()
         {
         }

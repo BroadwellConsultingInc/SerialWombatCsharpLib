@@ -15,23 +15,23 @@ namespace SerialWombatWindowsFormsLibrary
 {
     public partial class AnalogInputForm : Form
     {
-       
+
         public byte Pin = 0;
         public SerialWombatChip SerialWombatChip;
         ProcessedInputControl ProcessedInputControl;
- 
+
         public AnalogInputForm(SerialWombatChip serialWombatChip, byte pin)
         {
             InitializeComponent();
-            StartPosition = FormStartPosition.CenterParent; 
+            StartPosition = FormStartPosition.CenterParent;
             Pin = pin;
             SerialWombatChip = serialWombatChip;
-            
+
             Text = $"Pin {pin} Analog Input {serialWombatChip.description}";
             analogInputControl1.begin(serialWombatChip, pin);
             analogInputControl1.Name = $"Pin{pin}_AnalogInput";
 
-            if (serialWombatChip.isSW18())
+            if (serialWombatChip.isSW18() || serialWombatChip.isSW08())
             {
                 SerialWombatAbstractProcessedInput processedInput = new SerialWombatAbstractProcessedInput(SerialWombatChip);
                 processedInput.begin(pin, SerialWombatPinModes.PIN_MODE_ANALOGINPUT);
@@ -43,7 +43,7 @@ namespace SerialWombatWindowsFormsLibrary
                 this.Refresh();
 
             }
-           
+
 
 
         }
@@ -62,7 +62,7 @@ namespace SerialWombatWindowsFormsLibrary
             {
                 this.Text = $"{sltef.outputString} Analog Measurement on pin {analogInputControl1.Pin}";
                 analogInputControl1.Name = sltef.outputString;
-                if (ProcessedInputControl !=null)
+                if (ProcessedInputControl != null)
                 {
                     ProcessedInputControl.Name = sltef.outputString;
                 }
@@ -75,5 +75,5 @@ namespace SerialWombatWindowsFormsLibrary
         }
     }
 
-    
+
 }

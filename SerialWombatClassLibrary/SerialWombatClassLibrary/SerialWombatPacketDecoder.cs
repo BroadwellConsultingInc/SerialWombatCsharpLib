@@ -1020,7 +1020,7 @@ namespace SerialWombat
             if (dataList[0] == 0xC8)
                 return $"Set pin {dataList[1]} Analog Input - (Initialization) ";
             else if (dataList[0] == 0xC9)
-                return $"Set pin {dataList[1]} Analog Input - Set Total Samples {dataList[3]}, filter constant {dataList[5] + dataList[6] * 256} ";
+                return $"Set pin {dataList[1]} Analog Input - Set Total Samples {dataList[3] + dataList[4] * 256}, filter constant {dataList[5] + dataList[6] * 256} ";
             else if (dataList[0] == 0xCB)
                 if (isResponse)
                     return $"Set pin {dataList[1]} Analog Input - Min: {dataList[3] + dataList[4] * 256} Max: {dataList[5] + dataList[6] * 256}";

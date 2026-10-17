@@ -19,9 +19,7 @@ namespace SerialWombatWindowsFormsLibrary
         ProcessedInputControl ProcessedInputControl;
         SerialWombatChip _serialWombatChip;
         byte _pin;
-        UInt16 LastTransitions = 0;
-        UInt16 LastStableTime = 0;
-        SerialWombatPinStates LastState = SerialWombatPinStates.SW_INPUT;
+
 
         private delegate void SafeCallDelegate();
         public DebounceForm(SerialWombatChip serialWombat, byte pin)

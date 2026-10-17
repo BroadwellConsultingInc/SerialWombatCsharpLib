@@ -80,7 +80,12 @@ TODO https://youtu.be/
         {
             _pinMode =(byte) SerialWombatPinModes.PIN_MODE_PULSE_ON_CHANGE;
         }
-		public Int16 begin(byte pin, SerialWombatPinStates activeMode, SerialWombatPinStates inactiveMode, UInt16 pulseOnTime, UInt16 pulseOffTime, bool orNotAnd, UInt16 PWMperiod, UInt16 PWMdutyCycle)
+		public Int16 begin(byte pin, SerialWombatPinStates activeMode = SerialWombatPinStates.SW_HIGH, 
+			SerialWombatPinStates inactiveMode = SerialWombatPinStates.SW_LOW, 
+			UInt32 pulseOnTime = 50, UInt16 pulseOffTime = 50, bool orNotAnd = true, 
+			UInt16 PWMperiod = 0, UInt16 PWMdutyCycle = 0x8000,
+			byte inactiveToActivePin = 255, UInt16 inactiveToActiveValue = 0xFFFF, 
+			byte activeToInactivePin = 255, UInt16 activeToInactiveValue = 0 )
 		{
 			Int16 result;
 			_pin = pin;
@@ -109,7 +114,13 @@ TODO https://youtu.be/
 				result = _sw.sendPacket(tx);
 				if (result < 0) { return result; }
 			}
+			if (pulseOnTime > 0xFFFF)
 			{
+				result = initPacketNoResponse(5, pulseOnTime);
+				if (result < 0) { return result; }
+            }
+            if (PWMperiod > 0)
+            {
 				byte[] tx = { (byte)SerialWombatCommands.CONFIGURE_PIN_MODE2,
 						_pin,
 						_pinMode,
@@ -120,7 +131,16 @@ TODO https://youtu.be/
 				result = _sw.sendPacket(tx);
 				if (result < 0) { return result; }
 			}
-			return (0);
+			if (inactiveToActivePin != 255)
+			{
+				result = initPacketNoResponse(7, inactiveToActivePin, inactiveToActiveValue);
+				if (result < 0) { return result; }
+            }
+			if (activeToInactivePin != 255)
+			{
+				result = initPacketNoResponse(8, activeToInactivePin, activeToInactiveValue);
+			}
+                return (0);
 		}
 
 		public Int16 setEntryOnChange(byte entryID, byte sourcePin)

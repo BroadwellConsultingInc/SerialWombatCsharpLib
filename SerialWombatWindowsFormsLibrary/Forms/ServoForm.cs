@@ -26,7 +26,7 @@ namespace SerialWombatWindowsFormsLibrary
             this.Text = $"Pin {pin} Servo {serialWombatChip.description}";
 
 
-            if (serialWombatChip.ModelEnum == SerialWombatModel.SerialWombat18AB || serialWombatChip.ModelEnum == SerialWombatModel.SerialWombat8B)
+            if (serialWombatChip.isSW18() || serialWombatChip.isSW08())
             {
              
                 this.AutoSize = true;

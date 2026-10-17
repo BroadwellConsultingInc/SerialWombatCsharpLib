@@ -673,7 +673,7 @@ namespace SerialWombat
 	*/
         public bool isConfiguredWithStartupCommands()
         {
-            if (isSW08())
+            if (isSW08B())
             {
                 for (UInt32 address = 0x08003F00; address < 0x08003FC0; address += 4)
                 {
@@ -701,6 +701,11 @@ namespace SerialWombat
         public void writeFlashRow(UInt32 address)
         {
             byte[] tx = { 0xA4, 1, (byte)(address & 0xFF), (byte)(address >> 8), (byte)((address >> 16) & 0xFF), (byte)((address >> 24) & 0xFF) };
+            sendPacket(tx);
+        }
+        public void flashWriteEnableSW8C()
+        {
+            byte[] tx = { 0xA4, 4, 0xAB,0x55,0x55,0x55,0x55,0x55 };
             sendPacket(tx);
         }
 
@@ -1388,13 +1393,13 @@ namespace SerialWombat
 
         public bool verifySW08BConfigurationBits()
         {
-            if (isSW08())
+            if (isSW08B())
             {
                 UInt32 configBits = readFlashAddress(0x1FFFF800);
                 return ((configBits & 0x00FF0000) == 0xFF0000);
                 
             }
-           
+            //TODO Check SW08C
 
             return true;
         }
@@ -1624,9 +1629,13 @@ namespace SerialWombat
         {
             get
             {
-                if (isSW08())
+                if (isSW08B())
                 {
                     return 0x08003F00;
+                }
+                if (isSW08C())
+                {
+                    return 0x0800EC00;
                 }
                 if (isSW18())
                 {
@@ -1640,9 +1649,13 @@ namespace SerialWombat
         {
             get
             {
-                if (isSW08())
+                if (isSW08B())
                 {
                     return 0x08003FC0;
+                }
+                if (isSW08C())
+                {
+                    return 0x800F000;
                 }
                 if (isSW18())
                 {
@@ -1680,7 +1693,7 @@ namespace SerialWombat
             }
             SerialWombatPacket p = new SerialWombatPacket(new byte[] { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF });
             UInt32 address = (UInt32)(storedCommandPacketsStartAddress + commandIndex * StoredCommandsFlashBytesPerPacket);
-            if (isSW08B())
+            if (isSW08())
             {
                 
                 p.SetUInt32(readFlashAddress(address), 0);
@@ -1737,7 +1750,10 @@ namespace SerialWombat
                 Port.Handshake = Handshake.RequestToSend;
                 Port.RtsEnable = false;
             }
-            Port.Open();
+            if (!Port.IsOpen)
+            {
+                Port.Open();
+            }
             Port.ReadTimeout = 20;
             Port.Write("UUUUUUUU");
             int bytesToRead = Port.BytesToRead;
@@ -1901,10 +1917,21 @@ namespace SerialWombat
             byte[] tx = { (byte)(200 +packetNumber), _pin, _pinMode, (byte)(param0 & 0xFF), (byte)((param0 >> 8) & 0xFF), (byte)(param1 & 0xFF), (byte)((param1 >> 8) & 0xFF),0x55 };
             return (_sw.sendPacket(tx));
         }
+        public Int16 initPacketNoResponse(byte packetNumber, byte param0, UInt16 param1 = 0x5555, UInt16 param2 = 0x5555)
+        {
+            byte[] tx = { (byte)(200 + packetNumber), _pin, _pinMode, param0, (byte)(param1 & 0xFF), (byte)((param1 >> 8) & 0xFF), (byte)(param2 & 0xFF), (byte)((param2 >> 8) & 0xFF)};
+            return (_sw.sendPacket(tx));
+        }
 
         public Int16 initPacketNoResponse(byte packetNumber, UInt16 param0, UInt16 param1, byte param3)
         {
             byte[] tx = { (byte)(200 + packetNumber), _pin, _pinMode, (byte)(param0 & 0xFF), (byte)((param0 >> 8) & 0xFF), (byte)(param1 & 0xFF), (byte)((param1 >> 8) & 0xFF), param3};
+            return (_sw.sendPacket(tx));
+        }
+
+        public Int16 initPacketNoResponse(byte packetNumber, UInt32 param0)
+        {
+            byte[] tx = { (byte)(200 + packetNumber), _pin, _pinMode, (byte)(param0 & 0xFF), (byte)((param0 >> 8) & 0xFF), (byte)((param0 >> 16) & 0xFF), (byte)((param0 >> 24) & 0xFF), 0x55 };
             return (_sw.sendPacket(tx));
         }
 

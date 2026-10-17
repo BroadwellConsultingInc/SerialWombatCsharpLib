@@ -8,7 +8,7 @@ using System.Windows.Forms;
 using SerialWombat;
 
 namespace SerialWombatWindowsFormsLibrary
-{ 
+{
     public partial class ProcessedInputControl : UserControl
     {
         SerialWombatAbstractProcessedInput ProcessedInput;
@@ -18,7 +18,7 @@ namespace SerialWombatWindowsFormsLibrary
         {
             InitializeComponent();
             ProcessedInput = processedInput;
-           
+
         }
 
         private void bExcludeBelowAbove_Click(object sender, EventArgs e)
@@ -38,14 +38,10 @@ namespace SerialWombatWindowsFormsLibrary
 
         private void bConfigureMXB_Click(object sender, EventArgs e)
         {
-            ProcessedInput.writeTransformLinearMXB((Int32)(Convert.ToDouble(tbM.Text) * 256) , Convert.ToInt32(tbB.Text));
+            ProcessedInput.writeTransformLinearMXB((Int32)(Convert.ToDouble(tbM.Text) * 256), Convert.ToInt32(tbB.Text));
         }
 
-        private void ckbEnabled_CheckedChanged(object sender, EventArgs e)
-        {
-            ProcessedInput.configureOutputValue((ProcessedInputOutputValue) edPublicOutput.selectedItem);
-            ProcessedInput.writeProcessedInputEnable(ckbEnabled.Checked);
-        }
+
 
         private void bSetAveragedSamples_Click(object sender, EventArgs e)
         {
@@ -56,7 +52,7 @@ namespace SerialWombatWindowsFormsLibrary
         {
             ProcessedInput.writeFirstOrderFilteringConstant(sbsiFilterConstant.value);
         }
-            
+
         private void bReadMinMax_Click(object sender, EventArgs e)
         {
             UInt16 min = ProcessedInput.readMinimum(false);
@@ -84,13 +80,13 @@ namespace SerialWombatWindowsFormsLibrary
 
         private void button1_Click(object sender, EventArgs e)
         {
-            ProcessedInput.configureQueue(queue,(SerialWombatAbstractProcessedInput.Period) edQueueingPeriod.selectedItem, ckbQueueHighByte.Checked, ckbQueueLowByte.Checked);
+            ProcessedInput.configureQueue(queue, (SerialWombatAbstractProcessedInput.Period)edQueueingPeriod.selectedItem, ckbQueueHighByte.Checked, ckbQueueLowByte.Checked);
         }
 
         private void bShowQueue_Click(object sender, EventArgs e)
         {
             QueueForm qf = new QueueForm(queue);
-            
+
             qf.Show();
         }
 
@@ -99,7 +95,7 @@ namespace SerialWombatWindowsFormsLibrary
             byte FrequencyMask = 0;
             for (int i = 0; i < edIntegratonPeriod.Value && i <= 7; ++i)
             {
-                FrequencyMask |=(byte) (1 << i);
+                FrequencyMask |= (byte)(1 << i);
             }
             ProcessedInput.configureIntegrator(sbsiIntegratorNegMaxIndex.value,
                 sbsiNegMidIndex.value,
@@ -172,13 +168,12 @@ namespace SerialWombatWindowsFormsLibrary
         {
             string s = $@"//put this line in setup.  This should be the last of Processed Input Commands for this pin
                     {Name}.configureOutputValue(SerialWombatAbstractProcessedInput::OutputValue::{(ProcessedInputOutputValue)edPublicOutput.selectedItem});
-            {Name}.writeProcessedInputEnable({ckbEnabled.Checked});
+            {Name}.writeProcessedInputEnable(true);
 ";
-            s = s.Replace("True", "true");
-            s = s.Replace("False", "false");
+            
 
             addTextToClipboard(s);
-                 
+
 
 
         }
@@ -239,5 +234,22 @@ namespace SerialWombatWindowsFormsLibrary
             addTextToClipboard(s);
 
         }
+
+        private void bEnable_Click(object sender, EventArgs e)
+        {
+            ProcessedInput.configureOutputValue((ProcessedInputOutputValue)edPublicOutput.selectedItem);
+            if (sbsiUpdatePeriod.value > 0)
+            {
+                ProcessedInput.writeProcessedInputPeriod((byte)sbsiUpdatePeriod.value);
+            }
+            ProcessedInput.writeProcessedInputEnable(true);
+        }
+
+        private void bDisable_Click(object sender, EventArgs e)
+        {
+            ProcessedInput.writeProcessedInputEnable(false);
+        }
+
+
     }
 }

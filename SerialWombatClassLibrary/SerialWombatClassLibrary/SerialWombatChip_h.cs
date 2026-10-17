@@ -124,9 +124,9 @@ public enum SerialWombatDataSources
 	SW_DATA_SOURCE_PIN_2_MV = 102, ///< (102) Pin 2 public output expressed in mV (for analog modes only)
 	SW_DATA_SOURCE_PIN_3_MV = 103, ///< (103) Pin 3 public output expressed in mV (for analog modes only)
 	SW_DATA_SOURCE_PIN_4_MV = 104, ///< (104) Pin 4 public output expressed in mV (for analog modes only)
-	//NOT ANALOG            SW_DATA_SOURCE_PIN_5_MV = 105,
-	//NOT ANALOG            SW_DATA_SOURCE_PIN_6_MV = 106,
-	//NOT ANALOG            SW_DATA_SOURCE_PIN_7_MV = 107,
+	SW_DATA_SOURCE_PIN_5_MV = 105,
+	SW_DATA_SOURCE_PIN_6_MV = 106,
+	SW_DATA_SOURCE_PIN_7_MV = 107,
 	//NOT ANALOG            SW_DATA_SOURCE_PIN_8_MV = 108,
 	//NOT ANALOG            SW_DATA_SOURCE_PIN_9_MV = 109,
 	//NOT ANALOG            SW_DATA_SOURCE_PIN_10_MV = 110,
