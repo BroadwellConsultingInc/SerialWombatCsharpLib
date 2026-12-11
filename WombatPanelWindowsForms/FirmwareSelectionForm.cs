@@ -28,6 +28,8 @@ namespace WombatPanelWindowsForms
         };
         private readonly Dictionary<FirmwareImage, RadioButton> imageButtons = new Dictionary<FirmwareImage, RadioButton>();
         private readonly Dictionary<int, CheckBox> modeBoxes = new Dictionary<int, CheckBox>();
+        private readonly FirmwareTarget target;
+        private readonly FirmwareCatalogClient client;
         private FirmwareSelection selection;
         private bool updating;
         private bool busy;
@@ -37,9 +39,11 @@ namespace WombatPanelWindowsForms
         public string LocalFilename { get; private set; }
         public string ImageName { get; private set; }
 
-        public FirmwareSelectionForm()
+        public FirmwareSelectionForm(FirmwareTarget firmwareTarget)
         {
-            Text = "Serial Wombat 8B Firmware";
+            target = firmwareTarget ?? throw new ArgumentNullException(nameof(firmwareTarget));
+            client = new FirmwareCatalogClient(http, target);
+            Text = target.DisplayName + " Firmware";
             StartPosition = FormStartPosition.CenterParent;
             AutoScaleMode = AutoScaleMode.Dpi;
             ClientSize = new Size(940, 660);
@@ -98,7 +102,7 @@ namespace WombatPanelWindowsForms
             customBuild.Visible = false;
             try
             {
-                var catalog = await new FirmwareCatalogClient(http).LoadAsync(lifetime.Token);
+                var catalog = await client.LoadAsync(lifetime.Token);
                 if (lifetime.IsCancellationRequested) return;
                 selection = new FirmwareSelection(catalog);
                 updating = true;
@@ -137,7 +141,7 @@ namespace WombatPanelWindowsForms
                 ex is System.Text.Json.JsonException || ex is InvalidDataException)
             {
                 if (!lifetime.IsCancellationRequested)
-                    status.Text = "Could not load the firmware catalog. Reload to retry, or use a local HEX file. " + ex.Message;
+                    status.Text = $"Could not load the {target.Chip} firmware catalog. Reload to retry, or use a local HEX file. " + ex.Message;
             }
             finally
             {
@@ -157,8 +161,10 @@ namespace WombatPanelWindowsForms
             foreach (var pair in modeBoxes) pair.Value.Checked = selection.CheckedModes.Contains(pair.Key);
             updating = false;
             install.Enabled = !busy && selection.SelectedImage != null;
-            customBuild.Visible = !selection.HasMatches;
-            if (!selection.HasMatches)
+            customBuild.Visible = selection.Catalog.Images.Count > 0 && !selection.HasMatches;
+            if (selection.Catalog.Images.Count == 0)
+                status.Text = $"No prebuilt {target.Chip} application images have been published yet. Use a local HEX file, or reload after an image is published.";
+            else if (!selection.HasMatches)
                 status.Text = "No prebuilt image supports all the selected pin modes. A custom build can be created; it must fit in the chip's flash memory.";
             else if (selection.SelectedImage != null)
                 status.Text = $"{selection.SelectedImage.Name} selected. Checked pin modes are included in this image.";
@@ -185,7 +191,7 @@ namespace WombatPanelWindowsForms
             status.Text = $"Downloading {image.Name} v{image.Version}...";
             try
             {
-                var bytes = await new FirmwareCatalogClient(http).DownloadAsync(image, lifetime.Token);
+                var bytes = await client.DownloadAsync(image, lifetime.Token);
                 if (lifetime.IsCancellationRequested) return;
                 FirmwareBytes = bytes;
                 ImageName = $"{image.Name} v{image.Version}";

@@ -81,23 +81,79 @@ using var cancellation = new CancellationTokenSource();
 cancellation.Cancel();
 await RejectAsync<OperationCanceledException>(() => client.LoadAsync(cancellation.Token), "Cancellation");
 
-if (args.Length > 0)
+// Each chip has a separate catalog directory and must reject every other chip.
+var targets = new[] { FirmwareTarget.SW8B, FirmwareTarget.SW8C, FirmwareTarget.SW18AB };
+var paths = new Dictionary<string, string>
 {
-    var path = Path.GetFullPath(args[0]);
-    var published = FirmwareCatalog.Parse(File.ReadAllText(path));
+    ["SW8B"] = "/SerialWombat8B/releases/latest/",
+    ["SW8C"] = "/SerialWombat8C/releases/latest/",
+    ["SW18AB"] = "/SerialWombat18A_18B/releases/latest/"
+};
+foreach (var target in targets)
+{
+    var chipJson = json.Replace("\"chip\":\"SW8B\"", "\"chip\":\"" + target.Chip + "\"");
+    Check(FirmwareCatalog.Parse(chipJson, target.Chip).Chip == target.Chip, "Parse " + target.Chip);
+    foreach (var other in targets.Where(t => t != target))
+        Reject(() => FirmwareCatalog.Parse(chipJson, other.Chip), "Cross-chip catalog must be rejected");
+    using var chipHandler = new FakeHandler(request =>
+    {
+        Check(request.RequestUri!.AbsolutePath.Contains(paths[target.Chip]), "Wrong chip catalog/download URL");
+        return new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = request.RequestUri.AbsolutePath.EndsWith("firmware-catalog.json")
+                ? new StringContent(chipJson) : new ByteArrayContent(bytes)
+        };
+    });
+    using var chipHttp = new HttpClient(chipHandler);
+    var chipClient = new FirmwareCatalogClient(chipHttp, target);
+    var chipCatalog = await chipClient.LoadAsync(CancellationToken.None);
+    Check(chipCatalog.Chip == target.Chip, "Load correct chip");
+    Check((await chipClient.DownloadAsync(chipCatalog.Images[0], CancellationToken.None)).SequenceEqual(bytes), "Download correct chip");
+    chipHandler.Respond = _ => new HttpResponseMessage(HttpStatusCode.OK)
+    {
+        Content = new StringContent(json.Replace("\"chip\":\"SW8B\"", "\"chip\":\"" + targets.First(t => t != target).Chip + "\""))
+    };
+    await RejectAsync<InvalidDataException>(() => chipClient.LoadAsync(CancellationToken.None), "HTTP wrong-chip response");
+}
+var emptyNode = System.Text.Json.Nodes.JsonNode.Parse(json)!;
+emptyNode["chip"] = "SW8C";
+emptyNode["images"] = new System.Text.Json.Nodes.JsonArray();
+var emptyCatalog = FirmwareCatalog.Parse(emptyNode.ToJsonString(), "SW8C");
+var emptySelection = new FirmwareSelection(emptyCatalog);
+Check(emptyCatalog.Images.Count == 0 && emptySelection.SelectedImage == null && !emptySelection.HasMatches,
+    "An unpublished catalog must offer no downloadable images");
+emptySelection.RequireModes(new[] { 3 });
+Check(!emptySelection.HasMatches, "An unpublished catalog must never produce a match");
+
+foreach (var argument in args)
+{
+    var path = Path.GetFullPath(argument);
+    using var doc = JsonDocument.Parse(File.ReadAllText(path));
+    var chip = doc.RootElement.GetProperty("chip").GetString();
+    var published = FirmwareCatalog.Parse(File.ReadAllText(path), chip);
     foreach (var image in published.Images)
     {
         var actual = SHA256.HashData(File.ReadAllBytes(Path.Combine(Path.GetDirectoryName(path)!, image.File)));
         Check(Convert.ToHexString(actual).Equals(image.Sha256, StringComparison.OrdinalIgnoreCase), image.File + " hash");
     }
     var publishedState = new FirmwareSelection(published);
-    publishedState.RequireModes(new[] { 3, 27 });
-    Check(published.Images.Single(publishedState.IsAvailable).Id == "Ultrasonic", "Real servo + ultrasonic requirements");
-    publishedState.RequireModes(new[] { 11, 37 });
-    Check(!publishedState.HasMatches, "Real display + IR combination requires a custom build");
-    publishedState.RequireModes(new[] { 43 });
-    Check(!publishedState.HasMatches, "Real Charlieplex custom build");
-    Console.WriteLine($"Validated published catalog and {published.Images.Count} firmware hashes.");
+    if (chip == "SW8B")
+    {
+        publishedState.RequireModes(new[] { 3, 27 });
+        Check(published.Images.Single(publishedState.IsAvailable).Id == "Ultrasonic", "Real servo + ultrasonic requirements");
+        publishedState.RequireModes(new[] { 11, 37 });
+        Check(!publishedState.HasMatches, "Real display + IR combination requires a custom build");
+        publishedState.RequireModes(new[] { 43 });
+        Check(!publishedState.HasMatches, "Real Charlieplex custom build");
+    }
+    else if (chip == "SW18AB")
+    {
+        publishedState.RequireModes(new[] { 3, 11, 22, 37, 43 });
+        Check(published.Images.Single(publishedState.IsAvailable).Id == "Standard", "18AB combined pin modes");
+        publishedState.SelectImage(published.Images[0]);
+        Check(publishedState.CheckedModes.SetEquals(published.Images[0].PinModes), "18AB full capabilities");
+    }
+    Console.WriteLine($"Validated {chip} catalog and {published.Images.Count} firmware hashes.");
 }
 Console.WriteLine("Firmware catalog, selection, and HTTP tests passed.");
 

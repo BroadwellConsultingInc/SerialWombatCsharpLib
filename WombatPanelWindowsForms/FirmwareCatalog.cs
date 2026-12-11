@@ -10,7 +10,32 @@ using System.Threading.Tasks;
 
 namespace WombatPanelWindowsForms
 {
-    // Shared with SerialWombat8B/releases/latest/firmware-catalog.json.
+    public sealed class FirmwareTarget
+    {
+        public static readonly FirmwareTarget SW8B = new FirmwareTarget("SW8B", "8B", "SerialWombat8B");
+        public static readonly FirmwareTarget SW8C = new FirmwareTarget("SW8C", "8C", "SerialWombat8C");
+        public static readonly FirmwareTarget SW18AB = new FirmwareTarget("SW18AB", "18AB", "SerialWombat18A_18B");
+        public string Chip { get; }
+        public string DisplayName { get; }
+        public string ReleasePath { get; }
+
+        private FirmwareTarget(string chip, string name, string directory)
+        {
+            Chip = chip;
+            DisplayName = "Serial Wombat " + name;
+            ReleasePath = directory + "/releases/latest/";
+        }
+
+        public static FirmwareTarget ForChip(string chip) => chip switch
+        {
+            "SW8B" => SW8B,
+            "SW8C" => SW8C,
+            "SW18AB" => SW18AB,
+            _ => throw new ArgumentException("Unsupported firmware target.", nameof(chip))
+        };
+    }
+
+    // Shared by the three chip-specific releases/latest/firmware-catalog.json files.
     public sealed class FirmwareCatalog
     {
         public int SchemaVersion { get; set; }
@@ -19,14 +44,15 @@ namespace WombatPanelWindowsForms
         public List<FirmwarePinMode> PinModes { get; set; }
         public List<FirmwareImage> Images { get; set; }
 
-        public static FirmwareCatalog Parse(string json)
+        public static FirmwareCatalog Parse(string json, string expectedChip = "SW8B")
         {
+            var target = FirmwareTarget.ForChip(expectedChip);
             var catalog = JsonSerializer.Deserialize<FirmwareCatalog>(json,
                 new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-            if (catalog == null || catalog.SchemaVersion != 1 || catalog.Chip != "SW8B" ||
+            if (catalog == null || catalog.SchemaVersion != 1 || catalog.Chip != target.Chip ||
                 catalog.PinModes == null || catalog.PinModes.Count == 0 ||
-                catalog.Images == null || catalog.Images.Count == 0)
-                throw new InvalidDataException("The SW8B firmware catalog is missing or unsupported.");
+                catalog.Images == null)
+                throw new InvalidDataException($"The {target.Chip} firmware catalog is missing, unsupported, or for a different chip.");
 
             if (catalog.PinModes.Any(p => p == null || p.Id < 0 || p.Id > 255 || string.IsNullOrWhiteSpace(p.Name)) ||
                 catalog.PinModes.Select(p => p.Id).Distinct().Count() != catalog.PinModes.Count)
@@ -105,17 +131,24 @@ namespace WombatPanelWindowsForms
 
     public sealed class FirmwareCatalogClient
     {
-        public static readonly Uri LatestUri = new Uri(
-            "https://raw.githubusercontent.com/BroadwellConsultingInc/SerialWombat/main/SerialWombat8B/releases/latest/");
+        private static readonly Uri RepositoryRoot = new Uri(
+            "https://raw.githubusercontent.com/BroadwellConsultingInc/SerialWombat/main/");
         private readonly HttpClient http;
+        private readonly FirmwareTarget target;
+        public Uri LatestUri { get; }
 
-        public FirmwareCatalogClient(HttpClient httpClient) { http = httpClient; }
+        public FirmwareCatalogClient(HttpClient httpClient, FirmwareTarget firmwareTarget = null)
+        {
+            http = httpClient;
+            target = firmwareTarget ?? FirmwareTarget.SW8B;
+            LatestUri = new Uri(RepositoryRoot, target.ReleasePath);
+        }
 
         public async Task<FirmwareCatalog> LoadAsync(CancellationToken cancellationToken)
         {
             using var response = await http.GetAsync(new Uri(LatestUri, "firmware-catalog.json"), cancellationToken);
             response.EnsureSuccessStatusCode();
-            return FirmwareCatalog.Parse(await response.Content.ReadAsStringAsync(cancellationToken));
+            return FirmwareCatalog.Parse(await response.Content.ReadAsStringAsync(cancellationToken), target.Chip);
         }
 
         public async Task<byte[]> DownloadAsync(FirmwareImage image, CancellationToken cancellationToken)

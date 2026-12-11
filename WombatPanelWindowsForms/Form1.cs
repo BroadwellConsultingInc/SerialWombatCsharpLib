@@ -465,63 +465,38 @@ namespace WombatPanelWindowsForms
 
         private void tsmiDownloadNewHexFile_Click_1(object sender, EventArgs e)
         {
-            if (CurrentSerialWombatChip.isSW18())
-            {
-                SerialWombatSW18ABBootloaderClient bl =
-                    new SerialWombatSW18ABBootloaderClient(CurrentSerialWombatChip);
-                OpenFileDialog ofd = new OpenFileDialog();
-                if (ofd.ShowDialog() == DialogResult.OK)
-                {
-                    Bootload blf = new Bootload(ofd.FileName, CurrentSerialWombatChip);
-                    blf.alreadyInBoot = false;
+            FirmwareTarget target;
+            if (CurrentSerialWombatChip.isSW18()) target = FirmwareTarget.SW18AB;
+            else if (CurrentSerialWombatChip.isSW08B()) target = FirmwareTarget.SW8B;
+            else if (CurrentSerialWombatChip.isSW08C()) target = FirmwareTarget.SW8C;
+            else return;
 
-                    blf.Show();
-                }
-            }
-            if (CurrentSerialWombatChip.isSW08B())
+            using var firmware = new FirmwareSelectionForm(target);
+            if (firmware.ShowDialog(this) != DialogResult.OK) return;
+            try
             {
-                using var firmware = new FirmwareSelectionForm();
-                if (firmware.ShowDialog(this) == DialogResult.OK)
+                Bootload blf;
+                if (firmware.LocalFilename != null)
+                    blf = new Bootload(firmware.LocalFilename, CurrentSerialWombatChip);
+                else
                 {
+                    // Each chip's file loader performs its own marker, CRC, fill, and
+                    // crop operations. Parsing finishes before the worker thread starts.
+                    string temporaryHex = Path.GetTempFileName();
                     try
                     {
-                        Bootload blf;
-                        if (firmware.LocalFilename != null)
-                            blf = new Bootload(firmware.LocalFilename, CurrentSerialWombatChip);
-                        else
-                        {
-                            // Use the file loader: unlike the stream overload it inserts the
-                            // SW8B boot-programmed marker and fills erased flash with 0xFF.
-                            // Parsing completes before the bootloader starts its worker thread.
-                            string temporaryHex = Path.GetTempFileName();
-                            try
-                            {
-                                File.WriteAllBytes(temporaryHex, firmware.FirmwareBytes);
-                                blf = new Bootload(temporaryHex, CurrentSerialWombatChip);
-                            }
-                            finally { File.Delete(temporaryHex); }
-                            blf.Text = "Bootload " + firmware.ImageName;
-                        }
-                        blf.alreadyInBoot = false;
-                        blf.Show();
+                        File.WriteAllBytes(temporaryHex, firmware.FirmwareBytes);
+                        blf = new Bootload(temporaryHex, CurrentSerialWombatChip);
                     }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show(this, "Could not load the firmware: " + ex.Message);
-                    }
+                    finally { File.Delete(temporaryHex); }
+                    blf.Text = "Bootload " + target.DisplayName + " " + firmware.ImageName;
                 }
+                blf.alreadyInBoot = false;
+                blf.Show();
             }
-            if (CurrentSerialWombatChip.isSW08C())
+            catch (Exception ex)
             {
-
-                OpenFileDialog ofd = new OpenFileDialog();
-                if (ofd.ShowDialog() == DialogResult.OK)
-                {
-                    Bootload blf = new Bootload(ofd.FileName, CurrentSerialWombatChip);
-                    blf.alreadyInBoot = false;
-
-                    blf.Show();
-                }
+                MessageBox.Show(this, "Could not load the firmware: " + ex.Message);
             }
         }
 
