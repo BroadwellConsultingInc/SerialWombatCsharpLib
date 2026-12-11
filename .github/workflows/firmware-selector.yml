@@ -1,0 +1,23 @@
+name: Firmware selector
+on:
+  push:
+    paths: ['WombatPanelWindowsForms/**', 'tests/FirmwareCatalogTests/**', '.github/workflows/firmware-selector.yml']
+  pull_request:
+    paths: ['WombatPanelWindowsForms/**', 'tests/FirmwareCatalogTests/**', '.github/workflows/firmware-selector.yml']
+jobs:
+  selection-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - run: dotnet run --project tests/FirmwareCatalogTests
+  windows-build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - run: dotnet build WombatPanelWindowsForms/WombatPanelWindowsForms.csproj --configuration Release

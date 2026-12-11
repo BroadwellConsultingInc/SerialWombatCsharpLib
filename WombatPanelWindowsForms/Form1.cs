@@ -1,4 +1,4 @@
-﻿using IntelHex;
+using IntelHex;
 using SerialWombat;
 using SerialWombatFirmwareUtility;
 using SerialWombatSW08BBootloader;
@@ -480,15 +480,35 @@ namespace WombatPanelWindowsForms
             }
             if (CurrentSerialWombatChip.isSW08B())
             {
-                SerialWombatSW08BBootloaderClient bl =
-                   new SerialWombatSW08BBootloaderClient(CurrentSerialWombatChip);
-                OpenFileDialog ofd = new OpenFileDialog();
-                if (ofd.ShowDialog() == DialogResult.OK)
+                using var firmware = new FirmwareSelectionForm();
+                if (firmware.ShowDialog(this) == DialogResult.OK)
                 {
-                    Bootload blf = new Bootload(ofd.FileName, CurrentSerialWombatChip);
-                    blf.alreadyInBoot = false;
-
-                    blf.Show();
+                    try
+                    {
+                        Bootload blf;
+                        if (firmware.LocalFilename != null)
+                            blf = new Bootload(firmware.LocalFilename, CurrentSerialWombatChip);
+                        else
+                        {
+                            // Use the file loader: unlike the stream overload it inserts the
+                            // SW8B boot-programmed marker and fills erased flash with 0xFF.
+                            // Parsing completes before the bootloader starts its worker thread.
+                            string temporaryHex = Path.GetTempFileName();
+                            try
+                            {
+                                File.WriteAllBytes(temporaryHex, firmware.FirmwareBytes);
+                                blf = new Bootload(temporaryHex, CurrentSerialWombatChip);
+                            }
+                            finally { File.Delete(temporaryHex); }
+                            blf.Text = "Bootload " + firmware.ImageName;
+                        }
+                        blf.alreadyInBoot = false;
+                        blf.Show();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(this, "Could not load the firmware: " + ex.Message);
+                    }
                 }
             }
             if (CurrentSerialWombatChip.isSW08C())
