@@ -264,9 +264,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatSW08CBootloader\\SerialWombatSW08CBootloader.csproj",
+      "projectUniqueName": "F:\\keep\\GitHub\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatSW08CBootloader\\SerialWombatSW08CBootloader.csproj",
       "projectName": "SerialWombatSW08CBootloader",
-      "projectPath": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatSW08CBootloader\\SerialWombatSW08CBootloader.csproj",
+      "projectPath": "F:\\keep\\GitHub\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatSW08CBootloader\\SerialWombatSW08CBootloader.csproj",
       "packagesPath": "C:\\Users\\JAB\\.nuget\\packages\\",
       "outputPath": "F:\\keep\\GitHub\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatSW08CBootloader\\obj\\",
       "projectStyle": "PackageReference",
@@ -289,11 +289,11 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\IntelHex\\IntelHex.csproj": {
-              "projectPath": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\IntelHex\\IntelHex.csproj"
+            "F:\\keep\\GitHub\\broadwellconsultinginc\\SerialWombatCsharpLib\\IntelHex\\IntelHex.csproj": {
+              "projectPath": "F:\\keep\\GitHub\\broadwellconsultinginc\\SerialWombatCsharpLib\\IntelHex\\IntelHex.csproj"
             },
-            "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatClassLibrary\\SerialWombatClassLibrary\\SerialWombatClassLibrary.csproj": {
-              "projectPath": "F:\\keep\\github\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatClassLibrary\\SerialWombatClassLibrary\\SerialWombatClassLibrary.csproj"
+            "F:\\keep\\GitHub\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatClassLibrary\\SerialWombatClassLibrary\\SerialWombatClassLibrary.csproj": {
+              "projectPath": "F:\\keep\\GitHub\\broadwellconsultinginc\\SerialWombatCsharpLib\\SerialWombatClassLibrary\\SerialWombatClassLibrary\\SerialWombatClassLibrary.csproj"
             }
           }
         }
@@ -329,7 +329,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.316/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.320/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

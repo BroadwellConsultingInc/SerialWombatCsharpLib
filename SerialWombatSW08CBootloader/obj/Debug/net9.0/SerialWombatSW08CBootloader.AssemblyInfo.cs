@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SerialWombatSW08CBootloader")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+430bd32350a879deb4ef6619245ac8655bccb1ca")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5547f1a11286dbaaf80c61ccd2ae0e173378a7a7")]
 [assembly: System.Reflection.AssemblyProductAttribute("SerialWombatSW08CBootloader")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SerialWombatSW08CBootloader")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -312,7 +312,7 @@
                 UInt32 absoluteAddress = ApplicationFlashBaseAddress + verifyOffset;
                 UInt32 expectedWord = GetExpectedFlashWord(verifyOffset);
 
-                if (expectedWord == 0xFFFFFFFF)
+                if ( false && expectedWord == 0xFFFFFFFF)  //TODO - This may be failing on ESP32 due to clock stretching
                 {
                     UInt32 expectedErasedWords = CountExpectedErasedWords(verifyOffset);
                     UInt16 actualErasedWords;

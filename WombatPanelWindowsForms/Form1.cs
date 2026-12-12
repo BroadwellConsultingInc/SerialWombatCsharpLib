@@ -273,7 +273,7 @@ namespace WombatPanelWindowsForms
                         var echoResponse = sw.sendPacket(echo);
                         if (!echoResponse.DataEqual(echo))
                         {
-                            MessageBox.Show($"Serial Wombat chip did not respond to echo.  Check your connections, I2C address and pull up resistors.  Consider power cycling the entire system.  Support is available at help@serialwombat.com");
+                            MessageBox.Show($"Serial Wombat chip did not respond to echo.  Check your connections, I2C address and pull up resistors.  Consider power cycling the entire system.  Support is available at https://serialwombat.com/support");
                             return;
                         }
                         byte[] b = sw.readVersion();
